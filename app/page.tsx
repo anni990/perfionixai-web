@@ -6,7 +6,7 @@ import { SITE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_LOGO } from '@/lib/siteConf
 
 export const metadata: Metadata = {
   title: 'AI Consulting & Intelligent Solutions for Enterprises | Best AI Company India',
-  description: `${SITE_DESCRIPTION} Transform your business with AXIO AI, DocNavigator, Friday Voice Assistant, and RenewForecast.`,
+  description: `${SITE_DESCRIPTION} Transform your business with Laplasian, DocNavigator, Friday Voice Assistant, and RenewForecast.`,
   keywords: [
     'AI consulting India',
     'best AI company',
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     'generative AI',
     'Perfionix AI',
     'AI products',
-    'AXIO AI',
+    'Laplasian',
     'artificial intelligence company India'
   ],
   openGraph: {

@@ -14,19 +14,19 @@ const TeamMembers = () => {
     },
     {
       name: 'Nikky Bisen',
-      role: 'Co-Founder & Python Developer',
+      role: 'Python Developer',
       expertise: 'Python automation, data pipelines, API integrations for AI-ready infrastructure',
       image: '/Nikky B .png'
     },
     {
       name: 'Aniket Kumar Mishra',
-      role: 'Co-Founder & Fullstack AI Developer',
+      role: 'Fullstack AI Developer',
       expertise: 'End-to-end AI solution engineering, scalable web platforms, MLOps integration',
       image: '/image.png'
     },
     {
       name: 'Malay Jain',
-      role: 'Co-Founder & Innovative Researcher',
+      role: 'Innovative Researcher',
       expertise: 'Applied AI research, generative AI experimentation, intelligent product development',
       image: '/Malay.jpg'
     },

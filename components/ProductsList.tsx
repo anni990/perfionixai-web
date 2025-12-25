@@ -302,7 +302,7 @@ const ProductsList = () => {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* AXIO AI - Hero Product Section */}
+        {/* Laplasian - Hero Product Section */}
         <div className="py-20">
           {/* Product Badge */}
           <motion.div
@@ -349,8 +349,8 @@ const ProductsList = () => {
                     <div className="absolute -inset-3 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-3xl opacity-50 blur-xl animate-pulse" />
                     <div className="relative w-20 h-20 sm:w-24 sm:h-24 md:w-32 md:h-32 rounded-2xl bg-white/5 backdrop-blur-xl border border-blue-500/20 p-2 sm:p-3 overflow-hidden">
                       <Image
-                        src="/axio-ai-logo.png"
-                        alt="AXIO AI"
+                        src="/laplacian.png"
+                        alt="Laplasian"
                         width={128}
                         height={128}
                         className="w-full h-full object-contain"
@@ -360,8 +360,7 @@ const ProductsList = () => {
 
                   <div>
                     <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold font-space mb-2">
-                      <span className="text-white">AXIO</span>
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400"> AI</span>
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">Laplasian</span>
                     </h2>
                     <p className="text-gray-400 text-base sm:text-lg md:text-xl">All-in-One Productivity Intelligence</p>
                   </div>
@@ -426,7 +425,7 @@ const ProductsList = () => {
                 className="max-w-4xl mb-12"
               >
                 <p className="text-base sm:text-xl md:text-2xl text-gray-300 leading-relaxed text-center sm:text-left">
-                  AXIO AI unifies <span className="text-blue-400 font-semibold">AI chat</span>,
+                  Laplasian unifies <span className="text-blue-400 font-semibold">AI chat</span>,
                   <span className="text-indigo-400 font-semibold"> document intelligence</span>,
                   <span className="text-violet-400 font-semibold"> data visualization</span>, and
                   <span className="text-blue-400 font-semibold"> task management</span> into one powerful platform.

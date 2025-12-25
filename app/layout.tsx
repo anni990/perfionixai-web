@@ -359,7 +359,7 @@ export default function RootLayout({
                   name: 'What AI products does Perfionix AI offer?',
                   acceptedAnswer: {
                     '@type': 'Answer',
-                    text: 'Perfionix AI offers AXIO AI (productivity platform), DocNavigator AI (documentation intelligence), Friday AI Voice Assistant (multilingual voice assistant), and RenewForecast (renewable energy forecasting).'
+                    text: 'Perfionix AI offers Laplasian (productivity platform), DocNavigator AI (documentation intelligence), Friday AI Voice Assistant (multilingual voice assistant), and RenewForecast (renewable energy forecasting).'
                   }
                 },
                 {

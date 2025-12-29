@@ -10,7 +10,7 @@ const TeamMembers = () => {
       name: 'Shubham Rahangdale',
       role: 'Founder & CEO',
       expertise: 'AI Systems, Machine Learning, Product Innovation Leading AI strategy and scalable product development for modern businesses.',
-      image: '/Shubham.jpg'
+      image: '/shubham CEO.png'
     },
     {
       name: 'Nikky Bisen',

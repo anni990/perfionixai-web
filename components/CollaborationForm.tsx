@@ -378,16 +378,18 @@ const CollaborationForm = () => {
             )}
 
             {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={status === 'loading'}
-              className="group w-full relative px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl font-semibold text-white overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(168,85,247,0.4)] disabled:opacity-60"
-            >
-              <span className="relative flex items-center justify-center gap-2">
-                {status === 'loading' ? 'Submitting...' : 'Submit Partnership Request'}
-                <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </span>
-            </button>
+            <div className="flex justify-center">
+              <button
+                type="submit"
+                disabled={status === 'loading'}
+                className="group relative px-10 py-4 bg-gradient-to-r from-orange-500 to-rose-500 rounded-xl font-semibold text-white overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(249,115,22,0.4)] hover:-translate-y-1 disabled:opacity-60"
+              >
+                <span className="relative flex items-center justify-center gap-2">
+                  {status === 'loading' ? 'Submitting...' : 'Submit Partnership Request'}
+                  <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </button>
+            </div>
           </form>
         </motion.div>
       </div>

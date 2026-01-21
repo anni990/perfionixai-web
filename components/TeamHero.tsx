@@ -1,63 +1,84 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Users, Sparkles, Heart } from 'lucide-react'
+import { Sparkles } from 'lucide-react'
 
 const TeamHero = () => {
   return (
-    <section className="relative min-h-[70vh] flex items-center justify-center py-24 bg-slate-950 overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 cyber-grid opacity-20" />
-      <div className="absolute inset-0 particle-bg" />
-      
+    <section className="relative min-h-[80vh] flex items-center justify-center bg-[#0a0a0f] pt-20 overflow-hidden">
+      {/* Background Grid */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
+
       {/* Gradient Orbs */}
-      <div className="absolute top-20 left-10 w-96 h-96 bg-primary-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '2s' }} />
-      
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-gradient-radial from-purple-500/10 via-transparent to-transparent rounded-full blur-3xl" />
+      <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-gradient-radial from-orange-500/10 via-transparent to-transparent rounded-full blur-3xl" />
+
+      {/* Main Content */}
+      <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
+        {/* Badge */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 mb-8"
         >
-          <div className="text-center">
-            {/* Icon Badge */}
+          <Sparkles className="w-4 h-4 text-orange-400" />
+          <span className="text-sm font-medium text-slate-300">The People Behind Perfionix</span>
+        </motion.div>
+
+        {/* Main Title */}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight"
+        >
+          Meet Our
+          <br />
+          <span className="relative inline-block">
+            <span className="bg-gradient-to-r from-orange-400 via-rose-400 to-purple-400 bg-clip-text text-transparent">
+              Visionaries
+            </span>
             <motion.div
-              initial={{ scale: 0 }}
-              animate={{ scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="flex justify-center mb-8"
-            >
-              <div className="relative w-24 h-24 glass-card rounded-2xl flex items-center justify-center border border-primary-500/50 neon-glow animate-float">
-                <Users className="text-primary-400" size={48} />
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-secondary-500/20 rounded-2xl" />
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{ delay: 0.8, duration: 0.6 }}
+              className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-orange-400 via-rose-400 to-purple-400 rounded-full origin-left"
+            />
+          </span>
+        </motion.h1>
+
+        {/* Subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-12"
+        >
+          Passionate innovators making AI accessible, impactful, and ethical for every industry
+        </motion.p>
+
+        {/* Stats */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="flex items-center justify-center gap-8 md:gap-16"
+        >
+          {[
+            { value: '3', label: 'Team Members' },
+            { value: '10+', label: 'Projects Delivered' },
+            { value: '2+', label: 'Years Experience' },
+          ].map((stat, index) => (
+            <div key={index} className="text-center">
+              <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent">
+                {stat.value}
               </div>
-            </motion.div>
-
-            {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 glass-effect rounded-full border border-primary-500/30">
-              <Sparkles className="w-4 h-4 text-primary-400" />
-              <span className="text-sm font-medium text-gray-300">Meet The Team</span>
-              <Heart className="w-4 h-4 text-accent-400" />
+              <div className="text-xs md:text-sm text-slate-500 mt-1">{stat.label}</div>
             </div>
-
-            {/* Main Heading */}
-            <h1 className="text-5xl md:text-7xl font-bold mb-8 font-space">
-              <span className="text-white">Our </span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-secondary-400 to-accent-400 neon-text">
-                Team
-              </span>
-            </h1>
-
-            {/* Description */}
-            <p className="text-lg md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-              Meet the <span className="text-primary-400 font-semibold">passionate innovators</span> behind Perfionix AI who are dedicated to making 
-              Artificial Intelligence <span className="text-accent-400 font-semibold">accessible, impactful, and ethical</span> for every sector.
-            </p>
-          </div>
+          ))}
         </motion.div>
       </div>
+
     </section>
   )
 }

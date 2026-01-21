@@ -1,118 +1,213 @@
-import Image from 'next/image'
+'use client'
+
 import Link from 'next/link'
-import { Mail, Phone, MapPin, Linkedin, Instagram, Sparkles, ArrowRight } from 'lucide-react'
+import Image from 'next/image'
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Linkedin,
+  Twitter,
+  Instagram,
+  ArrowRight,
+  Heart,
+  Sparkles
+} from 'lucide-react'
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear()
+
+  const quickLinks = [
+    { label: 'Home', href: '/' },
+    { label: 'About Us', href: '/about' },
+    { label: 'Services', href: '/services' },
+    { label: 'Products', href: '/products' },
+    { label: 'Industries', href: '/industries' },
+    { label: 'Our Team', href: '/team' },
+  ]
+
+  const products = [
+    { label: 'Laplasian', href: '/products#laplasian' },
+    { label: 'DocNavigator AI', href: '/products#docnavigator' },
+    { label: 'Friday AI', href: '/products#friday' },
+    { label: 'RenewForecast', href: '/products#renewforecast' },
+  ]
+
+  const services = [
+    { label: 'AI Consulting', href: '/services' },
+    { label: 'Machine Learning', href: '/services' },
+    { label: 'Predictive Analytics', href: '/services' },
+    { label: 'Process Automation', href: '/services' },
+  ]
+
+  const socialLinks = [
+    { icon: Linkedin, href: 'https://www.linkedin.com/company/perfionix-ai-solutions', label: 'LinkedIn' },
+    { icon: Twitter, href: 'https://twitter.com/perfionixai', label: 'Twitter' },
+    { icon: Instagram, href: 'https://www.instagram.com/perfionix_ai.io', label: 'Instagram' },
+  ]
+
   return (
-    <footer className="relative bg-slate-950 text-white overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 cyber-grid opacity-10" />
-      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/50 to-transparent" />
-      
+    <footer className="relative bg-[#0a0a0f] border-t border-slate-800/50 overflow-hidden">
+      {/* Background effects */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute bottom-0 left-1/4 w-[500px] h-[500px] bg-orange-500/[0.03] rounded-full filter blur-[150px]" />
+        <div className="absolute top-0 right-1/4 w-[400px] h-[400px] bg-rose-500/[0.03] rounded-full filter blur-[120px]" />
+      </div>
+
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
-          {/* Company Info */}
-          <div className="col-span-1 md:col-span-2">
-            <div className="flex items-center mb-6 group">
-              <div className="relative w-14 h-14 mr-4 rounded-xl overflow-hidden border-2 border-primary-500/50 group-hover:border-primary-400 transition-all neon-glow">
-                <Image
-                  src="/PerfioNix logo.png"
-                  alt="Perfionix AI Logo"
-                  width={56}
-                  height={56}
-                  className="w-full h-full object-cover"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-secondary-500/20 opacity-0 group-hover:opacity-100 transition-opacity" />
-              </div>
-              <div>
-                <span className="font-bold text-2xl font-space">Perfionix AI</span>
-                <div className="flex items-center gap-1 mt-1">
-                  <Sparkles className="w-3 h-3 text-primary-400" />
-                  <span className="text-xs text-primary-400 font-medium">Next-Gen Solutions</span>
+        {/* Main Footer Content */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
+          {/* Brand Section */}
+          <div className="lg:col-span-2">
+            <Link href="/" className="flex items-center group mb-6">
+              <div className="relative">
+                <div className="absolute -inset-1 bg-gradient-to-r from-orange-500 to-rose-500 rounded-xl blur opacity-0 group-hover:opacity-50 transition-all duration-300" />
+                <div className="relative w-12 h-12 rounded-xl overflow-hidden border border-slate-700 bg-slate-900">
+                  <Image
+                    src="/PerfioNix logo.png"
+                    alt="Perfionix AI Logo"
+                    width={48}
+                    height={48}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
-            </div>
-            <p className="text-gray-400 mb-6 max-w-md leading-relaxed">
-              Empowering Industries with <span className="text-primary-400 font-semibold">Intelligent Innovation</span>. 
-              We provide AI consulting and solutions that drive measurable business impact across multiple sectors.
+              <div className="ml-3">
+                <span className="font-bold text-xl text-white font-space">Perfionix AI</span>
+                <span className="block text-xs text-slate-500">AI Product Company</span>
+              </div>
+            </Link>
+            <p className="text-slate-400 leading-relaxed mb-6 max-w-md">
+              Empowering industries with intelligent AI innovation. We build thoughtful
+              AI solutions that enhance human capabilities and drive business transformation.
             </p>
-            
+
+            {/* Contact Info */}
+            <div className="space-y-3">
+              <a
+                href="mailto:connect@perfionixai.com"
+                className="flex items-center gap-3 text-slate-400 hover:text-orange-400 transition-colors group"
+              >
+                <div className="w-10 h-10 rounded-lg bg-slate-800/50 border border-slate-700/50 flex items-center justify-center group-hover:border-orange-500/50 transition-all">
+                  <Mail className="w-4 h-4" />
+                </div>
+                <span className="text-sm">connect@perfionixai.com</span>
+              </a>
+              <a
+                href="tel:+916261330148"
+                className="flex items-center gap-3 text-slate-400 hover:text-orange-400 transition-colors group"
+              >
+                <div className="w-10 h-10 rounded-lg bg-slate-800/50 border border-slate-700/50 flex items-center justify-center group-hover:border-orange-500/50 transition-all">
+                  <Phone className="w-4 h-4" />
+                </div>
+                <span className="text-sm">+91 6261330148</span>
+              </a>
+              <div className="flex items-center gap-3 text-slate-400">
+                <div className="w-10 h-10 rounded-lg bg-slate-800/50 border border-slate-700/50 flex items-center justify-center">
+                  <MapPin className="w-4 h-4" />
+                </div>
+                <span className="text-sm">Nagpur, Maharashtra, India</span>
+              </div>
+            </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-lg font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-secondary-400 font-space">Quick Links</h3>
+            <h4 className="text-white font-semibold mb-6 font-space">Quick Links</h4>
             <ul className="space-y-3">
-              {['Home', 'About Us', 'Services', 'Industries', 'Our Team'].map((item, index) => (
-                <li key={index}>
-                  <Link 
-                    href={item === 'Home' ? '/' : `/${item.toLowerCase().replace(' ', '-')}`} 
-                    className="group flex items-center text-gray-400 hover:text-white transition-colors"
+              {quickLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-slate-400 hover:text-white transition-colors flex items-center gap-2 group text-sm"
                   >
-                    <span className="w-0 h-px bg-gradient-to-r from-primary-400 to-secondary-400 group-hover:w-4 transition-all duration-300 mr-0 group-hover:mr-2" />
-                    {item}
+                    <ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact Info */}
+          {/* Products */}
           <div>
-            <h3 className="text-lg font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-secondary-400 font-space">Contact Us</h3>
-            <ul className="space-y-4">
-              <li className="flex items-start text-gray-400 hover:text-white transition-colors group">
-                <Mail size={18} className="mr-3 mt-0.5 text-primary-400 group-hover:text-primary-300" />
-                <span className="text-sm">connect@perfionixai.com</span>
-              </li>
-              <li className="flex items-start text-gray-400 hover:text-white transition-colors group">
-                <Phone size={18} className="mr-3 mt-0.5 text-primary-400 group-hover:text-primary-300" />
-                <span className="text-sm">+91 6261330148</span>
-              </li>
-              <li className="flex items-start text-gray-400 hover:text-white transition-colors group">
-                <MapPin size={18} className="mr-3 mt-0.5 text-primary-400 group-hover:text-primary-300" />
-                <span className="text-sm">Nagpur, Maharashtra, India</span>
-              </li>
+            <h4 className="text-white font-semibold mb-6 font-space">Products</h4>
+            <ul className="space-y-3">
+              {products.map((product) => (
+                <li key={product.href}>
+                  <Link
+                    href={product.href}
+                    className="text-slate-400 hover:text-white transition-colors flex items-center gap-2 group text-sm"
+                  >
+                    <ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+                    {product.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-            
-            {/* Social Links */}
-            <div className="flex mt-6 gap-3">
-              <a
-                href="https://www.linkedin.com/company/perfionix-ai-solutions"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative w-10 h-10 glass-effect rounded-lg flex items-center justify-center border border-primary-500/30 hover:border-primary-400 transition-all hover:scale-110"
-              >
-                <Linkedin size={20} className="text-gray-400 group-hover:text-primary-400 transition-colors" />
-                <div className="absolute inset-0 bg-gradient-to-br from-primary-500/0 to-primary-500/20 opacity-0 group-hover:opacity-100 rounded-lg transition-opacity" />
-              </a>
-              <a
-                href="https://www.instagram.com/perfionix_ai.io"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative w-10 h-10 glass-effect rounded-lg flex items-center justify-center border border-accent-500/30 hover:border-accent-400 transition-all hover:scale-110"
-              >
-                <Instagram size={20} className="text-gray-400 group-hover:text-accent-400 transition-colors" />
-                <div className="absolute inset-0 bg-gradient-to-br from-accent-500/0 to-accent-500/20 opacity-0 group-hover:opacity-100 rounded-lg transition-opacity" />
-              </a>
-            </div>
+          </div>
+
+          {/* Services */}
+          <div>
+            <h4 className="text-white font-semibold mb-6 font-space">Services</h4>
+            <ul className="space-y-3">
+              {services.map((service) => (
+                <li key={service.label}>
+                  <Link
+                    href={service.href}
+                    className="text-slate-400 hover:text-white transition-colors flex items-center gap-2 group text-sm"
+                  >
+                    <ArrowRight className="w-3 h-3 opacity-0 -ml-5 group-hover:opacity-100 group-hover:ml-0 transition-all" />
+                    {service.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="relative mt-12 pt-8 border-t border-slate-800">
-          <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-32 h-px bg-gradient-to-r from-transparent via-primary-500 to-transparent" />
-          <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-gray-400 text-sm">
-              © 2025 <span className="text-primary-400 font-semibold">Perfionix AI</span>. All rights reserved.
-            </p>
-            <div className="flex gap-6 text-sm">
-              <Link href="#" className="text-gray-400 hover:text-primary-400 transition-colors">Privacy Policy</Link>
-              <Link href="#" className="text-gray-400 hover:text-primary-400 transition-colors">Terms of Service</Link>
-              <Link href="#" className="text-gray-400 hover:text-primary-400 transition-colors">Cookie Policy</Link>
-            </div>
+        {/* Divider */}
+        <div className="my-12 h-px bg-gradient-to-r from-transparent via-slate-700 to-transparent" />
+
+        {/* Bottom Section */}
+        <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+          {/* Social Links */}
+          <div className="flex items-center gap-3">
+            {socialLinks.map((social) => {
+              const Icon = social.icon
+              return (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 rounded-xl bg-slate-800/50 border border-slate-700/50 flex items-center justify-center text-slate-400 hover:text-white hover:border-orange-500/50 hover:bg-slate-800 transition-all"
+                  aria-label={social.label}
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              )
+            })}
           </div>
+
+          {/* Copyright */}
+          <div className="flex items-center gap-2 text-sm text-slate-500">
+            <span>&copy; {currentYear} Perfionix AI Technology Pvt. Ltd.</span>
+            <span className="hidden sm:inline">|</span>
+            <span className="hidden sm:flex items-center gap-1">
+              Made with <Heart className="w-3 h-3 text-red-500 fill-red-500" /> in India
+            </span>
+          </div>
+
+          {/* CTA */}
+          <Link
+            href="/collaboration"
+            className="group flex items-center gap-2 px-4 py-2 rounded-lg bg-orange-500/10 border border-orange-500/30 text-orange-400 hover:bg-orange-500/20 transition-all text-sm"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>Partner with Us</span>
+            <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+          </Link>
         </div>
       </div>
     </footer>

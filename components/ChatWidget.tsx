@@ -292,7 +292,7 @@ const ChatWidget = () => {
       if (block.startsWith('## ')) {
         return (
           <h3 key={`header-${index}`} className="text-base font-bold text-white mb-2 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-purple-400" />
+            <Sparkles className="w-4 h-4 text-primary-400" />
             {block.replace(/^##\s*/, '')}
           </h3>
         )
@@ -314,8 +314,8 @@ const ChatWidget = () => {
         return (
           <ul key={`list-${index}`} className="space-y-1.5 mb-2">
             {lines.filter(line => line.trim()).map((line, lineIndex) => (
-              <li key={`list-${index}-item-${lineIndex}`} className="flex items-start gap-2 text-gray-300">
-                <span className="text-purple-400 mt-1">•</span>
+              <li key={`list-${index}-item-${lineIndex}`} className="flex items-start gap-2 text-slate-300">
+                <span className="text-primary-400 mt-1">•</span>
                 <span dangerouslySetInnerHTML={{ __html: formatInlineText(line.replace(/^[-•●🔹🔸]\s*/, '')) }} />
               </li>
             ))}
@@ -327,8 +327,8 @@ const ChatWidget = () => {
         return (
           <ol key={`list-${index}`} className="space-y-1.5 mb-2">
             {lines.filter(line => line.trim()).map((line, lineIndex) => (
-              <li key={`list-${index}-item-${lineIndex}`} className="flex items-start gap-2 text-gray-300">
-                <span className="text-cyan-400 font-semibold min-w-[20px]">{lineIndex + 1}.</span>
+              <li key={`list-${index}-item-${lineIndex}`} className="flex items-start gap-2 text-slate-300">
+                <span className="text-secondary-400 font-semibold min-w-[20px]">{lineIndex + 1}.</span>
                 <span dangerouslySetInnerHTML={{ __html: formatInlineText(line.replace(/^\d+\.\s*/, '')) }} />
               </li>
             ))}
@@ -352,23 +352,19 @@ const ChatWidget = () => {
   const formatInlineText = (text: string): string => {
     return text
       .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-purple-400 hover:text-purple-300 underline">$1</a>')
-      .replace(/_([^_]+)_/g, '<em class="text-gray-400 italic">$1</em>')
-      .replace(/`([^`]+)`/g, '<code class="bg-slate-700/50 px-1.5 py-0.5 rounded text-cyan-400 text-xs">$1</code>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-primary-400 hover:text-primary-300 underline">$1</a>')
+      .replace(/_([^_]+)_/g, '<em class="text-slate-400 italic">$1</em>')
+      .replace(/`([^`]+)`/g, '<code class="bg-slate-700/50 px-1.5 py-0.5 rounded text-secondary-400 text-xs">$1</code>')
   }
 
   if (!isOpen) {
     return (
       <button
         onClick={toggleWidget}
-        className="group fixed bottom-6 right-6 z-50 flex items-center justify-center w-16 h-16 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 hover:scale-110"
+        className="group fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl bg-primary-600 hover:bg-primary-500"
         aria-label="Open Perfionix AI Assistant"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-600 via-cyan-500 to-pink-500 animate-gradient" />
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-500 to-cyan-500 blur-xl opacity-60 group-hover:opacity-80 transition-opacity" />
-        <div className="absolute inset-1 rounded-xl bg-[#0a0520]/40 backdrop-blur-sm" />
-        <Bot className="relative w-8 h-8 text-white drop-shadow-lg" />
-        <div className="absolute inset-0 rounded-2xl border-2 border-white/30 animate-ping" />
+        <Bot className="w-7 h-7 text-white" />
       </button>
     )
   }
@@ -376,49 +372,42 @@ const ChatWidget = () => {
   return (
     <div
       ref={widgetRef}
-      className="fixed bottom-6 right-6 z-50 w-[420px] max-w-[95vw] rounded-3xl shadow-2xl overflow-hidden flex flex-col"
+      className="fixed bottom-6 right-6 z-50 w-[400px] max-w-[95vw] rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-slate-700"
       style={{ maxHeight: 'calc(100vh - 100px)' }}
     >
-      <div className="absolute -inset-[1px] bg-gradient-to-r from-purple-500 via-cyan-500 to-pink-500 rounded-3xl opacity-70 blur-sm" />
-
-      <div className="relative bg-[#0a0520] rounded-3xl overflow-hidden flex flex-col" style={{ maxHeight: 'calc(100vh - 100px)' }}>
-        <div className="relative bg-gradient-to-r from-purple-600 via-cyan-500 to-pink-500 p-[1px]">
-          <div className="bg-[#0a0520]/95 backdrop-blur-xl px-5 py-4 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="relative">
-                <div className="absolute -inset-1 bg-gradient-to-r from-purple-500 to-cyan-500 rounded-xl opacity-50 blur-sm" />
-                <div className="relative w-11 h-11 rounded-xl overflow-hidden border border-purple-500/30">
-                  <Image
-                    src="/PerfioNix logo.png"
-                    alt="Perfionix AI"
-                    width={44}
-                    height={44}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              </div>
-              <div>
-                <h3 className="font-bold text-white font-space flex items-center gap-2">
-                  Perfionix AI
-                  <Zap className="w-4 h-4 text-yellow-400" />
-                </h3>
-                <p className="text-xs text-gray-400 flex items-center gap-1.5">
-                  <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                  Assistant Online
-                </p>
-              </div>
+      <div className="relative bg-dark-900 rounded-2xl overflow-hidden flex flex-col" style={{ maxHeight: 'calc(100vh - 100px)' }}>
+        {/* Header */}
+        <div className="bg-slate-800 border-b border-slate-700 px-5 py-4 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl overflow-hidden border border-slate-600">
+              <Image
+                src="/PerfioNix logo.png"
+                alt="Perfionix AI"
+                width={40}
+                height={40}
+                className="w-full h-full object-cover"
+              />
             </div>
-            <button
-              onClick={toggleWidget}
-              className="w-9 h-9 bg-white/5 hover:bg-white/10 border border-purple-500/20 hover:border-purple-500/40 rounded-xl flex items-center justify-center transition-all"
-              aria-label="Close assistant"
-            >
-              <X size={18} className="text-gray-400" />
-            </button>
+            <div>
+              <h3 className="font-semibold text-white font-space">
+                Perfionix AI
+              </h3>
+              <p className="text-xs text-slate-400 flex items-center gap-1.5">
+                <span className="w-2 h-2 bg-emerald-500 rounded-full" />
+                Assistant Online
+              </p>
+            </div>
           </div>
+          <button
+            onClick={toggleWidget}
+            className="w-8 h-8 bg-slate-700 hover:bg-slate-600 rounded-lg flex items-center justify-center transition-all"
+            aria-label="Close assistant"
+          >
+            <X size={18} className="text-slate-400" />
+          </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#030014] min-h-[300px] max-h-[400px]">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-dark-900 min-h-[300px] max-h-[400px]">
           {messages.map((message, index) => (
             <div
               key={`${message.role}-${index}`}
@@ -426,8 +415,8 @@ const ChatWidget = () => {
             >
               <div className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${
                 message.role === 'user'
-                  ? 'bg-gradient-to-br from-purple-500 to-pink-500'
-                  : 'bg-gradient-to-br from-cyan-500 to-purple-500'
+                  ? 'bg-primary-600'
+                  : 'bg-slate-700'
               }`}>
                 {message.role === 'user' ? (
                   <User className="w-4 h-4 text-white" />
@@ -438,10 +427,10 @@ const ChatWidget = () => {
 
               <div className={`max-w-[80%] ${message.role === 'user' ? 'text-right' : 'text-left'}`}>
                 <div
-                  className={`inline-block rounded-2xl px-4 py-3 text-sm text-left ${
+                  className={`inline-block rounded-xl px-4 py-3 text-sm text-left ${
                     message.role === 'user'
-                      ? 'bg-gradient-to-br from-purple-500/80 to-pink-500/80 text-white rounded-tr-sm'
-                      : 'bg-[#120a30] border border-purple-500/20 text-gray-200 rounded-tl-sm'
+                      ? 'bg-primary-600 text-white rounded-tr-sm'
+                      : 'bg-slate-800 border border-slate-700 text-gray-200 rounded-tl-sm'
                   }`}
                 >
                   {renderStructuredContent(message.content)}
@@ -452,17 +441,17 @@ const ChatWidget = () => {
 
           {isLoading && (
             <div className="flex gap-3">
-              <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-500 to-purple-500 flex items-center justify-center">
+              <div className="flex-shrink-0 w-8 h-8 rounded-lg bg-slate-700 flex items-center justify-center">
                 <Bot className="w-4 h-4 text-white" />
               </div>
-              <div className="bg-[#120a30] border border-purple-500/20 rounded-2xl rounded-tl-sm px-4 py-3">
+              <div className="bg-slate-800 border border-slate-700 rounded-xl rounded-tl-sm px-4 py-3">
                 <div className="flex items-center gap-2">
                   <div className="flex gap-1">
-                    <span className="w-2 h-2 bg-purple-400 rounded-full animate-bounce" />
-                    <span className="w-2 h-2 bg-cyan-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
-                    <span className="w-2 h-2 bg-pink-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
+                    <span className="w-2 h-2 bg-primary-400 rounded-full animate-bounce" />
+                    <span className="w-2 h-2 bg-primary-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
+                    <span className="w-2 h-2 bg-primary-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
                   </div>
-                  <span className="text-xs text-gray-500">Typing...</span>
+                  <span className="text-xs text-slate-500">Typing...</span>
                 </div>
               </div>
             </div>
@@ -470,7 +459,7 @@ const ChatWidget = () => {
           <div ref={messagesEndRef} />
         </div>
 
-        <div className="border-t border-purple-500/20 bg-[#0a0520] p-4">
+        <div className="border-t border-slate-700 bg-slate-800 p-4">
           <form onSubmit={handleSubmit}>
             <div className="relative">
               <textarea
@@ -478,16 +467,16 @@ const ChatWidget = () => {
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
                 rows={1}
-                className="w-full resize-none rounded-xl bg-[#120a30] border border-purple-500/20 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500/50 pl-4 pr-14 py-3.5 text-sm transition-all"
+                className="w-full resize-none rounded-lg bg-slate-900 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 pl-4 pr-14 py-3 text-sm transition-all"
                 placeholder="Ask me anything..."
                 disabled={isLoading}
-                style={{ minHeight: '48px', maxHeight: '120px' }}
+                style={{ minHeight: '46px', maxHeight: '120px' }}
               />
               <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
                 <button
                   type="submit"
                   disabled={isLoading || !input.trim()}
-                  className="p-2 rounded-lg bg-gradient-to-r from-purple-500 to-cyan-500 text-white disabled:opacity-50 disabled:cursor-not-allowed hover:from-purple-400 hover:to-cyan-400 transition-all"
+                  className="p-2 rounded-lg bg-primary-600 text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-primary-500 transition-all"
                   title="Send message"
                 >
                   <Send className="w-4 h-4" />
@@ -495,7 +484,7 @@ const ChatWidget = () => {
               </div>
             </div>
           </form>
-          <p className="text-[10px] text-gray-600 text-center mt-2">
+          <p className="text-[10px] text-slate-500 text-center mt-2">
             Powered by Perfionix AI • Press Enter to send
           </p>
         </div>

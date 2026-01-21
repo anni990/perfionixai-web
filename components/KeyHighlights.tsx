@@ -1,15 +1,14 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { 
-  Cpu, 
-  Sprout, 
-  Heart, 
-  Zap, 
-  Utensils, 
+import {
+  Cpu,
+  Sprout,
+  Heart,
+  Zap,
+  Utensils,
   CreditCard,
-  ArrowRight,
-  Sparkles
+  ArrowRight
 } from 'lucide-react'
 
 const KeyHighlights = () => {
@@ -18,127 +17,115 @@ const KeyHighlights = () => {
       icon: Cpu,
       title: 'AI Consulting & Product Development',
       description: 'Transform your business with cutting-edge AI solutions',
-      gradient: 'from-blue-500 to-cyan-500',
-      iconBg: 'bg-gradient-to-br from-blue-500/20 to-cyan-500/20',
-      iconColor: 'text-blue-400'
+      color: 'primary'
     },
     {
       icon: Sprout,
       title: 'Smart AgriTech Systems',
       description: 'Revolutionize agriculture with intelligent automation',
-      gradient: 'from-green-500 to-emerald-500',
-      iconBg: 'bg-gradient-to-br from-green-500/20 to-emerald-500/20',
-      iconColor: 'text-green-400'
+      color: 'emerald'
     },
     {
       icon: Heart,
       title: 'Next-Gen HealthTech Solutions',
       description: 'Enhance healthcare delivery with AI precision',
-      gradient: 'from-red-500 to-pink-500',
-      iconBg: 'bg-gradient-to-br from-red-500/20 to-pink-500/20',
-      iconColor: 'text-red-400'
+      color: 'rose'
     },
     {
       icon: Zap,
       title: 'AI in Renewable Energy',
       description: 'Optimize energy systems for sustainable future',
-      gradient: 'from-yellow-500 to-orange-500',
-      iconBg: 'bg-gradient-to-br from-yellow-500/20 to-orange-500/20',
-      iconColor: 'text-yellow-400'
+      color: 'amber'
     },
     {
       icon: Utensils,
       title: 'AI for Food Quality & Safety',
       description: 'Ensure food safety with intelligent monitoring',
-      gradient: 'from-orange-500 to-red-500',
-      iconBg: 'bg-gradient-to-br from-orange-500/20 to-red-500/20',
-      iconColor: 'text-orange-400'
+      color: 'orange'
     },
     {
       icon: CreditCard,
       title: 'Banking & FinTech Intelligence',
       description: 'Secure financial operations with AI analytics',
-      gradient: 'from-purple-500 to-pink-500',
-      iconBg: 'bg-gradient-to-br from-purple-500/20 to-pink-500/20',
-      iconColor: 'text-purple-400'
+      color: 'violet'
     }
   ]
 
+  const getColorClasses = (color: string) => {
+    const colors: Record<string, { bg: string; icon: string; border: string }> = {
+      primary: { bg: 'bg-primary-600/10', icon: 'text-primary-400', border: 'group-hover:border-primary-500/30' },
+      emerald: { bg: 'bg-emerald-600/10', icon: 'text-emerald-400', border: 'group-hover:border-emerald-500/30' },
+      rose: { bg: 'bg-rose-600/10', icon: 'text-rose-400', border: 'group-hover:border-rose-500/30' },
+      amber: { bg: 'bg-amber-600/10', icon: 'text-amber-400', border: 'group-hover:border-amber-500/30' },
+      orange: { bg: 'bg-orange-600/10', icon: 'text-orange-400', border: 'group-hover:border-orange-500/30' },
+      violet: { bg: 'bg-violet-600/10', icon: 'text-violet-400', border: 'group-hover:border-violet-500/30' }
+    }
+    return colors[color] || colors.primary
+  }
+
   return (
-    <section className="relative py-24 bg-slate-950 overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 cyber-grid opacity-20" />
-      <div className="absolute inset-0 particle-bg" />
-      
+    <section className="relative py-24 bg-dark-900 overflow-hidden">
+      {/* Subtle background */}
+      <div className="absolute inset-0 bg-gradient-to-b from-dark-800/50 to-dark-900" />
+
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ duration: 0.4 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="text-center mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 glass-effect rounded-full border border-primary-500/30">
-            <Sparkles className="w-4 h-4 text-primary-400" />
-            <span className="text-sm font-medium text-gray-300">Our Expertise</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 rounded-full bg-primary-600/10 border border-primary-500/20">
+            <span className="text-sm font-medium text-primary-400">Our Expertise</span>
           </div>
-          
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 font-space">
-            Key <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-secondary-400 to-accent-400">Highlights</span>
+
+          <h2 className="text-3xl md:text-5xl font-bold text-white mb-6 font-space">
+            Key <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 to-secondary-400">Highlights</span>
           </h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Discover our comprehensive AI solutions across multiple industries, 
+          <p className="text-lg text-slate-400 max-w-3xl mx-auto">
+            Discover our comprehensive AI solutions across multiple industries,
             powered by cutting-edge technology and innovation
           </p>
         </motion.div>
 
         {/* Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {highlights.map((highlight, index) => {
             const Icon = highlight.icon
+            const colorClasses = getColorClasses(highlight.color)
             return (
               <motion.div
                 key={index}
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.4, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="group relative"
+                className="group"
               >
-                {/* Animated Border */}
-                <div className="absolute -inset-0.5 bg-gradient-to-r opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl blur"
-                  style={{
-                    background: `linear-gradient(135deg, var(--tw-gradient-stops))`,
-                  }}
-                />
-                
-                {/* Card Content */}
-                <div className="relative glass-card rounded-2xl p-8 h-full hover-lift cursor-pointer border border-slate-700/50 group-hover:border-primary-500/50 transition-all duration-300">
+                {/* Card */}
+                <div className={`relative bg-slate-800/50 rounded-2xl p-8 h-full border border-slate-700/50 ${colorClasses.border} hover:bg-slate-800/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/20`}>
                   {/* Icon Container */}
-                  <div className={`relative w-16 h-16 ${highlight.iconBg} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                    <Icon className={`${highlight.iconColor} group-hover:animate-pulse`} size={32} />
-                    <div className="absolute inset-0 rounded-xl bg-gradient-to-br from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <div className={`w-14 h-14 ${colorClasses.bg} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                    <Icon className={colorClasses.icon} size={28} />
                   </div>
-                  
+
                   {/* Title */}
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-primary-400 group-hover:to-secondary-400 transition-all duration-300 font-space">
+                  <h3 className="text-xl font-semibold text-white mb-3 font-space">
                     {highlight.title}
                   </h3>
-                  
+
                   {/* Description */}
-                  <p className="text-gray-400 mb-6 leading-relaxed">
+                  <p className="text-slate-400 mb-6 leading-relaxed">
                     {highlight.description}
                   </p>
-                  
+
                   {/* Learn More Link */}
-                  <div className="flex items-center text-primary-400 font-semibold group-hover:text-primary-300 transition-colors">
+                  <div className="flex items-center text-primary-400 font-medium group-hover:text-primary-300 transition-colors">
                     <span className="mr-2">Learn More</span>
-                    <ArrowRight className="group-hover:translate-x-2 transition-transform duration-300" size={18} />
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
                   </div>
-                  
-                  {/* Shimmer Effect */}
-                  <div className="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 rounded-2xl" />
                 </div>
               </motion.div>
             )

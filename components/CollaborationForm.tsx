@@ -2,16 +2,16 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Send, Paperclip, X } from 'lucide-react'
+import { Send, Paperclip, X, User, Building2, Mail, Phone, Globe, FileText, Target, Clock } from 'lucide-react'
 
 const collaborationOptions = [
-  { id: 'ai-consulting', label: 'AI Consulting' },
-  { id: 'data-analytics', label: 'Data Analytics Solutions' },
-  { id: 'product-development', label: 'Product Development Partnership' },
-  { id: 'research-collaboration', label: 'Research Collaboration' },
-  { id: 'technology-integration', label: 'Technology Integration' },
-  { id: 'investment-funding', label: 'Investment / Funding' },
-  { id: 'other', label: 'Other (Please specify)' }
+  { id: 'ai-consulting', label: 'AI Consulting', color: 'purple' },
+  { id: 'data-analytics', label: 'Data Analytics', color: 'blue' },
+  { id: 'product-development', label: 'Product Development', color: 'pink' },
+  { id: 'research-collaboration', label: 'Research', color: 'cyan' },
+  { id: 'technology-integration', label: 'Tech Integration', color: 'orange' },
+  { id: 'investment-funding', label: 'Investment', color: 'green' },
+  { id: 'other', label: 'Other', color: 'slate' }
 ]
 
 const initialState = {
@@ -35,7 +35,7 @@ const CollaborationForm = () => {
   const [errorMessage, setErrorMessage] = useState('')
   const [fileName, setFileName] = useState<string>('')
 
-  const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = event.target
     setFormData((previous) => ({ ...previous, [name]: value }))
   }
@@ -55,7 +55,6 @@ const CollaborationForm = () => {
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     if (file) {
-      // Limit file size to 10MB
       if (file.size > 10 * 1024 * 1024) {
         setErrorMessage('File size must be less than 10MB')
         setStatus('error')
@@ -87,8 +86,7 @@ const CollaborationForm = () => {
     try {
       setStatus('loading')
       setErrorMessage('')
-      
-      // Create FormData to handle file upload
+
       const submitData = new FormData()
       Object.entries(formData).forEach(([key, value]) => {
         if (key === 'collaborationTypes') {
@@ -99,7 +97,7 @@ const CollaborationForm = () => {
           submitData.append(key, value as string)
         }
       })
-      
+
       const response = await fetch('/api/collaboration', {
         method: 'POST',
         body: submitData
@@ -120,267 +118,277 @@ const CollaborationForm = () => {
   }
 
   return (
-    <section className="relative py-24 bg-slate-950 overflow-hidden">
-      <div className="absolute inset-0 cyber-grid opacity-10" />
-      <div className="absolute inset-0 particle-bg" />
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-20 bg-[#0a0a0f]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
           viewport={{ once: true }}
-          className="glass-card rounded-3xl border border-slate-800/60 backdrop-blur-xl p-8 md:p-12 shadow-2xl"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-12">
-            <div className="space-y-6">
-              <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-primary-500/10 border border-primary-500/30 text-primary-300 text-sm font-medium">
-                <span className="w-2 h-2 rounded-full bg-primary-400 animate-pulse" />
-                Collaboration Request
-              </div>
-              <div className="space-y-3">
-                <h2 className="text-3xl md:text-4xl font-space font-semibold text-white leading-tight">
-                  Build the future with Perfionix AI
-                </h2>
-                <p className="text-gray-400 text-sm md:text-base leading-relaxed">
-                  Share your vision for partnership and our team will connect within 48 hours to explore opportunities.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-slate-900/70 border border-slate-800 p-5 text-sm text-gray-400 space-y-2">
-                <div className="flex items-center justify-between">
-                  <span>Response time</span>
-                  <span className="text-primary-300 font-medium">24-48 hrs</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span>Preferred channel</span>
-                  <span className="text-primary-300 font-medium">Email</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span>Partnership focus</span>
-                  <span className="text-primary-300 font-medium">Strategic AI initiatives</span>
-                </div>
-              </div>
-            </div>
+          {/* Form Header */}
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              Partnership Application
+            </h2>
+            <p className="text-slate-400">
+              Tell us about your project and how we can collaborate
+            </p>
+          </div>
 
-            <form onSubmit={handleSubmit} className="space-y-10">
-              <div className="space-y-6">
-                <h3 className="text-xl font-semibold text-white font-space">Contact Information</h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <label htmlFor="fullName" className="text-sm font-medium text-gray-300">Full Name *</label>
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="space-y-8">
+            {/* Contact Information */}
+            <div className="bg-[#111118] rounded-2xl border border-white/5 p-6 md:p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center">
+                  <User className="w-5 h-5 text-purple-400" />
+                </div>
+                <h3 className="text-lg font-semibold text-white">Contact Information</h3>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div>
+                  <label className="block text-sm text-slate-400 mb-2">Full Name *</label>
+                  <div className="relative">
                     <input
-                      id="fullName"
                       name="fullName"
                       value={formData.fullName}
                       onChange={handleChange}
                       required
-                      placeholder="Enter your full name"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                      placeholder="Your name !"
+                      className="w-full px-4 py-3 pl-11 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors"
                     />
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                   </div>
-                  <div className="space-y-2">
-                    <label htmlFor="companyName" className="text-sm font-medium text-gray-300">Company / Organization *</label>
+                </div>
+
+                <div>
+                  <label className="block text-sm text-slate-400 mb-2">Company *</label>
+                  <div className="relative">
                     <input
-                      id="companyName"
                       name="companyName"
                       value={formData.companyName}
                       onChange={handleChange}
                       required
-                      placeholder="Enter your company name"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                      placeholder="Your Company"
+                      className="w-full px-4 py-3 pl-11 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors"
                     />
+                    <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                   </div>
-                  <div className="space-y-2">
-                    <label htmlFor="role" className="text-sm font-medium text-gray-300">Designation / Role *</label>
+                </div>
+
+                <div>
+                  <label className="block text-sm text-slate-400 mb-2">Role *</label>
+                  <input
+                    name="role"
+                    value={formData.role}
+                    onChange={handleChange}
+                    required
+                    placeholder="CEO, CTO, Product Manager..."
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm text-slate-400 mb-2">Email *</label>
+                  <div className="relative">
                     <input
-                      id="role"
-                      name="role"
-                      value={formData.role}
-                      onChange={handleChange}
-                      required
-                      placeholder="e.g., CEO, CTO, Product Manager"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="email" className="text-sm font-medium text-gray-300">Email Address *</label>
-                    <input
-                      id="email"
                       type="email"
                       name="email"
                       value={formData.email}
                       onChange={handleChange}
                       required
-                      placeholder="Business email preferred"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                      placeholder="you@company.com"
+                      className="w-full px-4 py-3 pl-11 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors"
                     />
+                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                   </div>
-                  <div className="space-y-2">
-                    <label htmlFor="phone" className="text-sm font-medium text-gray-300">Phone Number *</label>
+                </div>
+
+                <div>
+                  <label className="block text-sm text-slate-400 mb-2">Phone *</label>
+                  <div className="relative">
                     <input
-                      id="phone"
                       name="phone"
                       value={formData.phone}
                       onChange={handleChange}
                       required
-                      placeholder="Include country code"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                      placeholder="+91 1234567890"
+                      className="w-full px-4 py-3 pl-11 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors"
                     />
+                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                   </div>
-                  <div className="space-y-2">
-                    <label htmlFor="website" className="text-sm font-medium text-gray-300">Company Website / LinkedIn</label>
+                </div>
+
+                <div>
+                  <label className="block text-sm text-slate-400 mb-2">Website / LinkedIn</label>
+                  <div className="relative">
                     <input
-                      id="website"
                       name="website"
                       value={formData.website}
                       onChange={handleChange}
-                      placeholder="Optional"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                      placeholder="https://..."
+                      className="w-full px-4 py-3 pl-11 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors"
                     />
+                    <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                   </div>
                 </div>
               </div>
+            </div>
 
-              <div className="space-y-6">
-                <h3 className="text-xl font-semibold text-white font-space">Collaboration Details</h3>
-                <div className="space-y-4">
-                  <p className="text-sm text-gray-400">Type of Collaboration *</p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    {collaborationOptions.map((option) => (
-                      <label
-                        key={option.id}
-                        className={`flex items-center gap-3 px-4 py-3 rounded-xl border transition cursor-pointer ${
-                          formData.collaborationTypes.includes(option.id)
-                            ? 'border-primary-500 bg-primary-500/10 text-primary-200'
-                            : 'border-slate-700 bg-slate-900/50 text-gray-300 hover:border-primary-500/60'
-                        }`}
-                      >
-                        <input
-                          type="checkbox"
-                          className="rounded border-slate-600 text-primary-500 focus:ring-primary-500"
-                          checked={formData.collaborationTypes.includes(option.id)}
-                          onChange={() => handleCheckboxChange(option.id)}
-                        />
-                        <span className="text-sm font-medium">{option.label}</span>
-                      </label>
-                    ))}
-                  </div>
-                  {formData.collaborationTypes.includes('other') && (
-                    <div className="space-y-2">
-                      <label htmlFor="otherCollaboration" className="text-sm font-medium text-gray-300">Please specify</label>
-                      <input
-                        id="otherCollaboration"
-                        name="otherCollaboration"
-                        value={formData.otherCollaboration}
-                        onChange={handleChange}
-                        placeholder="Describe your collaboration type"
-                        className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
-                      />
-                    </div>
-                  )}
+            {/* Collaboration Type */}
+            <div className="bg-[#111118] rounded-2xl border border-white/5 p-6 md:p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-pink-500/10 flex items-center justify-center">
+                  <Target className="w-5 h-5 text-pink-400" />
                 </div>
-                <div className="space-y-6">
-                  <div className="space-y-2">
-                    <label htmlFor="idea" className="text-sm font-medium text-gray-300">Briefly describe your idea / proposal *</label>
-                    <textarea
-                      id="idea"
-                      name="idea"
-                      value={formData.idea}
-                      onChange={handleChange}
-                      required
-                      rows={4}
-                      placeholder="Explain your vision or area of collaboration"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition resize-none"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium text-gray-300">Attach Document (Optional)</label>
+                <h3 className="text-lg font-semibold text-white">Collaboration Type *</h3>
+              </div>
+
+              <div className="flex flex-wrap gap-3">
+                {collaborationOptions.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => handleCheckboxChange(option.id)}
+                    className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                      formData.collaborationTypes.includes(option.id)
+                        ? 'bg-purple-500 text-white shadow-lg shadow-purple-500/25'
+                        : 'bg-white/5 text-slate-400 border border-white/10 hover:border-purple-500/50 hover:text-white'
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+
+              {formData.collaborationTypes.includes('other') && (
+                <div className="mt-4">
+                  <input
+                    name="otherCollaboration"
+                    value={formData.otherCollaboration}
+                    onChange={handleChange}
+                    placeholder="Please specify..."
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors"
+                  />
+                </div>
+              )}
+            </div>
+
+            {/* Project Details */}
+            <div className="bg-[#111118] rounded-2xl border border-white/5 p-6 md:p-8">
+              <div className="flex items-center gap-3 mb-6">
+                <div className="w-10 h-10 rounded-xl bg-orange-500/10 flex items-center justify-center">
+                  <FileText className="w-5 h-5 text-orange-400" />
+                </div>
+                <h3 className="text-lg font-semibold text-white">Project Details</h3>
+              </div>
+
+              <div className="space-y-5">
+                <div>
+                  <label className="block text-sm text-slate-400 mb-2">Describe your idea / proposal *</label>
+                  <textarea
+                    name="idea"
+                    value={formData.idea}
+                    onChange={handleChange}
+                    required
+                    rows={4}
+                    placeholder="Tell us about your vision and what you'd like to build together..."
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors resize-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm text-slate-400 mb-2">Objective of collaboration *</label>
+                  <textarea
+                    name="objective"
+                    value={formData.objective}
+                    onChange={handleChange}
+                    required
+                    rows={3}
+                    placeholder="What do you hope to achieve through this partnership?"
+                    className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-purple-500 transition-colors resize-none"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-sm text-slate-400 mb-2">Timeline</label>
                     <div className="relative">
-                      <input
-                        type="file"
-                        id="attachment"
-                        onChange={handleFileChange}
-                        accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg"
-                        className="hidden"
-                      />
-                      {!fileName ? (
-                        <label
-                          htmlFor="attachment"
-                          className="flex items-center justify-center gap-2 w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700 border-dashed text-gray-400 hover:border-primary-500 hover:text-primary-400 transition cursor-pointer"
-                        >
-                          <Paperclip size={18} />
-                          <span className="text-sm">Click to attach file (Max 10MB)</span>
-                        </label>
-                      ) : (
-                        <div className="flex items-center justify-between px-4 py-3 rounded-xl bg-primary-500/10 border border-primary-500/30">
-                          <div className="flex items-center gap-2 text-primary-300">
-                            <Paperclip size={18} />
-                            <span className="text-sm font-medium truncate">{fileName}</span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={removeFile}
-                            className="p-1 hover:bg-red-500/20 rounded-lg transition"
-                          >
-                            <X size={18} className="text-red-400" />
-                          </button>
-                        </div>
-                      )}
+                      <select
+                        name="timeline"
+                        value={formData.timeline}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 pl-11 bg-white/5 border border-white/10 rounded-xl text-white focus:outline-none focus:border-purple-500 transition-colors appearance-none cursor-pointer"
+                      >
+                        <option value="" className="bg-[#111118]">Select timeline</option>
+                        <option value="immediate" className="bg-[#111118]">Immediate (1-2 weeks)</option>
+                        <option value="short" className="bg-[#111118]">Short-term (1-3 months)</option>
+                        <option value="medium" className="bg-[#111118]">Medium-term (3-6 months)</option>
+                        <option value="long" className="bg-[#111118]">Long-term (6+ months)</option>
+                        <option value="flexible" className="bg-[#111118]">Flexible</option>
+                      </select>
+                      <Clock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                     </div>
-                    <p className="text-xs text-gray-500">Supported formats: PDF, DOC, DOCX, TXT, PNG, JPG</p>
                   </div>
-                  <div className="space-y-2">
-                    <label htmlFor="objective" className="text-sm font-medium text-gray-300">Objective of collaboration *</label>
-                    <textarea
-                      id="objective"
-                      name="objective"
-                      value={formData.objective}
-                      onChange={handleChange}
-                      required
-                      rows={3}
-                      placeholder="e.g., Co-develop AI solutions, automate operations, enhance product features"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition resize-none"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="timeline" className="text-sm font-medium text-gray-300">Expected timeline or duration</label>
+
+                  <div>
+                    <label className="block text-sm text-slate-400 mb-2">Attachment (Optional)</label>
                     <input
-                      id="timeline"
-                      name="timeline"
-                      value={formData.timeline}
-                      onChange={handleChange}
-                      placeholder="Share any target dates or phases"
-                      className="w-full px-4 py-3 rounded-xl bg-slate-900/60 border border-slate-700 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                      type="file"
+                      id="attachment"
+                      onChange={handleFileChange}
+                      accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg"
+                      className="hidden"
                     />
+                    {!fileName ? (
+                      <label
+                        htmlFor="attachment"
+                        className="flex items-center justify-center gap-2 w-full px-4 py-3 bg-white/5 border border-white/10 border-dashed rounded-xl text-slate-400 hover:border-purple-500 hover:text-purple-400 transition-colors cursor-pointer"
+                      >
+                        <Paperclip className="w-4 h-4" />
+                        <span className="text-sm">Attach file (Max 10MB)</span>
+                      </label>
+                    ) : (
+                      <div className="flex items-center justify-between px-4 py-3 bg-purple-500/10 border border-purple-500/30 rounded-xl">
+                        <div className="flex items-center gap-2 text-purple-300 min-w-0">
+                          <Paperclip className="w-4 h-4 flex-shrink-0" />
+                          <span className="text-sm truncate">{fileName}</span>
+                        </div>
+                        <button type="button" onClick={removeFile} className="p-1 hover:bg-red-500/20 rounded-lg transition">
+                          <X className="w-4 h-4 text-red-400" />
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
+            </div>
 
-              <div className="space-y-4">
-                {status === 'error' && (
-                  <div className="rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-200">
-                    {errorMessage}
-                  </div>
-                )}
-                {status === 'success' && (
-                  <div className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
-                    Thank you for reaching out. Our team will connect with you shortly.
-                  </div>
-                )}
-                <button
-                  type="submit"
-                  disabled={status === 'loading'}
-                  className="group relative w-full px-8 py-4 rounded-2xl font-semibold text-lg overflow-hidden transition-transform duration-300 hover:scale-[1.02] disabled:opacity-60 disabled:hover:scale-100"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary-500 via-secondary-500 to-accent-500" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-primary-600 via-secondary-600 to-accent-600 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="relative flex items-center justify-center gap-2 text-white">
-                    {status === 'loading' ? 'Sending...' : 'Submit collaboration request'}
-                    <Send className="transition-transform group-hover:translate-x-1" size={20} />
-                  </span>
-                </button>
+            {/* Status Messages */}
+            {status === 'error' && (
+              <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl text-red-300 text-sm">
+                {errorMessage}
               </div>
-            </form>
-          </div>
+            )}
+            {status === 'success' && (
+              <div className="p-4 bg-green-500/10 border border-green-500/30 rounded-xl text-green-300 text-sm">
+                Thank you! Your partnership request has been submitted. We&apos;ll be in touch within 48 hours.
+              </div>
+            )}
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={status === 'loading'}
+              className="group w-full relative px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 rounded-xl font-semibold text-white overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(168,85,247,0.4)] disabled:opacity-60"
+            >
+              <span className="relative flex items-center justify-center gap-2">
+                {status === 'loading' ? 'Submitting...' : 'Submit Partnership Request'}
+                <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              </span>
+            </button>
+          </form>
         </motion.div>
       </div>
     </section>

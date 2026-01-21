@@ -1,62 +1,75 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Cpu, Sparkles, Zap } from 'lucide-react'
+import { ArrowDown } from 'lucide-react'
 
 const ServicesHero = () => {
   return (
-    <section className="relative min-h-[70vh] flex items-center justify-center py-24 bg-slate-950 overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 cyber-grid opacity-20" />
-      <div className="absolute inset-0 particle-bg" />
-      
-      {/* Gradient Orbs */}
-      <div className="absolute top-20 left-10 w-96 h-96 bg-primary-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" />
-      <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent-500 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style={{ animationDelay: '2s' }} />
-      
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative min-h-[60vh] flex items-center justify-center bg-[#0a0a0f] pt-20 overflow-hidden">
+      {/* Animated gradient background */}
+      <div className="absolute inset-0">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-radial from-orange-500/10 via-transparent to-transparent rounded-full" />
+      </div>
+
+      {/* Grid lines */}
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:100px_100px]" />
+
+      <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
+        {/* Overline */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-center"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="mb-6"
         >
-          {/* Icon Badge */}
+          <span className="inline-block px-4 py-1.5 text-xs font-semibold tracking-[0.2em] uppercase text-orange-400 border border-orange-500/30 rounded-full">
+            Our Services
+          </span>
+        </motion.div>
+
+        {/* Main Title */}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-6 tracking-tight"
+        >
+          We Build
+          <br />
+          <span className="bg-gradient-to-r from-orange-400 via-rose-400 to-orange-400 bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient">
+            AI Solutions
+          </span>
+        </motion.h1>
+
+        {/* Subtitle */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-12"
+        >
+          From concept to deployment, we craft intelligent systems that transform how businesses operate
+        </motion.p>
+
+        {/* Scroll indicator */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="flex flex-col items-center gap-2"
+        >
+          <span className="text-xs text-slate-500 uppercase tracking-wider">Explore Services</span>
           <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="flex justify-center mb-8"
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
           >
-            <div className="relative w-24 h-24 glass-card rounded-2xl flex items-center justify-center border border-primary-500/50 neon-glow animate-float">
-              <Cpu className="text-primary-400" size={48} />
-              <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-secondary-500/20 rounded-2xl" />
-            </div>
+            <ArrowDown className="w-5 h-5 text-slate-500" />
           </motion.div>
-
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 glass-effect rounded-full border border-primary-500/30">
-            <Sparkles className="w-4 h-4 text-primary-400" />
-            <span className="text-sm font-medium text-gray-300">Our Services</span>
-            <Zap className="w-4 h-4 text-accent-400" />
-          </div>
-
-          {/* Main Heading */}
-          <h1 className="text-5xl md:text-7xl font-bold mb-8 font-space">
-            <span className="text-white">AI Consulting & </span>
-            <span className="block mt-2 text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-secondary-400 to-accent-400 neon-text">
-              Development
-            </span>
-          </h1>
-
-          {/* Description */}
-          <p className="text-lg md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed mb-8">
-            Perfionix AI offers <span className="text-primary-400 font-semibold">end-to-end AI strategy</span> and implementation services that align with your organization's goals. 
-            From roadmap design to deployment, we ensure your <span className="text-accent-400 font-semibold">AI transformation journey</span> is smooth and successful.
-          </p>
         </motion.div>
       </div>
+
+      {/* Bottom fade */}
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#0a0a0f] to-transparent" />
     </section>
   )
 }

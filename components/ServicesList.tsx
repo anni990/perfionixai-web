@@ -1,7 +1,8 @@
 'use client'
 
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { 
+import {
   Route,
   TrendingUp,
   MessageSquare,
@@ -10,118 +11,249 @@ import {
   Database,
   Cloud,
   Code,
-  Layers
+  Layers,
+  ArrowUpRight,
+  ChevronRight
 } from 'lucide-react'
 
 const ServicesList = () => {
+  const [hoveredId, setHoveredId] = useState<number | null>(null)
+
   const services = [
     {
+      id: 1,
+      number: '01',
       icon: Route,
-      title: 'AI Roadmap Design',
-      description: 'Strategic planning and roadmap development for successful AI implementation across your organization.'
+      title: 'AI Strategy & Consulting',
+      shortDesc: 'Roadmap Design',
+      description: 'We help you navigate the AI landscape with strategic planning, technology assessment, and implementation roadmaps tailored to your business objectives.',
+      tags: ['Strategy', 'Assessment', 'ROI Planning'],
     },
     {
+      id: 2,
+      number: '02',
       icon: TrendingUp,
-      title: 'Predictive Analytics & Forecasting',
-      description: 'Advanced analytics solutions that help predict trends, optimize operations, and drive data-driven decisions.'
+      title: 'Predictive Analytics',
+      shortDesc: 'Data-Driven Insights',
+      description: 'Transform your data into actionable insights with advanced forecasting models, trend analysis, and predictive intelligence solutions.',
+      tags: ['Forecasting', 'Analytics', 'Insights'],
     },
     {
+      id: 3,
+      number: '03',
       icon: MessageSquare,
-      title: 'Natural Language Processing (NLP)',
-      description: 'Intelligent text and speech processing solutions for chatbots, sentiment analysis, and content understanding.'
+      title: 'Natural Language Processing',
+      shortDesc: 'Language AI',
+      description: 'Build intelligent conversational AI, sentiment analysis systems, and document processing solutions that understand human language.',
+      tags: ['Chatbots', 'NLP', 'Text Analysis'],
     },
     {
+      id: 4,
+      number: '04',
       icon: Eye,
-      title: 'Computer Vision & Image Recognition',
-      description: 'Cutting-edge visual AI solutions for object detection, image classification, and automated visual inspection.'
+      title: 'Computer Vision',
+      shortDesc: 'Visual Intelligence',
+      description: 'Implement image recognition, object detection, and visual analysis systems for quality control, security, and automation.',
+      tags: ['Detection', 'Recognition', 'OCR'],
     },
     {
-      icon: Cog,
-      title: 'AI Automation Systems',
-      description: 'Streamline workflows and reduce manual tasks with intelligent automation and robotic process automation.'
-    },
-    {
+      id: 5,
+      number: '05',
       icon: Database,
-      title: 'Generative AI Integration',
-      description: 'Harness the power of generative AI for content creation, design assistance, and innovative applications.'
+      title: 'Generative AI & LLMs',
+      shortDesc: 'Next-Gen AI',
+      description: 'Harness the power of large language models and generative AI for content creation, RAG systems, and intelligent automation.',
+      tags: ['LLM', 'RAG', 'Gen AI'],
     },
     {
+      id: 6,
+      number: '06',
+      icon: Cog,
+      title: 'AI Automation',
+      shortDesc: 'Smart Workflows',
+      description: 'Automate complex business processes with intelligent workflow automation, document processing, and decision systems.',
+      tags: ['RPA', 'Workflows', 'Automation'],
+    },
+    {
+      id: 7,
+      number: '07',
       icon: Cloud,
-      title: 'Cloud AI Deployment',
-      description: 'Seamless deployment of AI solutions on cloud platforms with scalability, security, and performance optimization.'
+      title: 'Cloud AI Infrastructure',
+      shortDesc: 'Scalable Deployment',
+      description: 'Deploy and scale AI solutions on cloud platforms with optimized infrastructure, monitoring, and cost management.',
+      tags: ['AWS', 'GCP', 'MLOps'],
     },
     {
+      id: 8,
+      number: '08',
       icon: Code,
-      title: 'Web Development',
-      description: 'Modern, responsive web applications tailored to your brand with seamless integrations and optimized performance.'
+      title: 'Custom Development',
+      shortDesc: 'Full-Stack Solutions',
+      description: 'End-to-end software development with AI integration, from web applications to mobile solutions and APIs.',
+      tags: ['Web', 'Mobile', 'APIs'],
     },
     {
+      id: 9,
+      number: '09',
       icon: Layers,
-      title: 'Software Development',
-      description: 'End-to-end software engineering services from architecture to deployment across web, desktop, and mobile platforms.'
-    }
+      title: 'Data Engineering',
+      shortDesc: 'Data Infrastructure',
+      description: 'Build robust data pipelines, warehouses, and lakes that power your AI and analytics initiatives.',
+      tags: ['ETL', 'Pipelines', 'Data Lakes'],
+    },
   ]
 
   return (
-    <section className="relative py-24 bg-slate-950 overflow-hidden">
-      {/* Background Effects */}
-      <div className="absolute inset-0 cyber-grid opacity-10" />
-      <div className="absolute inset-0 particle-bg" />
-      
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative py-20 bg-[#0a0a0f]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="text-center mb-20"
+          className="flex items-center justify-between mb-16"
         >
-          <h2 className="text-4xl md:text-6xl font-bold text-white mb-6 font-space">
-            Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-400 via-secondary-400 to-accent-400">Services</span>
-          </h2>
-          <p className="text-xl text-gray-400 max-w-3xl mx-auto">
-            Comprehensive AI solutions tailored to transform your business operations
-          </p>
+          <div>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
+              What We Do
+            </h2>
+            <p className="text-slate-500">9 specialized services to power your AI journey</p>
+          </div>
+          <a
+            href="/contact"
+            className="hidden md:flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-orange-400 border border-orange-500/30 rounded-full hover:bg-orange-500/10 transition-colors"
+          >
+            Get Quote
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Services List */}
+        <div className="space-y-4">
           {services.map((service, index) => {
             const Icon = service.icon
+            const isHovered = hoveredId === service.id
+
             return (
               <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
+                key={service.id}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="group relative"
+                transition={{ delay: index * 0.05 }}
+                onMouseEnter={() => setHoveredId(service.id)}
+                onMouseLeave={() => setHoveredId(null)}
+                className="group cursor-pointer"
               >
-                {/* Animated Border */}
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-primary-500 to-secondary-500 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl blur" />
-                
-                {/* Card Content */}
-                <div className="relative glass-card rounded-2xl p-6 h-full hover-lift border border-slate-700/50 group-hover:border-primary-500/50 transition-all">
-                  <div className="flex items-start gap-4 mb-4">
-                    <div className="w-14 h-14 bg-gradient-to-br from-primary-500/20 to-secondary-500/20 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
-                      <Icon className="text-primary-400 group-hover:animate-pulse" size={28} />
+                <div className={`relative border-b border-white/5 py-6 md:py-8 transition-all duration-300 ${isHovered ? 'border-orange-500/30' : ''}`}>
+                  {/* Background highlight */}
+                  <div className={`absolute inset-0 bg-gradient-to-r from-orange-500/5 to-transparent transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />
+
+                  <div className="relative flex items-start md:items-center gap-4 md:gap-8">
+                    {/* Number */}
+                    <span className={`text-sm font-mono transition-colors duration-300 ${isHovered ? 'text-orange-400' : 'text-slate-600'}`}>
+                      {service.number}
+                    </span>
+
+                    {/* Icon */}
+                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${isHovered ? 'bg-orange-500/20' : 'bg-white/5'}`}>
+                      <Icon className={`w-5 h-5 transition-colors duration-300 ${isHovered ? 'text-orange-400' : 'text-slate-500'}`} />
                     </div>
-                    <div className="flex-1">
-                      <h3 className="text-xl font-bold text-white mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-primary-400 group-hover:to-secondary-400 transition-all font-space">
-                        {service.title}
-                      </h3>
-                      <p className="text-gray-400 leading-relaxed">
-                        {service.description}
-                      </p>
+
+                    {/* Content */}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-4">
+                        <h3 className={`text-lg md:text-xl font-semibold transition-colors duration-300 ${isHovered ? 'text-white' : 'text-slate-300'}`}>
+                          {service.title}
+                        </h3>
+                        <span className="text-xs text-slate-600 md:px-2 md:py-1 md:bg-white/5 md:rounded">
+                          {service.shortDesc}
+                        </span>
+                      </div>
+
+                      {/* Expanded content */}
+                      <motion.div
+                        initial={false}
+                        animate={{ height: isHovered ? 'auto' : 0, opacity: isHovered ? 1 : 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="overflow-hidden"
+                      >
+                        <p className="text-sm text-slate-500 mt-3 max-w-2xl">
+                          {service.description}
+                        </p>
+                        <div className="flex flex-wrap gap-2 mt-3">
+                          {service.tags.map((tag, idx) => (
+                            <span
+                              key={idx}
+                              className="px-2.5 py-1 text-xs bg-white/5 text-slate-400 rounded-md"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      </motion.div>
+                    </div>
+
+                    {/* Arrow */}
+                    <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${isHovered ? 'bg-orange-500 text-white' : 'bg-white/5 text-slate-600'}`}>
+                      <ChevronRight className={`w-5 h-5 transition-transform duration-300 ${isHovered ? 'translate-x-0.5' : ''}`} />
                     </div>
                   </div>
-                  
-                  {/* Shimmer Effect */}
-                  <div className="absolute inset-0 shimmer opacity-0 group-hover:opacity-100 rounded-2xl" />
                 </div>
               </motion.div>
             )
           })}
         </div>
+
+        {/* Bottom CTA */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mt-16 text-center"
+        >
+          <p className="text-slate-500 mb-6">
+            Don&apos;t see what you need? We build custom solutions too.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="/contact"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-orange-500 to-rose-500 text-white font-semibold rounded-xl hover:shadow-[0_0_30px_rgba(249,115,22,0.3)] transition-all duration-300"
+            >
+              Start a Project
+              <ArrowUpRight className="w-5 h-5" />
+            </a>
+            <a
+              href="/collaboration"
+              className="inline-flex items-center gap-2 px-8 py-4 border border-white/10 text-white font-semibold rounded-xl hover:bg-white/5 transition-all duration-300"
+            >
+              Partner With Us
+            </a>
+          </div>
+        </motion.div>
+
+        {/* Stats Strip */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          className="mt-20 pt-12 border-t border-white/5"
+        >
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { value: '50+', label: 'Projects Delivered' },
+              { value: '99%', label: 'Client Satisfaction' },
+              { value: '24/7', label: 'Support Available' },
+              { value: '3x', label: 'Faster Deployment' },
+            ].map((stat, index) => (
+              <div key={index} className="text-center">
+                <div className="text-3xl md:text-4xl font-bold text-white mb-1">{stat.value}</div>
+                <div className="text-sm text-slate-500">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </section>
   )

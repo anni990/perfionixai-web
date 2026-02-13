@@ -48,7 +48,7 @@ const ProductsList = () => {
   return (
     <section className="relative bg-[#050507] overflow-hidden">
       {/* Ambient Background */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 pointer-events-none">
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:60px_60px]" />
       </div>
 
@@ -56,9 +56,9 @@ const ProductsList = () => {
         {/* ═══════════════════════════════════════════════════════════════════════════
             PRODUCT 1: AICODEPRACTITIONER
         ═══════════════════════════════════════════════════════════════════════════ */}
-        <div className="relative py-24 overflow-hidden">
+        <div id="aicodepractitioner" className="relative py-24 overflow-hidden scroll-mt-20">
           {/* Floating Gradient Orb */}
-          <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-gradient-to-bl from-violet-500/10 via-purple-500/5 to-transparent rounded-full blur-[120px]" />
+          <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-gradient-to-bl from-violet-500/10 via-purple-500/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Product Header */}
@@ -105,12 +105,12 @@ const ProductsList = () => {
                   ))}
                 </div>
 
-                <div className="flex flex-wrap gap-4">
+                <div className="relative z-20 flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <a
                     href="https://aicp.perfionixai.com/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-400 hover:to-purple-500 transition-all duration-300 shadow-lg shadow-violet-500/25 hover:-translate-y-1"
+                    className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-400 hover:to-purple-500 active:scale-95 transition-all duration-300 shadow-lg shadow-violet-500/25 hover:-translate-y-1"
                   >
                     <Rocket className="w-5 h-5" />
                     Explore AICP
@@ -118,7 +118,7 @@ const ProductsList = () => {
                   </a>
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl font-semibold text-white border border-white/10 hover:bg-white/5 transition-all duration-300"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl font-semibold text-white border border-white/10 hover:bg-white/5 active:scale-95 transition-all duration-300"
                   >
                     Request Demo
                   </Link>
@@ -133,7 +133,7 @@ const ProductsList = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="relative"
               >
-                <div className="absolute -inset-4 bg-gradient-to-r from-violet-500/20 to-purple-500/20 rounded-[40px] blur-2xl" />
+                <div className="absolute -inset-4 bg-gradient-to-r from-violet-500/20 to-purple-500/20 rounded-[40px] blur-2xl pointer-events-none" />
                 <div className="relative bg-gradient-to-br from-slate-900/90 to-slate-800/50 backdrop-blur-xl rounded-[32px] border border-white/10 p-8">
                   {/* Learning Path Visual */}
                   <div className="flex items-center justify-center gap-3 mb-8">
@@ -173,7 +173,7 @@ const ProductsList = () => {
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4"
+              className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4"
             >
               {[
                 { icon: Code, title: '500+ Problems', desc: 'Python to Deep Learning' },
@@ -204,9 +204,9 @@ const ProductsList = () => {
         {/* ═══════════════════════════════════════════════════════════════════════════
             PRODUCT 2: DOCNAVIGATOR AI
         ═══════════════════════════════════════════════════════════════════════════ */}
-        <div className="relative py-24 overflow-hidden">
+        <div id="docnavigator" className="relative py-24 overflow-hidden scroll-mt-20">
           {/* Floating Gradient Orb */}
-          <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-emerald-500/10 via-cyan-500/5 to-transparent rounded-full blur-[100px]" />
+          <div className="absolute top-1/2 left-0 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-r from-emerald-500/10 via-cyan-500/5 to-transparent rounded-full blur-[100px] pointer-events-none" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Product Header - Reversed Layout */}
@@ -219,7 +219,7 @@ const ProductsList = () => {
                 transition={{ duration: 0.6 }}
                 className="relative order-2 lg:order-1"
               >
-                <div className="absolute -inset-4 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 rounded-[40px] blur-2xl" />
+                <div className="absolute -inset-4 bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 rounded-[40px] blur-2xl pointer-events-none" />
                 <div className="relative bg-gradient-to-br from-slate-900/90 to-slate-800/50 backdrop-blur-xl rounded-[32px] border border-white/10 p-8">
                   {/* How it Works Visual */}
                   <div className="flex items-center justify-center gap-4 mb-8">
@@ -296,16 +296,18 @@ const ProductsList = () => {
                   ))}
                 </div>
 
-                <a
-                  href="https://docnavigator.perfionixai.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 transition-all duration-300 shadow-lg shadow-emerald-500/25 hover:-translate-y-1"
-                >
-                  <Rocket className="w-5 h-5" />
-                  Try DocNavigator
-                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
+                <div className="relative z-20">
+                  <a
+                    href="https://docnavigator.perfionixai.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 active:scale-95 transition-all duration-300 shadow-lg shadow-emerald-500/25 hover:-translate-y-1 w-full sm:w-auto"
+                  >
+                    <Rocket className="w-5 h-5" />
+                    Try DocNavigator
+                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
+                </div>
               </motion.div>
             </div>
 
@@ -344,9 +346,9 @@ const ProductsList = () => {
         {/* ═══════════════════════════════════════════════════════════════════════════
             PRODUCT 3: FRIDAY VOICE ASSISTANT
         ═══════════════════════════════════════════════════════════════════════════ */}
-        <div className="relative py-24 overflow-hidden">
+        <div id="friday" className="relative py-24 overflow-hidden scroll-mt-20">
           {/* Floating Gradient Orb */}
-          <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-gradient-to-bl from-orange-500/10 via-red-500/5 to-transparent rounded-full blur-[120px]" />
+          <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-gradient-to-bl from-orange-500/10 via-red-500/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Product Header */}
@@ -381,16 +383,18 @@ const ProductsList = () => {
                   ))}
                 </div>
 
-                <a
-                  href="https://voicebot.perfionixai.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 transition-all duration-300 shadow-lg shadow-orange-500/25 hover:-translate-y-1"
-                >
-                  <Mic className="w-5 h-5" />
-                  Talk to Friday
-                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
+                <div className="relative z-20">
+                  <a
+                    href="https://voicebot.perfionixai.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 active:scale-95 transition-all duration-300 shadow-lg shadow-orange-500/25 hover:-translate-y-1 w-full sm:w-auto"
+                  >
+                    <Mic className="w-5 h-5" />
+                    Talk to Friday
+                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
+                </div>
               </motion.div>
 
               {/* Right: Visual */}
@@ -401,7 +405,7 @@ const ProductsList = () => {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="relative"
               >
-                <div className="absolute -inset-4 bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-[40px] blur-2xl" />
+                <div className="absolute -inset-4 bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-[40px] blur-2xl pointer-events-none" />
                 <div className="relative bg-gradient-to-br from-slate-900/90 to-slate-800/50 backdrop-blur-xl rounded-[32px] border border-white/10 p-8 md:p-12">
                   {/* Voice Visualizer */}
                   <div className="flex items-center justify-center mb-8">
@@ -470,9 +474,9 @@ const ProductsList = () => {
         {/* ═══════════════════════════════════════════════════════════════════════════
             PRODUCT 4: RENEWFORECAST
         ═══════════════════════════════════════════════════════════════════════════ */}
-        <div className="relative py-24 overflow-hidden">
+        <div id="renewforecast" className="relative py-24 overflow-hidden scroll-mt-20">
           {/* Floating Gradient Orb */}
-          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-green-500/10 via-teal-500/5 to-transparent rounded-full blur-[100px]" />
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-gradient-to-tr from-green-500/10 via-teal-500/5 to-transparent rounded-full blur-[100px] pointer-events-none" />
 
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             {/* Product Header - Reversed */}
@@ -485,7 +489,7 @@ const ProductsList = () => {
                 transition={{ duration: 0.6 }}
                 className="relative order-2 lg:order-1"
               >
-                <div className="absolute -inset-4 bg-gradient-to-r from-green-500/20 to-teal-500/20 rounded-[40px] blur-2xl" />
+                <div className="absolute -inset-4 bg-gradient-to-r from-green-500/20 to-teal-500/20 rounded-[40px] blur-2xl pointer-events-none" />
                 <div className="relative bg-gradient-to-br from-slate-900/90 to-slate-800/50 backdrop-blur-xl rounded-[32px] border border-white/10 p-8">
                   {/* Energy Icons */}
                   <div className="flex items-center justify-center gap-8 mb-8">
@@ -554,16 +558,18 @@ const ProductsList = () => {
                   </span>
                 </div>
 
-                <a
-                  href="http://renewforecast.perfionixai.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-400 hover:to-teal-500 transition-all duration-300 shadow-lg shadow-green-500/25 hover:-translate-y-1"
-                >
-                  <Rocket className="w-5 h-5" />
-                  Try RenewForecast
-                  <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </a>
+                <div className="relative z-20">
+                  <a
+                    href="http://renewforecast.perfionixai.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-400 hover:to-teal-500 active:scale-95 transition-all duration-300 shadow-lg shadow-green-500/25 hover:-translate-y-1 w-full sm:w-auto"
+                  >
+                    <Rocket className="w-5 h-5" />
+                    Try RenewForecast
+                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </a>
+                </div>
               </motion.div>
             </div>
 
@@ -608,8 +614,8 @@ const ProductsList = () => {
             viewport={{ once: true }}
             className="relative rounded-[32px] overflow-hidden"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 via-purple-500/10 to-pink-500/10" />
-            <div className="absolute inset-[1px] bg-[#0a0a0f]/95 rounded-[32px]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-orange-500/10 via-purple-500/10 to-pink-500/10 pointer-events-none" />
+            <div className="absolute inset-[1px] bg-[#0a0a0f]/95 rounded-[32px] pointer-events-none" />
 
             <div className="relative p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
               <div className="flex items-center gap-6">
@@ -622,12 +628,12 @@ const ProductsList = () => {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-3">
-                <span className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-medium text-sm flex items-center gap-2">
+              <div className="flex flex-wrap justify-center md:justify-end gap-3">
+                <span className="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-white/5 border border-white/10 text-white font-medium text-sm flex items-center gap-2">
                   <Lock className="w-4 h-4 text-orange-400" />
                   End-to-End Encrypted
                 </span>
-                <span className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-medium text-sm flex items-center gap-2">
+                <span className="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-white/5 border border-white/10 text-white font-medium text-sm flex items-center gap-2">
                   <ShieldCheck className="w-4 h-4 text-emerald-400" />
                   No Data Collection
                 </span>
@@ -645,7 +651,7 @@ const ProductsList = () => {
             className="text-center"
           >
             <div className="relative inline-block mb-8">
-              <div className="absolute -inset-4 bg-gradient-to-r from-purple-500/30 via-pink-500/30 to-orange-500/30 rounded-full blur-2xl" />
+              <div className="absolute -inset-4 bg-gradient-to-r from-purple-500/30 via-pink-500/30 to-orange-500/30 rounded-full blur-2xl pointer-events-none" />
               <div className="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-purple-500/20 to-pink-500/20 border border-purple-500/30 flex items-center justify-center">
                 <Layers className="w-12 h-12 text-purple-400" />
               </div>
@@ -660,7 +666,7 @@ const ProductsList = () => {
 
             <Link
               href="/collaboration"
-              className="group inline-flex items-center gap-3 px-10 py-5 rounded-2xl font-semibold text-white bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-400 hover:to-pink-500 transition-all duration-300 shadow-xl shadow-purple-500/25 hover:-translate-y-1"
+              className="group inline-flex items-center justify-center gap-3 px-8 py-4 sm:px-10 sm:py-5 rounded-2xl font-semibold text-white bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-400 hover:to-pink-500 transition-all duration-300 shadow-xl shadow-purple-500/25 hover:-translate-y-1 w-full sm:w-auto"
             >
               Partner With Us
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

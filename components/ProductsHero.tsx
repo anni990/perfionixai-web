@@ -198,13 +198,13 @@ const ProductsHero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-4 mb-16"
+          className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-16 px-2"
         >
           {[
-            { name: 'AICodePractitioner', gradient: 'from-violet-500 to-purple-600', shadow: 'shadow-violet-500/25' },
-            { name: 'DocNavigator', gradient: 'from-emerald-500 to-cyan-600', shadow: 'shadow-emerald-500/25' },
-            { name: 'Friday', gradient: 'from-orange-500 to-red-600', shadow: 'shadow-orange-500/25' },
-            { name: 'RenewForecast', gradient: 'from-green-500 to-teal-600', shadow: 'shadow-green-500/25' },
+            { name: 'AICodePractitioner', id: 'aicodepractitioner', gradient: 'from-violet-500 to-purple-600', shadow: 'shadow-violet-500/25' },
+            { name: 'DocNavigator', id: 'docnavigator', gradient: 'from-emerald-500 to-cyan-600', shadow: 'shadow-emerald-500/25' },
+            { name: 'Friday', id: 'friday', gradient: 'from-orange-500 to-red-600', shadow: 'shadow-orange-500/25' },
+            { name: 'RenewForecast', id: 'renewforecast', gradient: 'from-green-500 to-teal-600', shadow: 'shadow-green-500/25' },
           ].map((product, index) => (
             <motion.div
               key={product.name}
@@ -212,7 +212,11 @@ const ProductsHero = () => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ delay: 0.5 + index * 0.1 }}
               whileHover={{ scale: 1.05, y: -2 }}
-              className={`px-6 py-3 rounded-2xl bg-gradient-to-r ${product.gradient} text-white font-semibold shadow-lg ${product.shadow} cursor-pointer transition-all duration-300`}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => {
+                document.getElementById(product.id)?.scrollIntoView({ behavior: 'smooth' })
+              }}
+              className={`px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl sm:rounded-2xl bg-gradient-to-r ${product.gradient} text-white text-sm sm:text-base font-semibold shadow-lg ${product.shadow} cursor-pointer transition-all duration-300`}
             >
               {product.name}
             </motion.div>

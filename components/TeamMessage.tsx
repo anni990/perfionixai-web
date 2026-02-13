@@ -107,7 +107,7 @@ const TeamMessage = () => {
               <div className="flex flex-wrap items-center justify-center gap-4">
                 <a
                   href="/contact"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-semibold rounded-xl hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] transition-all duration-300"
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-orange-500 to-rose-500 text-white font-semibold rounded-xl hover:shadow-[0_0_30px_rgba(249,115,22,0.4)] transition-all duration-300"
                 >
                   Get in Touch
                   <ArrowRight className="w-5 h-5" />

@@ -292,7 +292,7 @@ const ChatWidget = () => {
       if (block.startsWith('## ')) {
         return (
           <h3 key={`header-${index}`} className="text-base font-bold text-white mb-2 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-primary-400" />
+            <Sparkles className="w-4 h-4 text-orange-400" />
             {block.replace(/^##\s*/, '')}
           </h3>
         )
@@ -315,7 +315,7 @@ const ChatWidget = () => {
           <ul key={`list-${index}`} className="space-y-1.5 mb-2">
             {lines.filter(line => line.trim()).map((line, lineIndex) => (
               <li key={`list-${index}-item-${lineIndex}`} className="flex items-start gap-2 text-slate-300">
-                <span className="text-primary-400 mt-1">•</span>
+                <span className="text-orange-400 mt-1">•</span>
                 <span dangerouslySetInnerHTML={{ __html: formatInlineText(line.replace(/^[-•●🔹🔸]\s*/, '')) }} />
               </li>
             ))}
@@ -352,7 +352,7 @@ const ChatWidget = () => {
   const formatInlineText = (text: string): string => {
     return text
       .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-primary-400 hover:text-primary-300 underline">$1</a>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" class="text-orange-400 hover:text-orange-300 underline">$1</a>')
       .replace(/_([^_]+)_/g, '<em class="text-slate-400 italic">$1</em>')
       .replace(/`([^`]+)`/g, '<code class="bg-slate-700/50 px-1.5 py-0.5 rounded text-secondary-400 text-xs">$1</code>')
   }
@@ -361,7 +361,7 @@ const ChatWidget = () => {
     return (
       <button
         onClick={toggleWidget}
-        className="group fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-xl overflow-hidden shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl bg-primary-600 hover:bg-primary-500"
+        className="group fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-xl overflow-hidden shadow-lg shadow-orange-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400"
         aria-label="Open Perfionix AI Assistant"
       >
         <Bot className="w-7 h-7 text-white" />
@@ -415,7 +415,7 @@ const ChatWidget = () => {
             >
               <div className={`flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center ${
                 message.role === 'user'
-                  ? 'bg-primary-600'
+                  ? 'bg-gradient-to-r from-orange-500 to-rose-500'
                   : 'bg-slate-700'
               }`}>
                 {message.role === 'user' ? (
@@ -429,7 +429,7 @@ const ChatWidget = () => {
                 <div
                   className={`inline-block rounded-xl px-4 py-3 text-sm text-left ${
                     message.role === 'user'
-                      ? 'bg-primary-600 text-white rounded-tr-sm'
+                      ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white rounded-tr-sm'
                       : 'bg-slate-800 border border-slate-700 text-gray-200 rounded-tl-sm'
                   }`}
                 >
@@ -447,9 +447,9 @@ const ChatWidget = () => {
               <div className="bg-slate-800 border border-slate-700 rounded-xl rounded-tl-sm px-4 py-3">
                 <div className="flex items-center gap-2">
                   <div className="flex gap-1">
-                    <span className="w-2 h-2 bg-primary-400 rounded-full animate-bounce" />
-                    <span className="w-2 h-2 bg-primary-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
-                    <span className="w-2 h-2 bg-primary-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
+                    <span className="w-2 h-2 bg-orange-400 rounded-full animate-bounce" />
+                    <span className="w-2 h-2 bg-orange-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }} />
+                    <span className="w-2 h-2 bg-orange-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }} />
                   </div>
                   <span className="text-xs text-slate-500">Typing...</span>
                 </div>
@@ -467,7 +467,7 @@ const ChatWidget = () => {
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
                 rows={1}
-                className="w-full resize-none rounded-lg bg-slate-900 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary-500/50 focus:border-primary-500 pl-4 pr-14 py-3 text-sm transition-all"
+                className="w-full resize-none rounded-lg bg-slate-900 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 pl-4 pr-14 py-3 text-sm transition-all"
                 placeholder="Ask me anything..."
                 disabled={isLoading}
                 style={{ minHeight: '46px', maxHeight: '120px' }}
@@ -476,7 +476,7 @@ const ChatWidget = () => {
                 <button
                   type="submit"
                   disabled={isLoading || !input.trim()}
-                  className="p-2 rounded-lg bg-primary-600 text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-primary-500 transition-all"
+                  className="p-2 rounded-lg bg-gradient-to-r from-orange-500 to-rose-500 text-white disabled:opacity-50 disabled:cursor-not-allowed hover:from-orange-400 hover:to-rose-400 transition-all"
                   title="Send message"
                 >
                   <Send className="w-4 h-4" />

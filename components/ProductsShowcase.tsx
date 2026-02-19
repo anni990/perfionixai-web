@@ -17,12 +17,12 @@ import {
 const products = [
   {
     id: 1,
-    name: 'AICodePractitioner',
+    name: 'Click4AI',
     tagline: 'AI Learning Platform',
     description: 'Master AI & ML through hands-on coding challenges with 500+ problems, 6 learning tracks, and real-time code execution.',
     icon: Code,
     features: ['500+ Problems', '6 Tracks', 'Monaco Editor', 'Gamification'],
-    link: '/products#aicodepractitioner',
+    link: '/products#click4ai',
     status: 'Live',
     gradient: 'from-violet-500 to-purple-600',
     bgGradient: 'from-violet-500/5 to-purple-500/5'

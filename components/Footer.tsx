@@ -27,7 +27,7 @@ const Footer = () => {
   ]
 
   const products = [
-    { label: 'Laplasian', href: '/products#laplasian' },
+    { label: 'Click4AI', href: '/products#click4ai' },
     { label: 'DocNavigator AI', href: '/products#docnavigator' },
     { label: 'Friday AI', href: '/products#friday' },
     { label: 'RenewForecast', href: '/products#renewforecast' },

@@ -127,7 +127,7 @@ const Hero = () => {
   const typeWords = ['Productivity', 'Innovation', 'Intelligence', 'Automation', 'Excellence']
 
   const products = [
-    { icon: Code, name: 'AICodePractitioner', desc: 'AI Learning Platform', color: 'from-violet-500 to-purple-600' },
+    { icon: Code, name: 'Click4AI', desc: 'AI Learning Platform', color: 'from-violet-500 to-purple-600' },
     { icon: FileText, name: 'DocNavigator', desc: 'Smart Documentation', color: 'from-emerald-500 to-cyan-600' },
     { icon: Mic, name: 'Friday AI', desc: 'Voice Assistant', color: 'from-orange-500 to-red-600' },
     { icon: Sun, name: 'RenewForecast', desc: 'Energy Prediction', color: 'from-green-500 to-teal-600' },

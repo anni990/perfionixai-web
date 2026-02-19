@@ -54,9 +54,9 @@ const ProductsList = () => {
 
       <div className="relative z-10">
         {/* ═══════════════════════════════════════════════════════════════════════════
-            PRODUCT 1: AICODEPRACTITIONER
+            PRODUCT 1: CLICK4AI
         ═══════════════════════════════════════════════════════════════════════════ */}
-        <div id="aicodepractitioner" className="relative py-24 overflow-hidden scroll-mt-20">
+        <div id="click4ai" className="relative py-24 overflow-hidden scroll-mt-20">
           {/* Floating Gradient Orb */}
           <div className="absolute top-0 right-0 w-[700px] h-[700px] bg-gradient-to-bl from-violet-500/10 via-purple-500/5 to-transparent rounded-full blur-[120px] pointer-events-none" />
 
@@ -82,8 +82,8 @@ const ProductsList = () => {
                 </div>
 
                 <h2 className="text-5xl md:text-6xl font-bold mb-6">
-                  <span className="text-white">AICode</span>
-                  <span className="bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent">Practitioner</span>
+                  <span className="text-white">Click</span>
+                  <span className="bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent">4AI</span>
                 </h2>
 
                 <p className="text-xl text-slate-400 mb-8 leading-relaxed">
@@ -666,7 +666,7 @@ const ProductsList = () => {
 
             <Link
               href="/collaboration"
-              className="group inline-flex items-center justify-center gap-3 px-8 py-4 sm:px-10 sm:py-5 rounded-2xl font-semibold text-white bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-400 hover:to-pink-500 transition-all duration-300 shadow-xl shadow-purple-500/25 hover:-translate-y-1 w-full sm:w-auto"
+              className="group inline-flex items-center justify-center gap-3 px-8 py-4 sm:px-10 sm:py-5 rounded-2xl font-semibold text-white bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400 transition-all duration-300 shadow-xl shadow-orange-500/25 hover:-translate-y-1 w-full sm:w-auto"
             >
               Partner With Us
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

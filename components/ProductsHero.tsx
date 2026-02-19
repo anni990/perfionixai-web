@@ -201,7 +201,7 @@ const ProductsHero = () => {
           className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-16 px-2"
         >
           {[
-            { name: 'AICodePractitioner', id: 'aicodepractitioner', gradient: 'from-violet-500 to-purple-600', shadow: 'shadow-violet-500/25' },
+            { name: 'Click4AI', id: 'click4ai', gradient: 'from-violet-500 to-purple-600', shadow: 'shadow-violet-500/25' },
             { name: 'DocNavigator', id: 'docnavigator', gradient: 'from-emerald-500 to-cyan-600', shadow: 'shadow-emerald-500/25' },
             { name: 'Friday', id: 'friday', gradient: 'from-orange-500 to-red-600', shadow: 'shadow-orange-500/25' },
             { name: 'RenewForecast', id: 'renewforecast', gradient: 'from-green-500 to-teal-600', shadow: 'shadow-green-500/25' },

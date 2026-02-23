@@ -107,13 +107,13 @@ const ProductsList = () => {
 
                 <div className="relative z-20 flex flex-col sm:flex-row gap-3 sm:gap-4">
                   <a
-                    href="https://aicp.perfionixai.com/"
+                    href="https://click4ai.perfionixai.com/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:px-8 sm:py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-400 hover:to-purple-500 active:scale-95 transition-all duration-300 shadow-lg shadow-violet-500/25 hover:-translate-y-1"
                   >
                     <Rocket className="w-5 h-5" />
-                    Explore AICP
+                    Explore Click4AI
                     <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </a>
                   <Link

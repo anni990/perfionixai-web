@@ -60,7 +60,7 @@ const features = [
     title: 'AI Security',
     description: 'Robust security measures for AI systems and data protection.',
     icon: Shield,
-    size: 'wide',
+    size: 'normal',
     color: 'from-rose-500 to-orange-500'
   }
 ]

@@ -10,15 +10,20 @@ import {
   Cpu,
   Network,
   Workflow,
-  Code,
-  FileText,
-  Mic,
-  Sun,
+  Terminal,
+  ScanFace,
+  Podcast,
+  Leaf,
+  Landmark,
   ArrowUpRight,
   Layers,
   Zap,
   Activity,
-  Sparkles
+  Sparkles,
+  Orbit,
+  BrainCircuit,
+  CircuitBoard,
+  Fingerprint
 } from 'lucide-react'
 
 // Animated typing text
@@ -127,17 +132,19 @@ const Hero = () => {
   const typeWords = ['Productivity', 'Innovation', 'Intelligence', 'Automation', 'Excellence']
 
   const products = [
-    { icon: Code, name: 'Click4AI', desc: 'AI Learning Platform', color: 'from-violet-500 to-purple-600' },
-    { icon: FileText, name: 'DocNavigator', desc: 'Smart Documentation', color: 'from-emerald-500 to-cyan-600' },
-    { icon: Mic, name: 'Friday AI', desc: 'Voice Assistant', color: 'from-orange-500 to-red-600' },
-    { icon: Sun, name: 'RenewForecast', desc: 'Energy Prediction', color: 'from-green-500 to-teal-600' },
+    { icon: Terminal, name: 'Click4AI', desc: 'AI Learning Platform', color: 'from-violet-500 to-purple-600' },
+    { icon: ScanFace, name: 'DocNavigator', desc: 'Smart Documentation', color: 'from-emerald-500 to-cyan-600' },
+    { icon: Podcast, name: 'Friday AI', desc: 'Voice Assistant', color: 'from-orange-500 to-red-600' },
+    { icon: Leaf, name: 'RenewForecast', desc: 'Energy Prediction', color: 'from-green-500 to-teal-600' },
+    { icon: Landmark, name: 'Covexis AI', desc: 'FinTech Companion', color: 'from-orange-500 to-rose-600' },
+    { icon: Orbit, name: 'More Soon', desc: 'AI Products in Dev', color: 'from-pink-500 to-rose-600' },
   ]
 
   const features = [
-    { icon: Brain, label: 'AI-Powered Solutions' },
-    { icon: Network, label: 'Smart Automation' },
-    { icon: Workflow, label: 'Intelligent Systems' },
-    { icon: Layers, label: 'Next-Gen AI' },
+    { icon: BrainCircuit, label: 'AI-Powered Solutions' },
+    { icon: CircuitBoard, label: 'Smart Automation' },
+    { icon: Fingerprint, label: 'Intelligent Systems' },
+    { icon: Sparkles, label: 'Next-Gen AI' },
   ]
 
   return (
@@ -182,7 +189,7 @@ const Hero = () => {
                     <div className="w-2 h-2 bg-emerald-500 rounded-full" />
                     <div className="absolute inset-0 w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
                   </div>
-                  <span className="text-sm text-slate-400">4 Products Live</span>
+                  <span className="text-sm text-slate-400">5 Products Live</span>
                 </div>
                 <div className="px-3 py-1 bg-orange-500/10 border border-orange-500/20 rounded-full">
                   <span className="text-xs font-medium text-orange-400">AI Company</span>
@@ -330,7 +337,7 @@ const Hero = () => {
                   </div>
 
                   {/* Products grid */}
-                  <div className="grid grid-cols-2 gap-2">
+                  <div className="grid grid-cols-2 gap-3">
                     {products.map((product, index) => {
                       const Icon = product.icon
                       return (
@@ -339,28 +346,33 @@ const Hero = () => {
                           initial={{ opacity: 0, scale: 0.95 }}
                           animate={{ opacity: 1, scale: 1 }}
                           transition={{ delay: 0.7 + index * 0.1 }}
-                          whileHover={{ scale: 1.02, y: -2 }}
+                          whileHover={{ scale: 1.04, y: -3 }}
                           className="group relative"
                         >
                           <Link href="/products" className="block">
-                            <div className="p-3 bg-white/[0.02] hover:bg-white/[0.04] border border-white/[0.06] hover:border-orange-500/20 rounded-lg transition-all cursor-pointer">
-                              <div className={`w-8 h-8 rounded-md bg-gradient-to-br ${product.color} flex items-center justify-center mb-2`}>
-                                <Icon className="w-4 h-4 text-white" />
-                              </div>
-                              <h4 className="text-white font-medium text-xs mb-0.5">{product.name}</h4>
-                              <p className="text-[10px] text-slate-500">{product.desc}</p>
+                            <div className="relative p-4 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/[0.15] rounded-xl transition-all duration-300 cursor-pointer overflow-hidden">
+                              {/* Colored glow on hover */}
+                              <div className={`absolute inset-0 bg-gradient-to-br ${product.color} opacity-0 group-hover:opacity-[0.06] transition-opacity duration-300 pointer-events-none`} />
 
-                              {/* Activity indicator */}
-                              <div className="mt-2 flex items-center gap-1.5">
-                                <div className="flex-1 h-0.5 bg-white/[0.06] rounded-full overflow-hidden">
-                                  <motion.div
-                                    className={`h-full bg-gradient-to-r ${product.color}`}
-                                    initial={{ width: '0%' }}
-                                    animate={{ width: `${60 + index * 10}%` }}
-                                    transition={{ delay: 1 + index * 0.1, duration: 1 }}
-                                  />
+                              <div className="relative">
+                                <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${product.color} flex items-center justify-center mb-3 shadow-lg`}>
+                                  <Icon className="w-5 h-5 text-white" />
                                 </div>
-                                <span className="text-[8px] text-slate-500">Active</span>
+                                <h4 className="text-white font-semibold text-sm mb-1 tracking-tight">{product.name}</h4>
+                                <p className="text-xs text-slate-400 leading-relaxed">{product.desc}</p>
+
+                                {/* Activity bar */}
+                                <div className="mt-3 flex items-center gap-2">
+                                  <div className="flex-1 h-1 bg-white/[0.06] rounded-full overflow-hidden">
+                                    <motion.div
+                                      className={`h-full bg-gradient-to-r ${product.color} rounded-full`}
+                                      initial={{ width: '0%' }}
+                                      animate={{ width: `${60 + index * 8}%` }}
+                                      transition={{ delay: 1 + index * 0.1, duration: 1 }}
+                                    />
+                                  </div>
+                                  <span className="text-[10px] text-slate-500 font-medium">Live</span>
+                                </div>
                               </div>
                             </div>
                           </Link>
@@ -390,7 +402,7 @@ const Hero = () => {
 
               {/* Floating elements */}
               <motion.div
-                className="absolute -top-4 -right-4 w-16 h-16 bg-gradient-to-br from-orange-500/20 to-rose-500/20 rounded-xl backdrop-blur-xl border border-white/[0.08] flex items-center justify-center"
+                className="absolute -top-10 -right-10 w-16 h-16 bg-gradient-to-br from-orange-500/20 to-rose-500/20 rounded-xl backdrop-blur-xl border border-white/[0.08] flex items-center justify-center"
                 animate={{ y: [0, -6, 0], rotate: [0, 2, 0] }}
                 transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
               >

@@ -5,7 +5,7 @@ import { ArrowDown, Landmark, Code, Sparkles, Mic, Sun } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 
 const products = [
-  { name: 'Covexis AI', id: 'covexis', icon: Landmark, color: '#6366f1', gradient: 'from-blue-500 to-indigo-600' },
+  { name: 'Covexis AI', id: 'covexis', icon: Landmark, color: '#f97316', gradient: 'from-orange-500 to-rose-600' },
   { name: 'Click4AI', id: 'click4ai', icon: Code, color: '#8b5cf6', gradient: 'from-violet-500 to-purple-600' },
   { name: 'DocNavigator', id: 'docnavigator', icon: Sparkles, color: '#10b981', gradient: 'from-emerald-500 to-cyan-600' },
   { name: 'Friday', id: 'friday', icon: Mic, color: '#f97316', gradient: 'from-orange-500 to-red-600' },

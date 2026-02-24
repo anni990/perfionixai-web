@@ -46,7 +46,7 @@ import {
 
 // Product navigation data
 const productNav = [
-  { name: 'Covexis AI', id: 'covexis', color: '#6366f1', icon: Landmark },
+  { name: 'Covexis AI', id: 'covexis', color: '#f97316', icon: Landmark },
   { name: 'Click4AI', id: 'click4ai', color: '#8b5cf6', icon: Code },
   { name: 'DocNavigator', id: 'docnavigator', color: '#10b981', icon: Sparkles },
   { name: 'Friday', id: 'friday', color: '#f97316', icon: Mic },
@@ -174,7 +174,7 @@ const ProductsList = () => {
         <div id="covexis" className="relative py-28 overflow-hidden scroll-mt-24">
           {/* Full ambient glow */}
           <div className="absolute inset-0 pointer-events-none">
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-gradient-to-br from-blue-500/15 via-indigo-500/10 to-violet-500/5 rounded-full blur-[150px]" />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] bg-gradient-to-br from-orange-500/15 via-rose-500/10 to-pink-500/5 rounded-full blur-[150px]" />
           </div>
 
           <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative">
@@ -189,14 +189,14 @@ const ProductsList = () => {
                 <motion.div
                   animate={{ opacity: [0.5, 1, 0.5] }}
                   transition={{ duration: 2, repeat: Infinity }}
-                  className="absolute -inset-1 bg-gradient-to-r from-blue-500/40 to-indigo-500/40 rounded-full blur-lg"
+                  className="absolute -inset-1 bg-gradient-to-r from-orange-500/40 to-rose-500/40 rounded-full blur-lg"
                 />
-                <div className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0a0a0f]/80 border border-blue-500/30 backdrop-blur-xl">
-                  <Star className="w-4 h-4 text-blue-400 fill-blue-400" />
-                  <span className="text-sm font-semibold text-blue-300">New Launch</span>
+                <div className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0a0a0f]/80 border border-orange-500/30 backdrop-blur-xl">
+                  <Star className="w-4 h-4 text-orange-400 fill-orange-400" />
+                  <span className="text-sm font-semibold text-orange-300">New Launch</span>
                   <span className="relative flex h-2 w-2">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500" />
                   </span>
                 </div>
               </div>
@@ -214,10 +214,10 @@ const ProductsList = () => {
                 <motion.div
                   animate={{ scale: [1, 1.1, 1] }}
                   transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                  className="absolute inset-0 bg-gradient-to-br from-blue-500/40 to-indigo-500/40 rounded-3xl blur-2xl"
+                  className="absolute inset-0 bg-gradient-to-br from-orange-500/40 to-rose-500/40 rounded-3xl blur-2xl"
                 />
-                <div className="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-blue-500/20 to-indigo-500/20 border border-blue-500/30 flex items-center justify-center backdrop-blur-xl">
-                  <Landmark className="w-12 h-12 text-blue-400" />
+                <div className="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-orange-500/20 to-rose-500/20 border border-orange-500/30 flex items-center justify-center backdrop-blur-xl">
+                  <Landmark className="w-12 h-12 text-orange-400" />
                 </div>
               </div>
             </motion.div>
@@ -230,7 +230,7 @@ const ProductsList = () => {
               transition={{ delay: 0.15 }}
               className="text-5xl md:text-7xl font-bold mb-4"
             >
-              <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-violet-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-orange-400 via-rose-400 to-pink-400 bg-clip-text text-transparent">
                 Covexis
               </span>
               <span className="text-white"> AI</span>
@@ -244,9 +244,9 @@ const ProductsList = () => {
               transition={{ delay: 0.2 }}
               className="flex justify-center mb-6"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-500/10 border border-blue-500/20">
-                <Landmark className="w-4 h-4 text-blue-400" />
-                <span className="text-sm font-medium text-blue-300">Financial Technology AI</span>
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20">
+                <Landmark className="w-4 h-4 text-orange-400" />
+                <span className="text-sm font-medium text-orange-300">Financial Technology AI</span>
               </div>
             </motion.div>
 
@@ -282,9 +282,9 @@ const ProductsList = () => {
                   key={idx}
                   variants={itemVariants}
                   whileHover={{ y: -5 }}
-                  className="group p-5 rounded-2xl bg-gradient-to-br from-slate-900/80 to-slate-800/30 border border-white/5 hover:border-blue-500/30 transition-all duration-300"
+                  className="group p-5 rounded-2xl bg-gradient-to-br from-slate-900/80 to-slate-800/30 border border-white/5 hover:border-orange-500/30 transition-all duration-300"
                 >
-                  <feature.icon className="w-7 h-7 text-blue-400 mb-3" />
+                  <feature.icon className="w-7 h-7 text-orange-400 mb-3" />
                   <h4 className="text-white font-semibold mb-1">{feature.title}</h4>
                   <p className="text-sm text-slate-500">{feature.desc}</p>
                 </motion.div>
@@ -303,7 +303,7 @@ const ProductsList = () => {
                 href="https://covexisai.perfionixai.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 active:scale-95 transition-all duration-300 shadow-lg shadow-blue-500/25 hover:-translate-y-1 w-full sm:w-auto"
+                className="group inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-orange-500 to-rose-600 hover:from-orange-400 hover:to-rose-500 active:scale-95 transition-all duration-300 shadow-lg shadow-orange-500/25 hover:-translate-y-1 w-full sm:w-auto"
               >
                 <Rocket className="w-5 h-5" />
                 Explore Covexis AI

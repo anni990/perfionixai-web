@@ -11,7 +11,8 @@ import {
   CONTACT_EMAIL,
   CONTACT_PHONE,
   SITE_LOGO,
-  SEO_KEYWORDS
+  SEO_KEYWORDS,
+  FOUNDER
 } from '@/lib/siteConfig'
 
 // Lazy load ChatWidget for better performance
@@ -58,8 +59,11 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   keywords: SEO_KEYWORDS,
-  authors: [{ name: SITE_NAME, url: SITE_URL }],
-  creator: SITE_NAME,
+  authors: [
+    { name: SITE_NAME, url: SITE_URL },
+    { name: FOUNDER.name, url: SITE_URL }
+  ],
+  creator: `${FOUNDER.name} - ${SITE_NAME}`,
   publisher: SITE_NAME,
   category: 'Technology',
   robots: {

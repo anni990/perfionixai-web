@@ -1,124 +1,86 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Sparkles, Boxes, Zap, Shield, ArrowDown } from 'lucide-react'
+import { ArrowDown, Landmark, Code, Sparkles, Mic, Sun } from 'lucide-react'
+import { useCallback, useEffect, useState } from 'react'
+
+const products = [
+  { name: 'Covexis AI', id: 'covexis', icon: Landmark, color: '#6366f1', gradient: 'from-blue-500 to-indigo-600' },
+  { name: 'Click4AI', id: 'click4ai', icon: Code, color: '#8b5cf6', gradient: 'from-violet-500 to-purple-600' },
+  { name: 'DocNavigator', id: 'docnavigator', icon: Sparkles, color: '#10b981', gradient: 'from-emerald-500 to-cyan-600' },
+  { name: 'Friday', id: 'friday', icon: Mic, color: '#f97316', gradient: 'from-orange-500 to-red-600' },
+  { name: 'RenewForecast', id: 'renewforecast', icon: Sun, color: '#22c55e', gradient: 'from-green-500 to-teal-600' },
+]
+
+// Particle dot component
+const ParticleDots = () => {
+  const [particles] = useState(() =>
+    Array.from({ length: 40 }, (_, i) => ({
+      id: i,
+      x: Math.random() * 100,
+      y: Math.random() * 100,
+      size: Math.random() * 3 + 1,
+      duration: Math.random() * 4 + 3,
+      delay: Math.random() * 3,
+      opacity: Math.random() * 0.4 + 0.1,
+    }))
+  )
+
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      {particles.map((p) => (
+        <motion.div
+          key={p.id}
+          className="absolute rounded-full bg-white"
+          style={{
+            left: `${p.x}%`,
+            top: `${p.y}%`,
+            width: p.size,
+            height: p.size,
+          }}
+          animate={{
+            opacity: [p.opacity, p.opacity * 2.5, p.opacity],
+            scale: [1, 1.5, 1],
+          }}
+          transition={{
+            duration: p.duration,
+            repeat: Infinity,
+            delay: p.delay,
+            ease: 'easeInOut',
+          }}
+        />
+      ))}
+    </div>
+  )
+}
 
 const ProductsHero = () => {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center bg-[#050507] pt-20 overflow-hidden">
-      {/* Animated Grid Background */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:100px_100px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_70%)]" />
-      </div>
+  const scrollToProduct = useCallback((id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+  }, [])
 
-      {/* Floating Orbs */}
+  return (
+    <section className="relative min-h-[85vh] flex items-center justify-center bg-[#050507] pt-20 overflow-hidden">
+      {/* Animated Particle Dots */}
+      <ParticleDots />
+
+      {/* Floating Gradient Orbs */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
-          animate={{
-            y: [0, -30, 0],
-            x: [0, 20, 0],
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ y: [0, -30, 0], x: [0, 20, 0] }}
+          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute top-1/4 left-[15%] w-[400px] h-[400px] bg-gradient-to-br from-orange-500/20 to-rose-500/10 rounded-full blur-[100px]"
         />
         <motion.div
-          animate={{
-            y: [0, 40, 0],
-            x: [0, -30, 0],
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ y: [0, 40, 0], x: [0, -30, 0] }}
+          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute bottom-1/4 right-[15%] w-[500px] h-[500px] bg-gradient-to-br from-purple-500/20 to-blue-500/10 rounded-full blur-[120px]"
         />
         <motion.div
-          animate={{
-            y: [0, 20, 0],
-          }}
-          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          animate={{ y: [0, 20, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-cyan-500/10 to-emerald-500/5 rounded-full blur-[100px]"
         />
-      </div>
-
-      {/* Floating Product Cards Preview */}
-      <div className="absolute inset-0 pointer-events-none">
-        {/* Left floating card */}
-        <motion.div
-          initial={{ opacity: 0, x: -100, rotateY: 15 }}
-          animate={{ opacity: 1, x: 0, rotateY: 15 }}
-          transition={{ delay: 0.5, duration: 0.8 }}
-          className="absolute top-[25%] left-[5%] hidden lg:block"
-        >
-          <motion.div
-            animate={{ y: [0, -15, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-            className="w-48 h-32 rounded-2xl bg-gradient-to-br from-blue-500/20 to-indigo-500/10 backdrop-blur-xl border border-blue-500/20 p-4 transform perspective-1000"
-          >
-            <div className="w-10 h-10 rounded-xl bg-blue-500/30 flex items-center justify-center mb-3">
-              <Sparkles className="w-5 h-5 text-blue-400" />
-            </div>
-            <div className="h-2 w-20 bg-blue-500/30 rounded-full mb-2" />
-            <div className="h-2 w-14 bg-blue-500/20 rounded-full" />
-          </motion.div>
-        </motion.div>
-
-        {/* Right floating card */}
-        <motion.div
-          initial={{ opacity: 0, x: 100, rotateY: -15 }}
-          animate={{ opacity: 1, x: 0, rotateY: -15 }}
-          transition={{ delay: 0.7, duration: 0.8 }}
-          className="absolute top-[30%] right-[5%] hidden lg:block"
-        >
-          <motion.div
-            animate={{ y: [0, 20, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-            className="w-52 h-36 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/10 backdrop-blur-xl border border-emerald-500/20 p-4 transform perspective-1000"
-          >
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/30 flex items-center justify-center mb-3">
-              <Boxes className="w-5 h-5 text-emerald-400" />
-            </div>
-            <div className="h-2 w-24 bg-emerald-500/30 rounded-full mb-2" />
-            <div className="h-2 w-16 bg-emerald-500/20 rounded-full mb-2" />
-            <div className="h-2 w-20 bg-emerald-500/15 rounded-full" />
-          </motion.div>
-        </motion.div>
-
-        {/* Bottom left floating card */}
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.9, duration: 0.8 }}
-          className="absolute bottom-[20%] left-[10%] hidden lg:block"
-        >
-          <motion.div
-            animate={{ y: [0, -10, 0], rotate: [0, 2, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-            className="w-44 h-28 rounded-2xl bg-gradient-to-br from-orange-500/20 to-red-500/10 backdrop-blur-xl border border-orange-500/20 p-4 transform perspective-1000"
-          >
-            <div className="w-10 h-10 rounded-xl bg-orange-500/30 flex items-center justify-center mb-3">
-              <Zap className="w-5 h-5 text-orange-400" />
-            </div>
-            <div className="h-2 w-20 bg-orange-500/30 rounded-full mb-2" />
-            <div className="h-2 w-12 bg-orange-500/20 rounded-full" />
-          </motion.div>
-        </motion.div>
-
-        {/* Bottom right floating card */}
-        <motion.div
-          initial={{ opacity: 0, y: 100 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.1, duration: 0.8 }}
-          className="absolute bottom-[25%] right-[8%] hidden lg:block"
-        >
-          <motion.div
-            animate={{ y: [0, 15, 0], rotate: [0, -2, 0] }}
-            transition={{ duration: 7, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-            className="w-40 h-24 rounded-2xl bg-gradient-to-br from-green-500/20 to-teal-500/10 backdrop-blur-xl border border-green-500/20 p-4 transform perspective-1000"
-          >
-            <div className="w-10 h-10 rounded-xl bg-green-500/30 flex items-center justify-center mb-2">
-              <Shield className="w-5 h-5 text-green-400" />
-            </div>
-            <div className="h-2 w-16 bg-green-500/30 rounded-full" />
-          </motion.div>
-        </motion.div>
       </div>
 
       {/* Main Content */}
@@ -138,7 +100,7 @@ const ProductsHero = () => {
                 <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse delay-75" />
                 <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse delay-150" />
               </div>
-              <span className="text-sm font-medium text-white/90">4 AI Products Available</span>
+              <span className="text-sm font-medium text-white/90">5 AI Products Available</span>
             </div>
           </div>
         </motion.div>
@@ -156,7 +118,6 @@ const ProductsHero = () => {
               <span className="relative z-10 bg-gradient-to-r from-orange-400 via-rose-400 to-purple-400 bg-clip-text text-transparent">
                 AI Products
               </span>
-              {/* Underline decoration */}
               <motion.svg
                 className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-[80%] md:w-[60%]"
                 viewBox="0 0 200 8"
@@ -190,36 +151,42 @@ const ProductsHero = () => {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed"
         >
-          Intelligent solutions engineered for productivity, documentation, voice AI, and renewable energy forecasting
+          Intelligent solutions engineered for productivity, documentation, voice AI, renewable energy forecasting, and financial technology
         </motion.p>
 
-        {/* Product Pills */}
+        {/* Product Icon Strip - Glassmorphic Cards */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mb-16 px-2"
+          className="flex items-center justify-start sm:justify-center gap-3 sm:gap-4 mb-16 px-2 overflow-x-auto pb-2 scrollbar-hide"
         >
-          {[
-            { name: 'Click4AI', id: 'click4ai', gradient: 'from-violet-500 to-purple-600', shadow: 'shadow-violet-500/25' },
-            { name: 'DocNavigator', id: 'docnavigator', gradient: 'from-emerald-500 to-cyan-600', shadow: 'shadow-emerald-500/25' },
-            { name: 'Friday', id: 'friday', gradient: 'from-orange-500 to-red-600', shadow: 'shadow-orange-500/25' },
-            { name: 'RenewForecast', id: 'renewforecast', gradient: 'from-green-500 to-teal-600', shadow: 'shadow-green-500/25' },
-          ].map((product, index) => (
-            <motion.div
-              key={product.name}
+          {products.map((product, index) => (
+            <motion.button
+              key={product.id}
               initial={{ opacity: 0, scale: 0.8, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ delay: 0.5 + index * 0.1 }}
-              whileHover={{ scale: 1.05, y: -2 }}
+              whileHover={{ scale: 1.05, y: -4 }}
               whileTap={{ scale: 0.95 }}
-              onClick={() => {
-                document.getElementById(product.id)?.scrollIntoView({ behavior: 'smooth' })
-              }}
-              className={`px-4 py-2.5 sm:px-6 sm:py-3 rounded-xl sm:rounded-2xl bg-gradient-to-r ${product.gradient} text-white text-sm sm:text-base font-semibold shadow-lg ${product.shadow} cursor-pointer transition-all duration-300`}
+              onClick={() => scrollToProduct(product.id)}
+              className="group relative flex-shrink-0 flex flex-col items-center gap-2.5 px-5 py-4 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] hover:border-white/20 transition-all duration-300 cursor-pointer"
             >
-              {product.name}
-            </motion.div>
+              {/* Colored glow on hover */}
+              <div
+                className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl -z-10"
+                style={{ backgroundColor: product.color + '20' }}
+              />
+              <div
+                className="w-10 h-10 rounded-xl flex items-center justify-center"
+                style={{ backgroundColor: product.color + '25', borderColor: product.color + '40' }}
+              >
+                <product.icon className="w-5 h-5" style={{ color: product.color }} />
+              </div>
+              <span className="text-xs sm:text-sm font-medium text-slate-300 group-hover:text-white transition-colors whitespace-nowrap">
+                {product.name}
+              </span>
+            </motion.button>
           ))}
         </motion.div>
 
@@ -233,7 +200,7 @@ const ProductsHero = () => {
           <span className="text-slate-500 text-sm tracking-wide uppercase">Explore Products</span>
           <motion.div
             animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
             className="w-10 h-10 rounded-full border border-slate-700 flex items-center justify-center"
           >
             <ArrowDown className="w-5 h-5 text-slate-500" />

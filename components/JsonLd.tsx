@@ -10,7 +10,8 @@ import {
   SOCIAL_LINKS,
   COMPANY_ADDRESS,
   PRODUCTS,
-  SERVICES
+  SERVICES,
+  FOUNDER
 } from '@/lib/siteConfig'
 
 const JsonLd = () => {
@@ -46,7 +47,64 @@ const JsonLd = () => {
       '@type': 'Place',
       name: 'Nagpur, Maharashtra, India'
     },
-    knowsAbout: SERVICES
+    founder: {
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#founder`,
+      name: FOUNDER.name,
+      jobTitle: FOUNDER.role,
+      worksFor: {
+        '@type': 'Organization',
+        name: SITE_NAME
+      },
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: COMPANY_ADDRESS.locality,
+        addressRegion: COMPANY_ADDRESS.region,
+        addressCountry: COMPANY_ADDRESS.countryCode
+      }
+    },
+    knowsAbout: SERVICES,
+    alternateName: [
+      'Perfionix AI',
+      'PerfioNix AI',
+      'Perfionix',
+      'PerfioNix',
+      'perfionixai',
+      'Perfionix AI Technology',
+      'Perfionix AI Solutions'
+    ]
+  }
+
+  const founderSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#founder`,
+    name: FOUNDER.name,
+    jobTitle: FOUNDER.role,
+    description: `${FOUNDER.name} is the Founder & CEO of ${SITE_NAME}, an AI technology company building next-generation AI products and solutions.`,
+    worksFor: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_NAME
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: COMPANY_ADDRESS.locality,
+      addressRegion: COMPANY_ADDRESS.region,
+      addressCountry: COMPANY_ADDRESS.countryCode
+    },
+    knowsAbout: [
+      'Artificial Intelligence',
+      'Machine Learning',
+      'Deep Learning',
+      'Natural Language Processing',
+      'Financial Technology',
+      'Renewable Energy AI',
+      'Voice AI',
+      'Software Development',
+      'AI Product Development',
+      'Startup Leadership'
+    ]
   }
 
   const websiteSchema = {
@@ -98,6 +156,10 @@ const JsonLd = () => {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productsSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema) }}
       />
     </>
   )

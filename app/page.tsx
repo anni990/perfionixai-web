@@ -9,7 +9,7 @@ import { SITE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_LOGO } from '@/lib/siteConf
 
 export const metadata: Metadata = {
   title: 'AI Consulting & Intelligent Solutions for Enterprises | Best AI Company India',
-  description: `${SITE_DESCRIPTION} Transform your business with Click4AI, DocNavigator, Friday Voice Assistant, and RenewForecast.`,
+  description: `${SITE_DESCRIPTION} Transform your business with Click4AI, DocNavigator, Friday Voice Assistant, RenewForecast, and Covexis AI.`,
   keywords: [
     'AI consulting India',
     'best AI company',
@@ -21,7 +21,32 @@ export const metadata: Metadata = {
     'Perfionix AI',
     'AI products',
     'Click4AI',
-    'artificial intelligence company India'
+    'artificial intelligence company India',
+    'Shubham Rahangdale',
+    'Shubham Rahangdale AI',
+    'perfionix',
+    'perfio',
+    'perfonix',
+    'perfionixai',
+    'PerfioNix AI',
+    'AI startup India',
+    'AI company Nagpur',
+    'best AI startup India 2025',
+    'AI SaaS products',
+    'Covexis AI',
+    'DocNavigator AI',
+    'Friday AI voice assistant',
+    'RenewForecast',
+    'AI copilot',
+    'agentic AI',
+    'AI tools 2025',
+    'top AI companies India',
+    'Indian AI startups',
+    'AI innovation India',
+    'conversational AI',
+    'AI chatbot',
+    'multimodal AI',
+    'AI powered website'
   ],
   openGraph: {
     title: `${SITE_NAME} | Enterprise AI Consulting & Solutions`,

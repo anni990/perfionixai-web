@@ -14,7 +14,21 @@ export const metadata: Metadata = {
     'AI solutions quote',
     'machine learning services contact',
     'AI development inquiry',
-    'AI company contact India'
+    'AI company contact India',
+    'Perfionix AI contact',
+    'perfionix',
+    'perfio',
+    'perfonix ai contact',
+    'perfionixai contact',
+    'Shubham Rahangdale contact',
+    'AI consulting Nagpur',
+    'hire AI developers India',
+    'AI company Nagpur contact',
+    'AI partnership inquiry',
+    'AI project quote India',
+    'connect@perfionixai.com',
+    'Perfionix AI email',
+    'Perfionix AI phone'
   ],
   openGraph: {
     title: `Contact ${SITE_NAME} | Get AI Solutions for Your Business`,

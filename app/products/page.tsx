@@ -4,9 +4,12 @@ import ProductsList from '@/components/ProductsList'
 import { SITE_URL, SITE_NAME } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
-  title: 'AI Products - Click4AI, DocNavigator, Friday Voice Assistant, RenewForecast, Covexis AI',
-  description: 'Explore Perfionix AI innovative product suite: Click4AI productivity platform, DocNavigator AI documentation assistant, Friday multilingual voice assistant, RenewForecast renewable energy prediction system, and Covexis AI financial technology companion.',
+  title: 'AI Products - Laplacian, Click4AI, DocNavigator, Friday Voice Assistant, RenewForecast, Covexis AI',
+  description: 'Explore Perfionix AI innovative product suite: Laplacian all-in-one AI productivity platform, Click4AI learning platform, DocNavigator AI documentation assistant, Friday multilingual voice assistant, RenewForecast renewable energy prediction system, and Covexis AI financial technology companion.',
   keywords: [
+    'Laplacian',
+    'Laplacian AI',
+    'AI productivity platform',
     'Click4AI',
     'DocNavigator AI',
     'Friday AI voice assistant',
@@ -55,8 +58,8 @@ export const metadata: Metadata = {
     'AI app development India'
   ],
   openGraph: {
-    title: `AI Products by ${SITE_NAME} | Click4AI, DocNavigator, Friday, Covexis AI & More`,
-    description: 'Discover our cutting-edge AI products: Click4AI for productivity, DocNavigator for documentation intelligence, Friday voice assistant, RenewForecast for energy prediction, and Covexis AI for financial technology.',
+    title: `AI Products by ${SITE_NAME} | Laplacian, Click4AI, DocNavigator, Friday, Covexis AI & More`,
+    description: 'Discover our cutting-edge AI products: Laplacian for AI productivity, Click4AI for learning, DocNavigator for documentation intelligence, Friday voice assistant, RenewForecast for energy prediction, and Covexis AI for financial technology.',
     url: `${SITE_URL}/products`,
     type: 'website'
   },

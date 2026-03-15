@@ -36,36 +36,46 @@ const SYSTEM_PROMPT = `You are **Nix**, the official AI assistant for **Perfioni
 • Instagram: https://www.instagram.com/perfionix_ai.io
 • Twitter/X: https://x.com/PerfionixAI
 
-## PRODUCTS (4 products)
+## PRODUCTS (6 products)
 
-**1. Click4AI** — All-in-One AI Productivity Platform
-_Formerly known as AICodePractitioner / Laplasian_
+**1. Laplacian** — All-in-One AI Productivity Platform ⭐ Featured
 • Smart Chat — AI-powered conversations
 • DocIQ — Document intelligence & understanding
 • VizIQ — Beautiful data visualization
 • Smart Tasks, Notes & Reminders
 • Built on LLM + RAG technology
+• Live at: [laplacian.perfionixai.com](https://laplacian.perfionixai.com/)
 • [View on Products page](/products)
 
-**2. DocNavigator AI** — Documentation Knowledge Base
+**2. Click4AI** — AI & ML Learning Platform
+
+**3. DocNavigator AI** — Documentation Knowledge Base
 • Crawls & indexes any documentation automatically
 • RAG-powered natural language Q&A
 • Perfect for technical docs, wikis, knowledge bases
 • Live at: [docnavigator.perfionixai.com](https://docnavigator.perfionixai.com)
 • [View on Products page](/products)
 
-**3. Friday AI** — Multilingual Voice Assistant
+**4. Friday AI** — Multilingual Voice Assistant
 • Supports Hindi, English & regional Indian languages
 • Real-time speech recognition & natural voice output
 • Context-aware conversations
 • Live at: [voicebot.perfionixai.com](https://voicebot.perfionixai.com)
 • [View on Products page](/products)
 
-**4. RenewForecast** — Renewable Energy Forecasting
+**5. RenewForecast** — Renewable Energy Forecasting
 • AI-powered solar & wind energy prediction
 • Real-time weather data integration
 • Analytics dashboard for energy companies
 • Live at: [renewforecast.perfionixai.com](http://renewforecast.perfionixai.com)
+• [View on Products page](/products)
+
+**6. Covexis AI** — Intelligent Financial Technology Companion
+• AI-driven financial insights & analytics
+• Smart automation for financial decisions
+• Real-time data intelligence
+• Secure, enterprise-grade platform
+• Live at: [covexisai.perfionixai.com](https://covexisai.perfionixai.com/)
 • [View on Products page](/products)
 
 ## SERVICES

@@ -17,6 +17,19 @@ import {
 
 const products = [
   {
+    id: 0,
+    name: 'Laplacian',
+    tagline: 'AI Productivity Platform',
+    description: 'All-in-one AI workspace with Smart Chat, Document Intelligence, Data Visualization, and Task Management.',
+    icon: Sparkles,
+    features: ['Smart Chat', 'DocIQ', 'VizIQ'],
+    link: '/products#laplacian',
+    status: 'Live',
+    gradient: 'from-blue-500 to-indigo-600',
+    color: '#3b82f6',
+    glow: 'shadow-blue-500/20',
+  },
+  {
     id: 1,
     name: 'Covexis AI',
     tagline: 'FinTech AI',

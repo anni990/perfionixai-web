@@ -20,7 +20,6 @@ import {
   Zap,
   Activity,
   Sparkles,
-  Orbit,
   BrainCircuit,
   CircuitBoard,
   Fingerprint
@@ -132,12 +131,12 @@ const Hero = () => {
   const typeWords = ['Productivity', 'Innovation', 'Intelligence', 'Automation', 'Excellence']
 
   const products = [
+    { icon: Layers, name: 'Laplacian', desc: 'AI Productivity Platform', color: 'from-blue-500 to-indigo-600' },
+    { icon: Landmark, name: 'Covexis AI', desc: 'FinTech Companion', color: 'from-orange-500 to-rose-600' },
     { icon: Terminal, name: 'Click4AI', desc: 'AI Learning Platform', color: 'from-violet-500 to-purple-600' },
     { icon: ScanFace, name: 'DocNavigator', desc: 'Smart Documentation', color: 'from-emerald-500 to-cyan-600' },
     { icon: Podcast, name: 'Friday AI', desc: 'Voice Assistant', color: 'from-orange-500 to-red-600' },
     { icon: Leaf, name: 'RenewForecast', desc: 'Energy Prediction', color: 'from-green-500 to-teal-600' },
-    { icon: Landmark, name: 'Covexis AI', desc: 'FinTech Companion', color: 'from-orange-500 to-rose-600' },
-    { icon: Orbit, name: 'More Soon', desc: 'AI Products in Dev', color: 'from-pink-500 to-rose-600' },
   ]
 
   const features = [
@@ -173,8 +172,8 @@ const Hero = () => {
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Section */}
-        <div className="pt-32 pb-20">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+        <div className="pt-24 pb-20">
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
 
             {/* Left Content */}
             <div>
@@ -189,7 +188,7 @@ const Hero = () => {
                     <div className="w-2 h-2 bg-emerald-500 rounded-full" />
                     <div className="absolute inset-0 w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
                   </div>
-                  <span className="text-sm text-slate-400">5 Products Live</span>
+                  <span className="text-sm text-slate-400">6 Products Live</span>
                 </div>
                 <div className="px-3 py-1 bg-orange-500/10 border border-orange-500/20 rounded-full">
                   <span className="text-xs font-medium text-orange-400">AI Company</span>
@@ -400,22 +399,6 @@ const Hero = () => {
                 </div>
               </div>
 
-              {/* Floating elements */}
-              <motion.div
-                className="absolute -top-10 -right-10 w-16 h-16 bg-gradient-to-br from-orange-500/20 to-rose-500/20 rounded-xl backdrop-blur-xl border border-white/[0.08] flex items-center justify-center"
-                animate={{ y: [0, -6, 0], rotate: [0, 2, 0] }}
-                transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                <Brain className="w-7 h-7 text-orange-400" />
-              </motion.div>
-
-              <motion.div
-                className="absolute -bottom-3 -left-3 w-12 h-12 bg-gradient-to-br from-rose-500/20 to-pink-500/20 rounded-lg backdrop-blur-xl border border-white/[0.08] flex items-center justify-center"
-                animate={{ y: [0, 5, 0], rotate: [0, -3, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-              >
-                <Network className="w-5 h-5 text-rose-400" />
-              </motion.div>
             </motion.div>
           </div>
         </div>

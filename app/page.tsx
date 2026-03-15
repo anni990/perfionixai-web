@@ -9,7 +9,7 @@ import { SITE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_LOGO } from '@/lib/siteConf
 
 export const metadata: Metadata = {
   title: 'AI Consulting & Intelligent Solutions for Enterprises | Best AI Company India',
-  description: `${SITE_DESCRIPTION} Transform your business with Click4AI, DocNavigator, Friday Voice Assistant, RenewForecast, and Covexis AI.`,
+  description: `${SITE_DESCRIPTION} Transform your business with Laplacian, Click4AI, DocNavigator, Friday Voice Assistant, RenewForecast, and Covexis AI.`,
   keywords: [
     'AI consulting India',
     'best AI company',
@@ -20,6 +20,8 @@ export const metadata: Metadata = {
     'generative AI',
     'Perfionix AI',
     'AI products',
+    'Laplacian',
+    'Laplacian AI',
     'Click4AI',
     'artificial intelligence company India',
     'Shubham Rahangdale',

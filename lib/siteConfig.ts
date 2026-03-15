@@ -251,6 +251,12 @@ export const SEO_KEYWORDS = [
 // Product Information for SEO
 export const PRODUCTS = [
   {
+    name: 'Laplacian',
+    description: 'All-in-One AI Productivity Platform with Smart Chat, Document Intelligence, Data Visualization, Task Management, Notes & Reminders',
+    url: 'https://laplacian.perfionixai.com/',
+    category: 'Productivity Software'
+  },
+  {
     name: 'Click4AI',
     description: 'All-in-One AI Productivity Platform with Smart Chat, Document Intelligence, Data Visualization, and Task Management',
     url: 'http://192.168.29.62:5000',

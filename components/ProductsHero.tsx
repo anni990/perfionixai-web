@@ -1,10 +1,11 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { ArrowDown, Landmark, Code, Sparkles, Mic, Sun } from 'lucide-react'
+import { ArrowDown, Landmark, Code, Sparkles, Mic, Sun, Layers } from 'lucide-react'
 import { useCallback, useEffect, useState } from 'react'
 
 const products = [
+  { name: 'Laplacian', id: 'laplacian', icon: Layers, color: '#3b82f6', gradient: 'from-blue-500 to-indigo-600' },
   { name: 'Covexis AI', id: 'covexis', icon: Landmark, color: '#f97316', gradient: 'from-orange-500 to-rose-600' },
   { name: 'Click4AI', id: 'click4ai', icon: Code, color: '#8b5cf6', gradient: 'from-violet-500 to-purple-600' },
   { name: 'DocNavigator', id: 'docnavigator', icon: Sparkles, color: '#10b981', gradient: 'from-emerald-500 to-cyan-600' },
@@ -100,7 +101,7 @@ const ProductsHero = () => {
                 <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse delay-75" />
                 <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse delay-150" />
               </div>
-              <span className="text-sm font-medium text-white/90">5 AI Products Available</span>
+              <span className="text-sm font-medium text-white/90">6 AI Products Available</span>
             </div>
           </div>
         </motion.div>
@@ -170,7 +171,7 @@ const ProductsHero = () => {
               whileHover={{ scale: 1.05, y: -4 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => scrollToProduct(product.id)}
-              className="group relative flex-shrink-0 flex flex-col items-center gap-2.5 px-5 py-4 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] hover:border-white/20 transition-all duration-300 cursor-pointer"
+              className="group relative flex-shrink-0 flex flex-col items-center gap-2.5 w-[100px] sm:w-[110px] py-4 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] hover:border-white/20 transition-all duration-300 cursor-pointer"
             >
               {/* Colored glow on hover */}
               <div

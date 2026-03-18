@@ -1,22 +1,11 @@
 'use client'
 
-import { motion, useMotionValue, useTransform, animate } from 'framer-motion'
+import { motion } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState } from 'react'
 import {
   ArrowRight,
-  Brain,
-  Cpu,
-  Network,
-  Workflow,
-  Terminal,
-  ScanFace,
-  Podcast,
-  Leaf,
-  Landmark,
-  ArrowUpRight,
-  Layers,
   Zap,
   Activity,
   Sparkles,
@@ -61,83 +50,37 @@ const TypeWriter = ({ words }: { words: string[] }) => {
   )
 }
 
-// Animated counter
-const Counter = ({ value, suffix = '' }: { value: number; suffix?: string }) => {
-  const count = useMotionValue(0)
-  const rounded = useTransform(count, (v) => Math.round(v))
-  const [display, setDisplay] = useState(0)
-
-  useEffect(() => {
-    const controls = animate(count, value, { duration: 2.5, ease: 'easeOut' })
-    const unsubscribe = rounded.on('change', (v) => setDisplay(v))
-    return () => { controls.stop(); unsubscribe() }
-  }, [count, rounded, value])
-
-  return <span>{display}{suffix}</span>
-}
-
-// Animated node component
+// Animated node component — CSS-only for performance
 const AnimatedNode = ({ delay, className }: { delay: number; className: string }) => (
-  <motion.div
+  <div
     className={`absolute w-2 h-2 bg-orange-500 rounded-full ${className}`}
-    initial={{ scale: 0, opacity: 0 }}
-    animate={{
-      scale: [0, 1, 1, 0],
-      opacity: [0, 1, 1, 0],
+    style={{
+      animation: `pulseNode 4s ${delay}s ease-in-out infinite`,
     }}
-    transition={{
-      duration: 4,
-      delay,
-      repeat: Infinity,
-      ease: 'easeInOut'
-    }}
-  >
-    <motion.div
-      className="absolute inset-0 bg-rose-400 rounded-full"
-      animate={{ scale: [1, 2.5], opacity: [0.5, 0] }}
-      transition={{ duration: 2, repeat: Infinity, delay }}
-    />
-  </motion.div>
+  />
 )
 
-// Connection line component
+// Connection line — simplified static with CSS animation
 const ConnectionLine = ({ from, to, delay }: { from: string; to: string; delay: number }) => (
-  <motion.svg
+  <svg
     className="absolute inset-0 w-full h-full pointer-events-none"
-    initial={{ pathLength: 0, opacity: 0 }}
-    animate={{ pathLength: 1, opacity: [0, 0.3, 0] }}
-    transition={{ duration: 3, delay, repeat: Infinity }}
+    style={{ animation: `linePulse 4s ${delay}s ease-in-out infinite` }}
   >
-    <motion.line
+    <line
       x1={from.split(',')[0]}
       y1={from.split(',')[1]}
       x2={to.split(',')[0]}
       y2={to.split(',')[1]}
-      stroke="url(#lineGradient)"
+      stroke="#f97316"
       strokeWidth="1"
       strokeLinecap="round"
+      opacity="0.2"
     />
-    <defs>
-      <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stopColor="#f97316" stopOpacity="0" />
-        <stop offset="50%" stopColor="#f97316" stopOpacity="1" />
-        <stop offset="100%" stopColor="#f97316" stopOpacity="0" />
-      </linearGradient>
-    </defs>
-  </motion.svg>
+  </svg>
 )
 
 const Hero = () => {
   const typeWords = ['Productivity', 'Innovation', 'Intelligence', 'Automation', 'Excellence']
-
-  const products = [
-    { icon: Layers, name: 'Laplacian', desc: 'AI Productivity Platform', color: 'from-blue-500 to-indigo-600' },
-    { icon: Landmark, name: 'Covexis AI', desc: 'FinTech Companion', color: 'from-orange-500 to-rose-600' },
-    { icon: Terminal, name: 'Click4AI', desc: 'AI Learning Platform', color: 'from-violet-500 to-purple-600' },
-    { icon: ScanFace, name: 'DocNavigator', desc: 'Smart Documentation', color: 'from-emerald-500 to-cyan-600' },
-    { icon: Podcast, name: 'Friday AI', desc: 'Voice Assistant', color: 'from-orange-500 to-red-600' },
-    { icon: Leaf, name: 'RenewForecast', desc: 'Energy Prediction', color: 'from-green-500 to-teal-600' },
-  ]
 
   const features = [
     { icon: BrainCircuit, label: 'AI-Powered Solutions' },
@@ -162,18 +105,15 @@ const Hero = () => {
 
         {/* Animated nodes */}
         <AnimatedNode delay={0} className="top-[20%] left-[15%]" />
-        <AnimatedNode delay={0.5} className="top-[30%] right-[20%]" />
         <AnimatedNode delay={1} className="top-[60%] left-[25%]" />
-        <AnimatedNode delay={1.5} className="top-[70%] right-[15%]" />
-        <AnimatedNode delay={2} className="top-[40%] left-[40%]" />
-        <AnimatedNode delay={2.5} className="top-[50%] right-[35%]" />
+        <AnimatedNode delay={2} className="top-[40%] right-[20%]" />
       </div>
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Hero Section */}
         <div className="pt-24 pb-20">
-          <div className="grid lg:grid-cols-2 gap-16 items-start">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
 
             {/* Left Content */}
             <div>
@@ -183,13 +123,6 @@ const Hero = () => {
                 animate={{ opacity: 1, y: 0 }}
                 className="inline-flex items-center gap-3 mb-8"
               >
-                <div className="flex items-center gap-2 px-4 py-2 bg-white/[0.03] border border-white/[0.08] rounded-full backdrop-blur-sm">
-                  <div className="relative">
-                    <div className="w-2 h-2 bg-emerald-500 rounded-full" />
-                    <div className="absolute inset-0 w-2 h-2 bg-emerald-500 rounded-full animate-ping" />
-                  </div>
-                  <span className="text-sm text-slate-400">6 Products Live</span>
-                </div>
                 <div className="px-3 py-1 bg-orange-500/10 border border-orange-500/20 rounded-full">
                   <span className="text-xs font-medium text-orange-400">AI Company</span>
                 </div>
@@ -276,129 +209,81 @@ const Hero = () => {
               </motion.div>
             </div>
 
-            {/* Right Content - Product Dashboard */}
+            {/* Right Content - Hero Image with Modern Shape */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
-              className="relative"
+              transition={{ delay: 0.4, duration: 0.7 }}
+              className="relative flex items-center justify-center lg:justify-end"
             >
-              {/* Main dashboard card */}
-              <div className="relative bg-gradient-to-b from-white/[0.04] to-transparent border border-white/[0.08] rounded-2xl p-1 backdrop-blur-sm">
-                <div className="bg-[#0d1117]/80 rounded-[18px] p-5">
-                  {/* Dashboard header */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-2">
-                      <div className="w-9 h-9 rounded-full bg-gradient-to-br from-orange-500 to-rose-500 p-[1px]">
-                        <div className="w-full h-full rounded-full bg-[#0d1117] flex items-center justify-center overflow-hidden">
-                          <Image
-                            src="/cropped_circle_image.png"
-                            alt="Perfionix"
-                            width={28}
-                            height={28}
-                            className="w-7 h-7 object-cover rounded-full"
-                          />
-                        </div>
-                      </div>
-                      <div>
-                        <h3 className="text-white font-semibold text-sm">Perfionix AI</h3>
-                        <p className="text-[10px] text-slate-500">Product Suite</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-1.5">
-                      <div className="w-2.5 h-2.5 rounded-full bg-emerald-500/20 flex items-center justify-center">
-                        <div className="w-1 h-1 rounded-full bg-emerald-500" />
-                      </div>
-                      <span className="text-[10px] text-slate-500">All systems operational</span>
-                    </div>
-                  </div>
+              <div className="relative w-[320px] h-[360px] sm:w-[420px] sm:h-[450px] lg:w-[500px] lg:h-[520px]">
 
-                  {/* Stats row */}
-                  <div className="grid grid-cols-3 gap-3 mb-4">
-                    {[
-                      { value: 10, suffix: '+', label: 'Projects' },
-                      { value: 98, suffix: '%', label: 'Uptime' },
-                      { value: 5, suffix: '+', label: 'Industries' },
-                    ].map((stat, index) => (
-                      <motion.div
-                        key={stat.label}
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.6 + index * 0.1 }}
-                        className="text-center p-3 bg-white/[0.02] rounded-lg border border-white/[0.04]"
-                      >
-                        <div className="text-xl font-bold text-white mb-0.5">
-                          <Counter value={stat.value} suffix={stat.suffix} />
-                        </div>
-                        <div className="text-[10px] text-slate-500">{stat.label}</div>
-                      </motion.div>
-                    ))}
-                  </div>
+                {/* Ambient glow */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70%] h-[70%] bg-gradient-to-br from-orange-500/20 via-rose-500/10 to-cyan-500/15 rounded-full blur-[90px]" />
 
-                  {/* Products grid */}
-                  <div className="grid grid-cols-2 gap-3">
-                    {products.map((product, index) => {
-                      const Icon = product.icon
-                      return (
-                        <motion.div
-                          key={product.name}
-                          initial={{ opacity: 0, scale: 0.95 }}
-                          animate={{ opacity: 1, scale: 1 }}
-                          transition={{ delay: 0.7 + index * 0.1 }}
-                          whileHover={{ scale: 1.04, y: -3 }}
-                          className="group relative"
-                        >
-                          <Link href="/products" className="block">
-                            <div className="relative p-4 bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.08] hover:border-white/[0.15] rounded-xl transition-all duration-300 cursor-pointer overflow-hidden">
-                              {/* Colored glow on hover */}
-                              <div className={`absolute inset-0 bg-gradient-to-br ${product.color} opacity-0 group-hover:opacity-[0.06] transition-opacity duration-300 pointer-events-none`} />
-
-                              <div className="relative">
-                                <div className={`w-10 h-10 rounded-lg bg-gradient-to-br ${product.color} flex items-center justify-center mb-3 shadow-lg`}>
-                                  <Icon className="w-5 h-5 text-white" />
-                                </div>
-                                <h4 className="text-white font-semibold text-sm mb-1 tracking-tight">{product.name}</h4>
-                                <p className="text-xs text-slate-400 leading-relaxed">{product.desc}</p>
-
-                                {/* Activity bar */}
-                                <div className="mt-3 flex items-center gap-2">
-                                  <div className="flex-1 h-1 bg-white/[0.06] rounded-full overflow-hidden">
-                                    <motion.div
-                                      className={`h-full bg-gradient-to-r ${product.color} rounded-full`}
-                                      initial={{ width: '0%' }}
-                                      animate={{ width: `${60 + index * 8}%` }}
-                                      transition={{ delay: 1 + index * 0.1, duration: 1 }}
-                                    />
-                                  </div>
-                                  <span className="text-[10px] text-slate-500 font-medium">Live</span>
-                                </div>
-                              </div>
-                            </div>
-                          </Link>
-                        </motion.div>
-                      )
-                    })}
-                  </div>
-
-                  {/* Bottom CTA */}
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1.2 }}
-                    className="mt-4 pt-4 border-t border-white/[0.06]"
+                {/* Main image — rounded square with cut corner */}
+                <div className="relative w-full h-full overflow-hidden rounded-[2rem]"
+                  style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 80%, 80% 100%, 0% 100%)' }}
+                >
+                  {/* Gradient border */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-orange-500/50 via-rose-500/30 to-cyan-500/50" />
+                  {/* Image inset */}
+                  <div className="absolute inset-[2px]"
+                    style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 80%, 80% 100%, 0% 100%)' }}
                   >
-                    <Link
-                      href="/products"
-                      className="flex items-center justify-center gap-2 w-full py-2.5 bg-gradient-to-r from-orange-600/10 to-rose-600/10 hover:from-orange-600/20 hover:to-rose-600/20 border border-orange-500/20 rounded-lg transition-all group"
-                    >
-                      <Cpu className="w-3.5 h-3.5 text-orange-400" />
-                      <span className="text-xs font-medium text-white">View All Products</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-orange-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                    </Link>
-                  </motion.div>
+                    <Image
+                      src="/futuristic-ai-circuit-board.jpg"
+                      alt="Futuristic AI Circuit Board - Perfionix AI Technology"
+                      fill
+                      sizes="100vw"
+                      className="object-cover"
+                      quality={100}
+                      unoptimized
+                      priority
+                    />
+                  </div>
                 </div>
-              </div>
 
+                {/* Frequency ring 1 — outer, rounded square morphing */}
+                <div
+                  className="absolute -inset-5 sm:-inset-7 border-2 border-orange-500/20 rounded-[2.5rem]"
+                  style={{ animation: 'freqMorph1 6s ease-in-out infinite', willChange: 'border-radius' }}
+                />
+
+                {/* Frequency ring 2 — mid ring */}
+                <div
+                  className="absolute -inset-2 sm:-inset-3 border border-rose-500/15 rounded-[2rem]"
+                  style={{ animation: 'freqMorph2 5s ease-in-out infinite', willChange: 'border-radius' }}
+                />
+
+                {/* Pulse ripple — expands outward and fades */}
+                <div
+                  className="absolute -inset-1 border border-orange-500/30 rounded-[2rem]"
+                  style={{ animation: 'freqRipple 3s ease-out infinite', willChange: 'transform, opacity' }}
+                />
+
+                {/* Pulse ripple 2 — delayed */}
+                <div
+                  className="absolute -inset-1 border border-cyan-500/20 rounded-[2rem]"
+                  style={{ animation: 'freqRipple 3s 1.5s ease-out infinite', willChange: 'transform, opacity' }}
+                />
+
+                {/* Floating glass badge — bottom */}
+                <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2.5 px-5 py-3 bg-[#0d1117]/85 backdrop-blur-xl border border-white/[0.1] rounded-2xl shadow-2xl">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-rose-500 flex items-center justify-center">
+                    <BrainCircuit className="w-5 h-5 text-white" />
+                  </div>
+                  <div>
+                    <p className="text-white text-sm font-semibold tracking-tight">Next-Gen AI</p>
+                    <p className="text-[10px] text-slate-400">Intelligent Solutions</p>
+                  </div>
+                </div>
+
+                {/* Glowing dot accents */}
+                <div className="absolute top-[12%] -right-3 w-2 h-2 rounded-full bg-orange-500/60 shadow-[0_0_10px_rgba(249,115,22,0.5)]" style={{ animation: 'dotPulse 2s ease-in-out infinite' }} />
+                <div className="absolute bottom-[22%] -left-2 w-2 h-2 rounded-full bg-cyan-500/50 shadow-[0_0_10px_rgba(6,182,212,0.4)]" style={{ animation: 'dotPulse 2s 0.7s ease-in-out infinite' }} />
+                <div className="absolute top-[50%] -right-5 w-1.5 h-1.5 rounded-full bg-rose-500/50 shadow-[0_0_8px_rgba(244,63,94,0.4)]" style={{ animation: 'dotPulse 2s 1.3s ease-in-out infinite' }} />
+              </div>
             </motion.div>
           </div>
         </div>

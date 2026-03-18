@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import CompanyOverview from '@/components/CompanyOverview'
 import MissionVision from '@/components/MissionVision'
-import CoreValues from '@/components/CoreValues'
 import { SITE_URL, SITE_NAME } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
@@ -60,7 +59,6 @@ export default function About() {
     <div>
       <CompanyOverview />
       <MissionVision />
-      <CoreValues />
     </div>
   )
 }

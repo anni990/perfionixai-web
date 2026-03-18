@@ -65,7 +65,7 @@ const TeamHero = () => {
           className="flex items-center justify-center gap-8 md:gap-16"
         >
           {[
-            { value: '3', label: 'Team Members' },
+            { value: '5', label: 'Team Members' },
             { value: '10+', label: 'Projects Delivered' },
             { value: '2+', label: 'Years Experience' },
           ].map((stat, index) => (

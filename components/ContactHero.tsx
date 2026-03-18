@@ -12,17 +12,9 @@ const ContactHero = () => {
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:50px_50px]" />
       </div>
 
-      {/* Floating Shapes */}
-      <motion.div
-        animate={{ y: [0, -20, 0], rotate: [0, 5, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-20 right-[20%] w-32 h-32 bg-gradient-to-br from-orange-500/20 to-rose-500/20 rounded-3xl blur-sm"
-      />
-      <motion.div
-        animate={{ y: [0, 20, 0], rotate: [0, -5, 0] }}
-        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-20 left-[15%] w-24 h-24 bg-gradient-to-br from-rose-500/20 to-purple-500/20 rounded-full blur-sm"
-      />
+      {/* Floating Shapes — CSS only */}
+      <div className="absolute top-20 right-[20%] w-32 h-32 bg-gradient-to-br from-orange-500/20 to-rose-500/20 rounded-3xl blur-sm animate-float" />
+      <div className="absolute bottom-20 left-[15%] w-24 h-24 bg-gradient-to-br from-rose-500/20 to-purple-500/20 rounded-full blur-sm animate-float-slow" />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="text-center">

@@ -96,20 +96,13 @@ const products = [
   }
 ]
 
-// Animated flowing dot on the chain line
+// Animated flowing dot on the chain line — CSS only
 const FlowingDot = ({ delay, color }: { delay: number; color: string }) => (
-  <motion.div
+  <div
     className="absolute left-1/2 -translate-x-1/2 w-2 h-2 rounded-full"
-    style={{ backgroundColor: color }}
-    animate={{
-      top: ['0%', '100%'],
-      opacity: [0, 1, 1, 0],
-    }}
-    transition={{
-      duration: 2,
-      delay,
-      repeat: Infinity,
-      ease: 'easeInOut',
+    style={{
+      backgroundColor: color,
+      animation: `floatParticle 3s ${delay}s ease-in-out infinite`,
     }}
   />
 )
@@ -284,19 +277,13 @@ const ProductsShowcase = () => {
                               <div className="flex items-center gap-3">
                                 <div className="flex items-center gap-1">
                                   {[0, 1, 2, 3].map((i) => (
-                                    <motion.div
+                                    <div
                                       key={i}
                                       className="w-1 rounded-full"
-                                      style={{ backgroundColor: product.color }}
-                                      animate={{
-                                        height: [4, 12, 6, 16, 4],
-                                        opacity: [0.3, 0.8, 0.5, 1, 0.3],
-                                      }}
-                                      transition={{
-                                        duration: 1.5,
-                                        delay: i * 0.15,
-                                        repeat: Infinity,
-                                        ease: 'easeInOut',
+                                      style={{
+                                        backgroundColor: product.color,
+                                        height: [4, 12, 6, 16][i],
+                                        opacity: [0.4, 0.7, 0.5, 0.9][i],
                                       }}
                                     />
                                   ))}

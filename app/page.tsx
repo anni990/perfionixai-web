@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Hero from '@/components/Hero'
 import TrustSafety from '@/components/TrustSafety'
 import BentoFeatures from '@/components/BentoFeatures'
-import ProductsShowcase from '@/components/ProductsShowcase'
+
 import StatsSection from '@/components/StatsSection'
 import CTASection from '@/components/CTASection'
 import { SITE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_LOGO } from '@/lib/siteConfig'
@@ -85,9 +85,6 @@ export default function Home() {
 
       {/* Services / Features Section */}
       <BentoFeatures />
-
-      {/* Products Showcase */}
-      <ProductsShowcase />
 
       {/* Stats Section */}
       <StatsSection />

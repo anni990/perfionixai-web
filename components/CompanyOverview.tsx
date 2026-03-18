@@ -1,9 +1,27 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useMotionValue, useTransform, animate, useInView } from 'framer-motion'
 import { Building2, Calendar, MapPin, Users, Award, Briefcase, Sparkles, ArrowDown, Globe, Rocket, Target, ChevronRight } from 'lucide-react'
-import Image from 'next/image'
 import Link from 'next/link'
+import { useEffect, useState, useRef } from 'react'
+
+const AnimatedCounter = ({ value, suffix = '' }: { value: number; suffix: string }) => {
+  const ref = useRef(null)
+  const isInView = useInView(ref, { once: true })
+  const count = useMotionValue(0)
+  const rounded = useTransform(count, (v) => Math.round(v))
+  const [display, setDisplay] = useState(0)
+
+  useEffect(() => {
+    if (isInView) {
+      const controls = animate(count, value, { duration: 2, ease: 'easeOut' })
+      const unsubscribe = rounded.on('change', (v) => setDisplay(v))
+      return () => { controls.stop(); unsubscribe() }
+    }
+  }, [isInView, count, rounded, value])
+
+  return <span ref={ref}>{display}{suffix}</span>
+}
 
 const CompanyOverview = () => {
   return (
@@ -13,21 +31,15 @@ const CompanyOverview = () => {
         {/* Grid Pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:80px_80px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
 
-        {/* Floating Orbs */}
-        <motion.div
-          animate={{ y: [0, -30, 0], x: [0, 15, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-gradient-to-br from-orange-500/15 to-rose-500/10 rounded-full blur-[120px]"
+        {/* Floating Orbs — CSS only */}
+        <div
+          className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-gradient-to-br from-orange-500/15 to-rose-500/10 rounded-full blur-[120px] animate-float-slow"
         />
-        <motion.div
-          animate={{ y: [0, 40, 0], x: [0, -20, 0] }}
-          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute bottom-[20%] right-[10%] w-[600px] h-[600px] bg-gradient-to-br from-purple-500/15 to-pink-500/10 rounded-full blur-[140px]"
+        <div
+          className="absolute bottom-[20%] right-[10%] w-[600px] h-[600px] bg-gradient-to-br from-purple-500/15 to-pink-500/10 rounded-full blur-[140px] animate-float"
         />
-        <motion.div
-          animate={{ y: [0, 20, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-gradient-to-br from-cyan-500/10 to-blue-500/5 rounded-full blur-[100px]"
+        <div
+          className="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-gradient-to-br from-cyan-500/10 to-blue-500/5 rounded-full blur-[100px] animate-float-fast"
         />
       </div>
 
@@ -59,26 +71,6 @@ const CompanyOverview = () => {
           transition={{ delay: 0.1 }}
           className="text-center mb-8"
         >
-          <div className="flex items-center justify-center gap-6 mb-6">
-            <motion.div
-              initial={{ scale: 0, rotate: -180 }}
-              animate={{ scale: 1, rotate: 0 }}
-              transition={{ delay: 0.3, type: "spring" }}
-              className="relative"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-orange-500/30 to-rose-500/30 rounded-full blur-xl" />
-              <div className="relative w-24 h-24 md:w-32 md:h-32 rounded-full bg-gradient-to-br from-orange-500/20 to-rose-500/20 border border-white/10 flex items-center justify-center overflow-hidden">
-                <Image
-                  src="/cropped_circle_image.png"
-                  alt="Perfionix AI"
-                  width={100}
-                  height={100}
-                  className="w-20 h-20 md:w-24 md:h-24 object-cover rounded-full"
-                />
-              </div>
-            </motion.div>
-          </div>
-
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white mb-4 tracking-tight">
             <span className="block">Perfionix</span>
             <span className="block bg-gradient-to-r from-orange-400 via-rose-400 to-purple-400 bg-clip-text text-transparent">
@@ -98,10 +90,10 @@ const CompanyOverview = () => {
           className="flex flex-wrap justify-center gap-4 md:gap-8 mb-16"
         >
           {[
-            { value: '10+', label: 'Projects Delivered', color: 'from-orange-500 to-rose-500' },
-            { value: '5+', label: 'Industries Served', color: 'from-rose-500 to-purple-500' },
-            { value: '98%', label: 'Client Satisfaction', color: 'from-purple-500 to-pink-500' },
-            { value: '4', label: 'AI Products', color: 'from-pink-500 to-orange-500' },
+            { num: 10, suffix: '+', label: 'Projects Delivered', color: 'from-orange-500 to-rose-500' },
+            { num: 5, suffix: '+', label: 'Industries Served', color: 'from-rose-500 to-purple-500' },
+            { num: 98, suffix: '%', label: 'Client Satisfaction', color: 'from-purple-500 to-pink-500' },
+            { num: 4, suffix: '', label: 'AI Products', color: 'from-pink-500 to-orange-500' },
           ].map((stat, index) => (
             <motion.div
               key={index}
@@ -111,7 +103,7 @@ const CompanyOverview = () => {
               className="text-center px-6 py-4"
             >
               <div className={`text-4xl md:text-5xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent mb-1`}>
-                {stat.value}
+                <AnimatedCounter value={stat.num} suffix={stat.suffix} />
               </div>
               <div className="text-sm text-slate-500">{stat.label}</div>
             </motion.div>

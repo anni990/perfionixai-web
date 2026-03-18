@@ -2,7 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { ArrowDown, Landmark, Code, Sparkles, Mic, Sun, Layers } from 'lucide-react'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 
 const products = [
   { name: 'Laplacian', id: 'laplacian', icon: Layers, color: '#3b82f6', gradient: 'from-blue-500 to-indigo-600' },
@@ -13,24 +13,24 @@ const products = [
   { name: 'RenewForecast', id: 'renewforecast', icon: Sun, color: '#22c55e', gradient: 'from-green-500 to-teal-600' },
 ]
 
-// Particle dot component
+// Particle dot component — CSS only, reduced count
 const ParticleDots = () => {
   const [particles] = useState(() =>
-    Array.from({ length: 40 }, (_, i) => ({
+    Array.from({ length: 15 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
       y: Math.random() * 100,
       size: Math.random() * 3 + 1,
-      duration: Math.random() * 4 + 3,
+      duration: Math.random() * 4 + 4,
       delay: Math.random() * 3,
-      opacity: Math.random() * 0.4 + 0.1,
+      opacity: Math.random() * 0.3 + 0.1,
     }))
   )
 
   return (
     <div className="absolute inset-0 overflow-hidden">
       {particles.map((p) => (
-        <motion.div
+        <div
           key={p.id}
           className="absolute rounded-full bg-white"
           style={{
@@ -38,16 +38,8 @@ const ParticleDots = () => {
             top: `${p.y}%`,
             width: p.size,
             height: p.size,
-          }}
-          animate={{
-            opacity: [p.opacity, p.opacity * 2.5, p.opacity],
-            scale: [1, 1.5, 1],
-          }}
-          transition={{
-            duration: p.duration,
-            repeat: Infinity,
-            delay: p.delay,
-            ease: 'easeInOut',
+            opacity: p.opacity,
+            animation: `pulseSoft ${p.duration}s ${p.delay}s ease-in-out infinite`,
           }}
         />
       ))}
@@ -65,23 +57,11 @@ const ProductsHero = () => {
       {/* Animated Particle Dots */}
       <ParticleDots />
 
-      {/* Floating Gradient Orbs */}
+      {/* Floating Gradient Orbs — CSS only */}
       <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          animate={{ y: [0, -30, 0], x: [0, 20, 0] }}
-          transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/4 left-[15%] w-[400px] h-[400px] bg-gradient-to-br from-orange-500/20 to-rose-500/10 rounded-full blur-[100px]"
-        />
-        <motion.div
-          animate={{ y: [0, 40, 0], x: [0, -30, 0] }}
-          transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute bottom-1/4 right-[15%] w-[500px] h-[500px] bg-gradient-to-br from-purple-500/20 to-blue-500/10 rounded-full blur-[120px]"
-        />
-        <motion.div
-          animate={{ y: [0, 20, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-cyan-500/10 to-emerald-500/5 rounded-full blur-[100px]"
-        />
+        <div className="absolute top-1/4 left-[15%] w-[400px] h-[400px] bg-gradient-to-br from-orange-500/20 to-rose-500/10 rounded-full blur-[100px] animate-float" />
+        <div className="absolute bottom-1/4 right-[15%] w-[500px] h-[500px] bg-gradient-to-br from-purple-500/20 to-blue-500/10 rounded-full blur-[120px] animate-float-slow" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-cyan-500/10 to-emerald-500/5 rounded-full blur-[100px] animate-float-fast" />
       </div>
 
       {/* Main Content */}

@@ -126,12 +126,10 @@ const AnimatedStat = ({ value, label, color }: { value: string; label: string; c
   </motion.div>
 )
 
-// ─── Floating Orb ───────────────────────────────────────────────────────────
+// ─── Floating Orb — CSS only ────────────────────────────────────────────────
 const FloatingOrb = ({ color, size, x, y, delay }: { color: string; size: number; x: string; y: string; delay: number }) => (
-  <motion.div
-    animate={{ y: [0, -20, 0], x: [0, 10, 0], scale: [1, 1.1, 1] }}
-    transition={{ duration: 6 + delay, repeat: Infinity, ease: 'easeInOut', delay }}
-    className="absolute rounded-full pointer-events-none"
+  <div
+    className="absolute rounded-full pointer-events-none animate-float"
     style={{
       width: size,
       height: size,
@@ -139,6 +137,9 @@ const FloatingOrb = ({ color, size, x, y, delay }: { color: string; size: number
       top: y,
       background: `radial-gradient(circle, ${color}20 0%, transparent 70%)`,
       filter: `blur(${size / 3}px)`,
+      animationDuration: `${6 + delay}s`,
+      animationDelay: `${delay}s`,
+      willChange: 'transform',
     }}
   />
 )

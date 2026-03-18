@@ -75,7 +75,7 @@ const TeamMessage = () => {
                 transition={{ delay: index * 0.1 }}
                 className="group"
               >
-                <div className={`relative p-6 rounded-2xl bg-gradient-to-b ${colors} border backdrop-blur-sm hover:scale-105 transition-all duration-300`}>
+                <div className={`relative h-full p-6 rounded-2xl bg-gradient-to-b ${colors} border backdrop-blur-sm hover:scale-105 transition-all duration-300`}>
                   <Icon className="w-8 h-8 mb-4" />
                   <h3 className="text-white font-semibold mb-1">{value.title}</h3>
                   <p className="text-sm text-slate-500">{value.desc}</p>

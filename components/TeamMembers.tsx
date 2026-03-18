@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { Linkedin, Twitter, Github, Crown, Code2, Cpu } from 'lucide-react'
+import { Linkedin, Twitter, Github, Crown, Code2, Cpu, FlaskConical, Layers } from 'lucide-react'
 
 const TeamMembers = () => {
   const teamMembers = [
@@ -33,6 +33,24 @@ const TeamMembers = () => {
       icon: Cpu,
       color: 'cyan',
       socials: { linkedin: '#', github: '#' }
+    },
+    {
+      name: 'Aniket Kumar Mishra',
+      role: 'Fullstack AI Developer',
+      expertise: 'End-to-end AI solutions, full-stack development',
+      image: '/aniket_profile_image_1.jpg',
+      icon: Layers,
+      color: 'purple',
+      socials: { linkedin: '#', github: '#' }
+    },
+    {
+      name: 'Malay Jain',
+      role: 'Innovative Researcher',
+      expertise: 'AI research, experimentation & novel approaches',
+      image: '/Malay.jpg',
+      icon: FlaskConical,
+      color: 'green',
+      socials: { linkedin: '#', github: '#' }
     }
   ]
 
@@ -43,6 +61,8 @@ const TeamMembers = () => {
     orange: { bg: 'bg-orange-500/10', border: 'border-orange-500/30', text: 'text-orange-400', glow: 'shadow-orange-500/20' },
     blue: { bg: 'bg-blue-500/10', border: 'border-blue-500/30', text: 'text-blue-400', glow: 'shadow-blue-500/20' },
     cyan: { bg: 'bg-cyan-500/10', border: 'border-cyan-500/30', text: 'text-cyan-400', glow: 'shadow-cyan-500/20' },
+    purple: { bg: 'bg-purple-500/10', border: 'border-purple-500/30', text: 'text-purple-400', glow: 'shadow-purple-500/20' },
+    green: { bg: 'bg-emerald-500/10', border: 'border-emerald-500/30', text: 'text-emerald-400', glow: 'shadow-emerald-500/20' },
   }
 
   return (
@@ -67,13 +87,13 @@ const TeamMembers = () => {
         </motion.div>
 
         {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           {/* CEO Featured Card - Spans 2 columns on large screens */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="lg:col-span-2 lg:row-span-2"
+            className="md:col-span-2 lg:col-span-4"
           >
             <div className="group relative h-full bg-gradient-to-br from-[#111118] to-[#0d0d12] rounded-3xl border border-white/5 hover:border-orange-500/30 transition-all duration-500 overflow-hidden">
               {/* Glow Effect */}
@@ -91,6 +111,7 @@ const TeamMembers = () => {
                       src={ceo.image}
                       alt={ceo.name}
                       fill
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       className="object-cover group-hover:scale-105 transition-transform duration-500"
                     />
                   </div>
@@ -152,6 +173,7 @@ const TeamMembers = () => {
                             src={member.image}
                             alt={member.name}
                             fill
+                            sizes="(max-width: 768px) 50vw, 25vw"
                             className="object-cover"
                           />
                         </div>

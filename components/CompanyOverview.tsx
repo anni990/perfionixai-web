@@ -82,30 +82,30 @@ const CompanyOverview = () => {
           </p>
         </motion.div>
 
-        {/* Stats Row */}
+        {/* Core Pillars */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
-          className="flex flex-wrap justify-center gap-4 md:gap-8 mb-16"
+          className="flex flex-wrap justify-center gap-4 md:gap-6 mb-16"
         >
           {[
-            { num: 10, suffix: '+', label: 'Projects Delivered', color: 'from-orange-500 to-rose-500' },
-            { num: 5, suffix: '+', label: 'Industries Served', color: 'from-rose-500 to-purple-500' },
-            { num: 98, suffix: '%', label: 'Client Satisfaction', color: 'from-purple-500 to-pink-500' },
-            { num: 4, suffix: '', label: 'AI Products', color: 'from-pink-500 to-orange-500' },
-          ].map((stat, index) => (
+            { label: 'AI Product & Service Company', icon: '🧠', color: 'from-orange-500 to-rose-500' },
+            { label: 'Govt. Registered', icon: '🏛️', color: 'from-rose-500 to-purple-500' },
+            { label: 'Full-Stack AI Team', icon: '⚡', color: 'from-purple-500 to-pink-500' },
+            { label: 'Made in India', icon: '🇮🇳', color: 'from-pink-500 to-orange-500' },
+          ].map((item, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.4 + index * 0.1 }}
-              className="text-center px-6 py-4"
+              className="flex items-center gap-3 px-6 py-3.5 bg-white/[0.03] border border-white/[0.08] rounded-2xl hover:border-orange-500/20 transition-all"
             >
-              <div className={`text-4xl md:text-5xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent mb-1`}>
-                <AnimatedCounter value={stat.num} suffix={stat.suffix} />
-              </div>
-              <div className="text-sm text-slate-500">{stat.label}</div>
+              <span className="text-2xl">{item.icon}</span>
+              <span className={`text-sm font-semibold bg-gradient-to-r ${item.color} bg-clip-text text-transparent`}>
+                {item.label}
+              </span>
             </motion.div>
           ))}
         </motion.div>
@@ -190,11 +190,11 @@ const CompanyOverview = () => {
                   </div>
 
                   <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-                    AI-First Innovation Company
+                    AI Product & Service Company
                   </h3>
 
                   <p className="text-lg text-slate-400 leading-relaxed mb-6">
-                    Perfionix AI is a forward-thinking AI consulting and product company dedicated to transforming how industries operate. We combine deep technical expertise with industry knowledge to build intelligent solutions that create real-world impact.
+                    Perfionix AI is a forward-thinking AI product and service company dedicated to transforming how industries operate. We combine deep technical expertise with industry knowledge to build intelligent solutions that create real-world impact.
                   </p>
 
                   <div className="flex flex-wrap gap-3">
@@ -225,7 +225,7 @@ const CompanyOverview = () => {
                   {[
                     { icon: Calendar, label: 'Founded', value: '2025' },
                     { icon: MapPin, label: 'Location', value: 'India' },
-                    { icon: Briefcase, label: 'Type', value: 'AI Company' },
+                    { icon: Briefcase, label: 'Type', value: 'AI Product & Service' },
                     { icon: Users, label: 'Focus', value: 'B2B & B2C' },
                   ].map((item, index) => (
                     <div key={index} className="flex items-center justify-between">

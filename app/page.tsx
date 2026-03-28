@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Hero from '@/components/Hero'
+import TrustedBy from '@/components/TrustedBy'
 import TrustSafety from '@/components/TrustSafety'
 import BentoFeatures from '@/components/BentoFeatures'
 
@@ -76,11 +77,14 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <main>
+    <>
       {/* Hero Section - Warm Anthropic Style */}
       <Hero />
 
-      {/* Trust & Safety Section - NEW */}
+      {/* Trusted & Recognized By */}
+      <TrustedBy />
+
+      {/* Trust & Safety Section */}
       <TrustSafety />
 
       {/* Services / Features Section */}
@@ -91,6 +95,6 @@ export default function Home() {
 
       {/* Call to Action Section */}
       <CTASection />
-    </main>
+    </>
   )
 }

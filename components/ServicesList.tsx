@@ -233,27 +233,6 @@ const ServicesList = () => {
           </div>
         </motion.div>
 
-        {/* Stats Strip */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mt-20 pt-12 border-t border-white/5"
-        >
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {[
-              { value: '50+', label: 'Projects Delivered' },
-              { value: '99%', label: 'Client Satisfaction' },
-              { value: '24/7', label: 'Support Available' },
-              { value: '3x', label: 'Faster Deployment' },
-            ].map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="text-3xl md:text-4xl font-bold text-white mb-1">{stat.value}</div>
-                <div className="text-sm text-slate-500">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   )

@@ -113,32 +113,8 @@ const IndustriesHero = () => {
         >
           AI for
           <br />
-          <span className="relative inline-block mt-2">
-            <span className="bg-gradient-to-r from-orange-400 via-rose-400 to-purple-400 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-orange-400 via-rose-400 to-purple-400 bg-clip-text text-transparent">
               Every Industry
-            </span>
-            <motion.svg
-              className="absolute -bottom-2 left-0 w-full"
-              viewBox="0 0 300 12"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ delay: 0.8, duration: 0.8 }}
-            >
-              <motion.path
-                d="M0 6 Q75 0 150 6 Q225 12 300 6"
-                fill="none"
-                stroke="url(#gradient)"
-                strokeWidth="3"
-                strokeLinecap="round"
-              />
-              <defs>
-                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#f97316" />
-                  <stop offset="50%" stopColor="#f43f5e" />
-                  <stop offset="100%" stopColor="#a855f7" />
-                </linearGradient>
-              </defs>
-            </motion.svg>
           </span>
         </motion.h1>
 

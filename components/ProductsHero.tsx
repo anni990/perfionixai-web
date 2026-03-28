@@ -95,32 +95,8 @@ const ProductsHero = () => {
         >
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[0.9] tracking-tight">
             <span className="block">Next-Gen</span>
-            <span className="block mt-2 relative">
-              <span className="relative z-10 bg-gradient-to-r from-orange-400 via-rose-400 to-purple-400 bg-clip-text text-transparent">
+            <span className="block mt-2 bg-gradient-to-r from-orange-400 via-rose-400 to-purple-400 bg-clip-text text-transparent">
                 AI Products
-              </span>
-              <motion.svg
-                className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-[80%] md:w-[60%]"
-                viewBox="0 0 200 8"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ delay: 0.8, duration: 0.8 }}
-              >
-                <motion.path
-                  d="M0 4 Q50 0 100 4 Q150 8 200 4"
-                  fill="none"
-                  stroke="url(#heroGradient)"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                />
-                <defs>
-                  <linearGradient id="heroGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stopColor="#f97316" />
-                    <stop offset="50%" stopColor="#f43f5e" />
-                    <stop offset="100%" stopColor="#a855f7" />
-                  </linearGradient>
-                </defs>
-              </motion.svg>
             </span>
           </h1>
         </motion.div>

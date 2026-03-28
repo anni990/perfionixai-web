@@ -444,12 +444,8 @@ const ProductsList = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="scroll-mt-28 group relative rounded-[2rem] bg-gradient-to-br from-slate-900/90 to-slate-800/40 backdrop-blur-xl border border-white/[0.06] hover:border-violet-500/30 transition-all duration-500 overflow-hidden"
+            className="scroll-mt-28 group relative rounded-[2rem] bg-transparent border border-white/[0.06] hover:border-violet-500/30 transition-all duration-500 overflow-hidden"
           >
-            {/* Ambient */}
-            <div className="absolute -inset-px rounded-[2rem] bg-gradient-to-br from-violet-500/10 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-violet-500/8 rounded-full blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-purple-500/5 rounded-full blur-[100px] pointer-events-none" />
 
             <div className="relative p-8 md:p-12 flex flex-col lg:flex-row gap-10 items-start">
               {/* Info */}

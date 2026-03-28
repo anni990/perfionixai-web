@@ -124,7 +124,7 @@ const Hero = () => {
                 className="inline-flex items-center gap-3 mb-8"
               >
                 <div className="px-3 py-1 bg-orange-500/10 border border-orange-500/20 rounded-full">
-                  <span className="text-xs font-medium text-orange-400">AI Company</span>
+                  <span className="text-xs font-medium text-orange-400">AI Product & Service Company</span>
                 </div>
               </motion.div>
 
@@ -226,9 +226,9 @@ const Hero = () => {
                   style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 80%, 80% 100%, 0% 100%)' }}
                 >
                   {/* Gradient border */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-orange-500/50 via-rose-500/30 to-cyan-500/50" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-orange-500/50 via-orange-400/30 to-orange-500/50" />
                   {/* Image inset */}
-                  <div className="absolute inset-[2px]"
+                  <div className="absolute inset-[5px]"
                     style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 80%, 80% 100%, 0% 100%)' }}
                   >
                     <Image
@@ -295,17 +295,17 @@ const Hero = () => {
           transition={{ delay: 1.3 }}
           className="pb-16"
         >
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-6 bg-white/[0.02] border border-white/[0.06] rounded-2xl backdrop-blur-sm">
-            <div className="flex items-center gap-6">
-              <span className="text-sm text-slate-500">Trusted Technologies:</span>
-              <div className="flex items-center gap-4">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 p-6 bg-white/[0.02] border border-white/[0.06] rounded-2xl backdrop-blur-sm overflow-hidden">
+            <div className="flex items-center gap-4 md:gap-6 w-full md:w-auto min-w-0">
+              <span className="text-sm text-slate-500 flex-shrink-0 hidden md:block">Trusted Technologies:</span>
+              <div className="flex items-center gap-3 md:gap-4 overflow-x-auto pb-1 md:pb-0" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none', WebkitOverflowScrolling: 'touch' }}>
                 {['Generative AI', 'Machine Learning', 'Computer Vision', 'NLP', 'Predictive Analytics', 'RAG Systems'].map((tech, index) => (
                   <motion.span
                     key={tech}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ delay: 1.4 + index * 0.1 }}
-                    className="text-sm text-slate-400 px-3 py-1 bg-white/[0.03] rounded-lg"
+                    className="text-sm text-slate-400 px-3 py-1 bg-white/[0.03] rounded-lg whitespace-nowrap flex-shrink-0"
                   >
                     {tech}
                   </motion.span>

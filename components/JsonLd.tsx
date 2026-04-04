@@ -71,7 +71,8 @@ const JsonLd = () => {
       'PerfioNix',
       'perfionixai',
       'Perfionix AI Technology',
-      'Perfionix AI Solutions'
+      'Perfionix AI Solutions',
+      'Makers of Click4AI'
     ]
   }
 
@@ -80,8 +81,15 @@ const JsonLd = () => {
     '@type': 'Person',
     '@id': `${SITE_URL}/#founder`,
     name: FOUNDER.name,
+    alternateName: [
+      FOUNDER.fullName,
+      'Shubham Tansen Rahangdale',
+      'Shubham T Rahangdale',
+      'Shubham Rahangdale AI',
+      'Shubham Rahangdale Perfionix'
+    ],
     jobTitle: FOUNDER.role,
-    description: `${FOUNDER.name} is the Founder & CEO of ${SITE_NAME}, an AI technology company building next-generation AI products and solutions.`,
+    description: `${FOUNDER.name} (${FOUNDER.fullName}) is the Founder & CEO of ${SITE_NAME}, an AI consulting & technology company building next-generation AI products including Click4AI, Laplacian, DocNavigator, Covexis AI, Friday & RenewForecast.`,
     worksFor: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
@@ -93,17 +101,27 @@ const JsonLd = () => {
       addressRegion: COMPANY_ADDRESS.region,
       addressCountry: COMPANY_ADDRESS.countryCode
     },
+    sameAs: [
+      SOCIAL_LINKS.linkedin,
+      SOCIAL_LINKS.instagram,
+      SOCIAL_LINKS.twitter
+    ],
     knowsAbout: [
       'Artificial Intelligence',
       'Machine Learning',
       'Deep Learning',
       'Natural Language Processing',
+      'AI Consulting',
       'Financial Technology',
       'Renewable Energy AI',
       'Voice AI',
       'Software Development',
       'AI Product Development',
-      'Startup Leadership'
+      'AI Agents',
+      'Generative AI',
+      'Click4AI',
+      'Startup Leadership',
+      'Full Stack Development'
     ]
   }
 

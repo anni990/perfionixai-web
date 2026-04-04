@@ -5,8 +5,8 @@ import ContactForm from '@/components/ContactForm'
 import { SITE_URL, SITE_NAME, CONTACT_EMAIL, CONTACT_PHONE } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
-  title: 'Contact Us - Get AI Consulting & Solutions',
-  description: `Contact Perfionix AI for AI consulting, machine learning solutions, and digital transformation services. Email: ${CONTACT_EMAIL} | Phone: ${CONTACT_PHONE}. Get a free consultation today.`,
+  title: 'Contact Us — AI Consulting & Solutions | Click4AI Demo | Perfionix AI',
+  description: `Contact Perfionix AI for AI consulting, machine learning solutions, Click4AI demo, and digital transformation services. Email: ${CONTACT_EMAIL} | Phone: ${CONTACT_PHONE}. Get a free AI consultation today.`,
   keywords: [
     'contact Perfionix AI',
     'AI consulting inquiry',
@@ -16,11 +16,17 @@ export const metadata: Metadata = {
     'AI development inquiry',
     'AI company contact India',
     'Perfionix AI contact',
+    'Click4AI demo',
+    'Click4AI contact',
+    'Click4AI inquiry',
+    'try Click4AI',
     'perfionix',
     'perfio',
     'perfonix ai contact',
     'perfionixai contact',
     'Shubham Rahangdale contact',
+    'Shubham Tansen Rahangdale',
+    'Shubham Rahangdale email',
     'AI consulting Nagpur',
     'hire AI developers India',
     'AI company Nagpur contact',
@@ -28,7 +34,9 @@ export const metadata: Metadata = {
     'AI project quote India',
     'connect@perfionixai.com',
     'Perfionix AI email',
-    'Perfionix AI phone'
+    'Perfionix AI phone',
+    'free AI consultation India',
+    'AI consulting quote 2026'
   ],
   openGraph: {
     title: `Contact ${SITE_NAME} | Get AI Solutions for Your Business`,

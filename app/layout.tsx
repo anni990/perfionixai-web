@@ -54,7 +54,7 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Perfionix AI - Empowering Industries with Intelligent Innovation | AI Consulting India',
+    default: 'Perfionix AI — AI Consulting & Intelligent Solutions | Click4AI, AI Agents | Best AI Company India 2026',
     template: '%s | Perfionix AI'
   },
   description: SITE_DESCRIPTION,
@@ -89,7 +89,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: SITE_URL,
-    title: 'Perfionix AI - Empowering Industries with Intelligent Innovation',
+    title: 'Perfionix AI — AI Consulting & Intelligent Solutions | Click4AI, AI Agents & Enterprise AI',
     description: SITE_DESCRIPTION,
     siteName: SITE_NAME,
     locale: 'en_US',
@@ -100,13 +100,13 @@ export const metadata: Metadata = {
         url: SITE_LOGO,
         width: 512,
         height: 512,
-        alt: 'Perfionix AI - AI Consulting Company Logo'
+        alt: 'Perfionix AI — AI Consulting Company | Click4AI & AI Products'
       }
     ]
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Perfionix AI - Empowering Industries with Intelligent Innovation',
+    title: 'Perfionix AI — AI Consulting & Intelligent Innovation | Click4AI & AI Agents',
     description: SITE_DESCRIPTION,
     site: '@PerfionixAI',
     creator: '@PerfionixAI',

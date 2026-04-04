@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://www.perfionixai.com'
 export const SITE_NAME = 'Perfionix AI'
-export const SITE_DESCRIPTION = 'Perfionix AI delivers strategic artificial intelligence solutions that accelerate digital transformation, unlock operational efficiencies, and drive data-powered decision making for global enterprises. Founded by Shubham Rahangdale, we build next-gen AI products including Covexis AI, Click4AI, DocNavigator, Friday Voice Assistant, and RenewForecast.'
+export const SITE_DESCRIPTION = 'Perfionix AI is a leading AI consulting company delivering strategic artificial intelligence solutions, AI agents, and enterprise AI tools that accelerate digital transformation, unlock operational efficiencies, and drive data-powered decision making. Founded by Shubham Rahangdale, we build next-gen AI products including Click4AI, Laplacian, Covexis AI, DocNavigator, Friday Voice Assistant, and RenewForecast.'
 export const CONTACT_EMAIL = 'connect@perfionixai.com'
 export const CONTACT_PHONE = '+91 6261330148'
 export const SITE_LOGO = '/PerfioNix logo.png'
@@ -15,6 +15,7 @@ export const COMPANY_ADDRESS = {
 // Founder Information
 export const FOUNDER = {
   name: 'Shubham Rahangdale',
+  fullName: 'Shubham Tansen Rahangdale',
   role: 'Founder & CEO',
   company: 'Perfionix AI',
   location: 'Nagpur, Maharashtra, India'
@@ -27,7 +28,7 @@ export const SOCIAL_LINKS = {
   twitter: 'https://x.com/PerfionixAI'
 }
 
-// Trending AI SEO Keywords for 2025
+// Trending AI SEO Keywords for 2025-2026
 export const SEO_KEYWORDS = [
   // Core AI Services
   'AI consulting',
@@ -39,7 +40,7 @@ export const SEO_KEYWORDS = [
   'digital transformation',
   'enterprise AI',
 
-  // Trending 2025 AI Terms
+  // Trending 2025-2026 AI Terms
   'generative AI',
   'AI implementation',
   'predictive analytics',
@@ -53,6 +54,40 @@ export const SEO_KEYWORDS = [
   'RAG systems',
   'AI agents',
   'agentic AI',
+  'AI agent builder',
+  'autonomous AI agents',
+  'multi-agent AI systems',
+  'AI agent framework',
+
+  // Click4AI Brand & Product Keywords (Priority)
+  'Click4AI',
+  'Click4AI platform',
+  'Click4AI AI tool',
+  'Click4AI by Perfionix',
+  'Click4AI India',
+  'Click4AI review',
+  'Click4AI features',
+  'Click4AI pricing',
+  'Click4AI alternatives',
+  'Click4AI login',
+  'Click4AI app',
+  'Click4AI demo',
+  'Click4AI tutorial',
+  'Click4AI for developers',
+  'Click4AI for business',
+  'Click4AI AI assistant',
+  'Click4AI productivity',
+  'Click4AI coding',
+  'Click4AI free',
+  'Click4AI online',
+  'click 4 ai',
+  'click 4 AI tool',
+  'click4ai.com',
+  'best Click4AI alternatives',
+  'how to use Click4AI',
+  'what is Click4AI',
+  'Click4AI vs ChatGPT',
+  'Click4AI AI platform',
 
   // Conversational/Long-tail Keywords
   'what is AI consulting',
@@ -64,6 +99,10 @@ export const SEO_KEYWORDS = [
   'AI consulting company India',
   'best AI company in India',
   'AI development services',
+  'how to build AI agents',
+  'best AI tools for startups 2026',
+  'AI tools for productivity 2026',
+  'top AI platforms 2026',
 
   // Industry-specific Terms
   'AI for healthcare',
@@ -74,12 +113,20 @@ export const SEO_KEYWORDS = [
   'AI for renewable energy',
   'AI for solar energy',
   'AI for wind energy',
+  'AI for logistics',
+  'AI for education',
+  'AI for real estate',
+  'AI for legal',
+  'AI for HR',
+  'AI for supply chain optimization',
 
   // Product-specific Keywords
-  'Click4AI',
+  'Laplacian AI',
+  'Laplacian AI platform',
   'DocNavigator AI',
   'Friday AI voice assistant',
   'RenewForecast',
+  'RenewForecast AI',
   'AI document assistant',
   'AI voice bot',
   'renewable energy forecasting',
@@ -87,6 +134,7 @@ export const SEO_KEYWORDS = [
   'wind energy prediction',
   'AI productivity platform',
   'Covexis AI',
+  'Covexis AI fintech',
   'AI fintech',
   'financial technology AI',
   'AI financial assistant',
@@ -99,6 +147,7 @@ export const SEO_KEYWORDS = [
   'Perfionix AI technology',
   'Perfionix AI products',
   'Perfionix AI India',
+  'Perfionix AI Click4AI',
 
   // Brand Misspelling & Partial Search Variations (SEO catchall)
   'perfio',
@@ -131,10 +180,13 @@ export const SEO_KEYWORDS = [
   'perfionix india',
   'perfionix ai nagpur',
 
-  // Founder & Personal Branding
+  // Founder & Personal Branding — Shubham Rahangdale
   'Shubham Rahangdale',
+  'Shubham Tansen Rahangdale',
+  'Shubham T Rahangdale',
   'Shubham Rahangdale AI',
   'Shubham Rahangdale Perfionix',
+  'Shubham Rahangdale Perfionix AI',
   'Shubham Rahangdale founder',
   'Shubham Rahangdale CEO',
   'Shubham Rahangdale Nagpur',
@@ -142,13 +194,46 @@ export const SEO_KEYWORDS = [
   'Shubham Rahangdale entrepreneur',
   'Shubham Rahangdale AI engineer',
   'Shubham Rahangdale startup',
+  'Shubham Rahangdale Click4AI',
+  'Shubham Rahangdale tech entrepreneur',
+  'Shubham Rahangdale AI startup',
+  'Shubham Rahangdale India',
+  'Shubham Rahangdale LinkedIn',
+  'Shubham Rahangdale portfolio',
+  'Shubham Rahangdale software engineer',
+  'Shubham Rahangdale machine learning',
+  'Shubham Rahangdale full stack developer',
   'founder of Perfionix AI',
   'CEO Perfionix AI',
   'who founded Perfionix AI',
   'Perfionix AI founder',
+  'who is Shubham Rahangdale',
+  'Shubham Rahangdale age',
+  'Shubham Rahangdale biography',
+  'Shubham Rahangdale company',
+  'Shubham Rahangdale net worth',
+  'Shubham Rahangdale education',
+  'Shubham Rahangdale projects',
+  'Shubham Rahangdale GitHub',
+  'Shubham Rahangdale Twitter',
+  'Shubham Rahangdale Instagram',
 
-  // Trending 2025-2026 AI Keywords
+  // Founder Name Misspelling Variations (SEO catchall)
+  'shubham rahangdale',
+  'shubham rahangdале',
+  'shubam rahangdale',
+  'shubham rahangdal',
+  'shubham rahangdalе',
+  'shubham rahandgale',
+  'shubham rahangdle',
+  'shubham rangdale',
+  'shubham rahangdale perfionix',
+  'shubham tansen',
+  'shubham tansen rahangdale',
+
+  // Trending 2026 AI Keywords
   'AI copilot',
+  'AI copilot for business',
   'AI workflow automation',
   'multimodal AI',
   'AI SaaS',
@@ -189,13 +274,17 @@ export const SEO_KEYWORDS = [
   'AI development company India',
   'AI company Nagpur',
   'best AI startup India 2025',
+  'best AI startup India 2026',
   'top AI companies India',
+  'top AI companies India 2026',
   'Indian AI startups',
   'AI innovation India',
   'AI tools 2025',
   'AI tools 2026',
   'best AI tools',
+  'best AI tools 2026',
   'free AI tools',
+  'free AI tools 2026',
   'AI for startups',
   'AI for small business',
   'AI customer service',
@@ -225,6 +314,47 @@ export const SEO_KEYWORDS = [
   'tech startup Nagpur',
   'software company Nagpur',
 
+  // 2026 Trending — AI Agents, MCP, Reasoning, Vision
+  'AI agent platform',
+  'AI agent marketplace',
+  'build AI agents no code',
+  'AI reasoning models',
+  'chain of thought AI',
+  'AI model context protocol',
+  'MCP AI',
+  'AI function calling',
+  'AI tool calling',
+  'AI vision models',
+  'AI image understanding',
+  'AI video analysis',
+  'real-time AI',
+  'streaming AI responses',
+  'AI search engine',
+  'AI answer engine',
+  'perplexity alternative',
+  'ChatGPT alternative India',
+  'Claude AI alternative',
+  'Gemini AI alternative',
+  'open source AI tools',
+  'AI API India',
+  'AI microservices',
+  'AI MLOps',
+  'AI model deployment',
+  'AI fine-tuning services',
+  'custom LLM training',
+  'enterprise chatbot builder',
+  'AI customer support bot',
+  'AI sales assistant',
+  'AI marketing automation',
+  'AI SEO tools',
+  'AI data pipeline',
+  'AI ETL automation',
+  'serverless AI',
+  'AI on cloud India',
+  'AI Azure India',
+  'AI AWS India',
+  'AI GCP India',
+
   // Viral / Question-based SEO (People Also Ask)
   'what is Perfionix AI',
   'Perfionix AI review',
@@ -234,6 +364,11 @@ export const SEO_KEYWORDS = [
   'how to use Click4AI',
   'how to use DocNavigator',
   'what is Covexis AI',
+  'what is Click4AI',
+  'Click4AI review 2026',
+  'is Click4AI free',
+  'Click4AI vs other AI tools',
+  'best AI platform India 2026',
   'Friday AI voice assistant review',
   'RenewForecast solar prediction',
   'best AI company in Nagpur',
@@ -245,7 +380,12 @@ export const SEO_KEYWORDS = [
   'best AI voice bot',
   'best documentation AI tool',
   'best renewable energy AI',
-  'best fintech AI tool'
+  'best fintech AI tool',
+  'best AI productivity tool 2026',
+  'best AI coding tool 2026',
+  'top AI startups to watch 2026',
+  'AI companies in Maharashtra',
+  'AI companies in central India'
 ]
 
 // Product Information for SEO
@@ -258,8 +398,8 @@ export const PRODUCTS = [
   },
   {
     name: 'Click4AI',
-    description: 'All-in-One AI Productivity Platform with Smart Chat, Document Intelligence, Data Visualization, and Task Management',
-    url: 'http://192.168.29.62:5000',
+    description: 'Click4AI — All-in-One AI Productivity & Coding Platform with Smart Chat, AI Agents, Document Intelligence, Data Visualization, Task Management, and AI-Powered Learning Tools by Perfionix AI',
+    url: 'https://click4ai.perfionixai.com',
     category: 'Productivity Software'
   },
   {

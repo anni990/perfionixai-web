@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { SITE_URL, SITE_NAME, CONTACT_EMAIL } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
-  title: 'Collaborate With Us - AI Partnership & Integration',
-  description: `Partner with ${SITE_NAME} for strategic AI collaborations. We offer enterprise integration, innovation sprints, and custom AI solutions. Contact: ${CONTACT_EMAIL}`,
+  title: 'Collaborate With Us — AI Partnership, Consulting & Integration | Perfionix AI',
+  description: `Partner with ${SITE_NAME} for strategic AI collaborations, Click4AI integration, enterprise AI solutions, innovation sprints, and custom AI development. Contact: ${CONTACT_EMAIL}`,
   keywords: [
     'AI partnership',
     'AI collaboration',
@@ -12,7 +12,15 @@ export const metadata: Metadata = {
     'strategic AI partnership',
     'AI development partner',
     'machine learning partnership',
-    'AI innovation partner'
+    'AI innovation partner',
+    'Click4AI integration',
+    'Click4AI partnership',
+    'Perfionix AI collaboration',
+    'AI co-development',
+    'white label AI',
+    'AI reseller partner India',
+    'AI consulting partner India',
+    'AI startup collaboration 2026'
   ],
   openGraph: {
     title: `Collaborate with ${SITE_NAME} | AI Partnership & Integration`,

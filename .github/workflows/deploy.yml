@@ -1,0 +1,42 @@
+name: Deploy to VM
+
+on:
+  push:
+    branches:
+      - web
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.VM_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H ${{ secrets.VM_HOST }} >> ~/.ssh/known_hosts
+
+      - name: Deploy
+        run: |
+          ssh ${{ secrets.VM_USER }}@${{ secrets.VM_HOST }} << 'EOF'
+            set -e
+            cd ~/website/PerfioNix-AI-Solutions-Pvt-Ltd
+
+            # Ensure correct branch
+            git fetch origin
+            git checkout web
+            git pull origin web
+
+            # Install & build
+            npm ci
+            npm run build
+
+            # Restart app (zero downtime)
+            pm2 reload perfionix-website
+
+            echo "✅ Deployment complete"
+          EOF

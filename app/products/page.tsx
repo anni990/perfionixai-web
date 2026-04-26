@@ -4,8 +4,8 @@ import ProductsList from '@/components/ProductsList'
 import { SITE_URL, SITE_NAME } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
-  title: 'AI Products by Perfionix AI — Click4AI, Laplacian, DocNavigator, Friday, RenewForecast, Covexis AI',
-  description: 'Explore Perfionix AI innovative product suite: Click4AI all-in-one AI productivity & coding platform, Laplacian AI workspace, DocNavigator AI documentation assistant, Friday multilingual voice assistant, RenewForecast renewable energy prediction, and Covexis AI fintech companion. Best AI products 2026.',
+  title: 'AI Products by Perfionix AI — Click4AI, Laplacian, DocNavigator, Friday, RenewForecast',
+  description: 'Explore Perfionix AI innovative product suite: Click4AI all-in-one AI productivity & coding platform, Laplacian AI workspace, DocNavigator AI documentation assistant, Friday multilingual voice assistant, and RenewForecast renewable energy prediction. Best AI products 2026.',
   keywords: [
     'Click4AI',
     'Click4AI platform',
@@ -33,8 +33,6 @@ export const metadata: Metadata = {
     'Friday AI voice assistant',
     'RenewForecast',
     'RenewForecast AI',
-    'Covexis AI',
-    'Covexis AI fintech',
     'AI document assistant',
     'AI voice bot Hindi',
     'renewable energy forecasting AI',
@@ -64,7 +62,6 @@ export const metadata: Metadata = {
     'best AI coding tool 2026',
     'AI RAG chatbot',
     'how to use DocNavigator',
-    'what is Covexis AI',
     'Friday AI voice assistant review',
     'RenewForecast solar prediction',
     'Hindi AI chatbot',
@@ -85,8 +82,8 @@ export const metadata: Metadata = {
     'top AI products India 2026'
   ],
   openGraph: {
-    title: `AI Products by ${SITE_NAME} | Click4AI, Laplacian, DocNavigator, Friday, Covexis AI & More`,
-    description: 'Discover Perfionix AI cutting-edge products: Click4AI for AI productivity & coding, Laplacian AI workspace, DocNavigator for documentation intelligence, Friday voice assistant, RenewForecast for energy prediction, and Covexis AI for fintech.',
+    title: `AI Products by ${SITE_NAME} | Click4AI, Laplacian, DocNavigator, Friday & More`,
+    description: 'Discover Perfionix AI cutting-edge products: Click4AI for AI productivity & coding, Laplacian AI workspace, DocNavigator for documentation intelligence, Friday voice assistant, and RenewForecast for energy prediction.',
     url: `${SITE_URL}/products`,
     type: 'website'
   },

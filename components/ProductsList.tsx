@@ -30,12 +30,6 @@ import {
   Trophy,
   Target,
   Play,
-  Landmark,
-  TrendingUp,
-  PieChart,
-  Wallet,
-  Bot,
-  BarChart3,
   FileSearch,
   LayoutDashboard,
   ListChecks,
@@ -46,7 +40,6 @@ import {
 // ─── Product navigation data ─────────────────────────────────────────────────
 const productNav = [
   { name: 'Laplacian', id: 'laplacian', color: '#3b82f6', icon: Layers },
-  { name: 'Covexis AI', id: 'covexis', color: '#f97316', icon: Landmark },
   { name: 'Click4AI', id: 'click4ai', color: '#8b5cf6', icon: Code },
   { name: 'DocNavigator', id: 'docnavigator', color: '#10b981', icon: Sparkles },
   { name: 'Friday', id: 'friday', color: '#f97316', icon: Mic },
@@ -316,109 +309,6 @@ const ProductsList = () => {
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </a>
             </motion.div>
-          </div>
-        </div>
-
-        {/* ═══════════════════════════════════════════════════════════════════════
-            DIVIDER
-        ═══════════════════════════════════════════════════════════════════════ */}
-        <div className="max-w-5xl mx-auto px-8">
-          <div className="h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
-        </div>
-
-        {/* ═══════════════════════════════════════════════════════════════════════
-            2. COVEXIS AI — Side-by-Side Cinematic
-        ═══════════════════════════════════════════════════════════════════════ */}
-        <div id="covexis" className="relative py-28 overflow-hidden scroll-mt-24">
-          <FloatingOrb color="#f97316" size={600} x="60%" y="40%" delay={1} />
-          <FloatingOrb color="#f43f5e" size={350} x="15%" y="60%" delay={3} />
-
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-              {/* Left — Info */}
-              <motion.div
-                initial={{ opacity: 0, x: -40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-              >
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20 mb-6">
-                  <Star className="w-3.5 h-3.5 text-orange-400 fill-orange-400" />
-                  <span className="text-xs font-semibold text-orange-300">New Launch</span>
-                  <span className="relative flex h-2 w-2 ml-1">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500" />
-                  </span>
-                </div>
-
-                <h2 className="text-5xl md:text-6xl font-bold mb-4 tracking-tight">
-                  <span className="bg-gradient-to-r from-orange-400 via-rose-400 to-pink-400 bg-clip-text text-transparent">Covexis</span>
-                  <span className="text-white"> AI</span>
-                </h2>
-
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 mb-6">
-                  <Landmark className="w-3.5 h-3.5 text-orange-400" />
-                  <span className="text-xs font-medium text-orange-300">Financial Technology AI</span>
-                </div>
-
-                <p className="text-lg text-slate-400 mb-8 leading-relaxed">
-                  Your intelligent financial technology companion. Empowering smarter financial decisions
-                  with AI-driven insights, analytics, and intelligent automation.
-                </p>
-
-                <div className="mb-8">
-                  <a
-                    href="https://covexisai.perfionixai.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-orange-500 to-rose-600 hover:from-orange-400 hover:to-rose-500 active:scale-[0.97] transition-all duration-300 shadow-lg shadow-orange-500/25 hover:-translate-y-1"
-                  >
-                    <Rocket className="w-5 h-5" />
-                    Explore Covexis AI
-                    <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                  </a>
-                </div>
-              </motion.div>
-
-              {/* Right — Feature Grid */}
-              <motion.div
-                variants={stagger}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                className="grid grid-cols-2 gap-4"
-              >
-                {[
-                  { icon: TrendingUp, title: 'Smart Analytics', desc: 'AI-driven financial insights', accent: 'orange' },
-                  { icon: Bot, title: 'AI Assistant', desc: 'Intelligent conversations', accent: 'rose' },
-                  { icon: PieChart, title: 'Portfolio Insights', desc: 'Data visualization', accent: 'amber' },
-                  { icon: ShieldCheck, title: 'Secure & Private', desc: 'Enterprise-grade security', accent: 'emerald' },
-                  { icon: Wallet, title: 'FinTech Solutions', desc: 'Modern financial tools', accent: 'orange' },
-                  { icon: BarChart3, title: 'Real-Time Data', desc: 'Live market intelligence', accent: 'rose' },
-                ].map((f, idx) => {
-                  const colors: Record<string, string> = {
-                    orange: '#f97316', rose: '#f43f5e', amber: '#f59e0b', emerald: '#10b981'
-                  }
-                  const c = colors[f.accent] || '#f97316'
-                  return (
-                    <motion.div
-                      key={idx}
-                      variants={fadeUp}
-                      whileHover={{ y: -6, scale: 1.02 }}
-                      className="group relative p-5 rounded-2xl bg-gradient-to-br from-slate-900/80 to-slate-800/30 border border-white/[0.06] hover:border-orange-500/25 transition-all duration-400 overflow-hidden"
-                    >
-                      <div
-                        className="absolute -top-8 -right-8 w-20 h-20 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none"
-                        style={{ backgroundColor: c + '15' }}
-                      />
-                      <f.icon className="w-7 h-7 mb-3" style={{ color: c }} />
-                      <h4 className="text-white font-semibold mb-1">{f.title}</h4>
-                      <p className="text-xs text-slate-500">{f.desc}</p>
-                    </motion.div>
-                  )
-                })}
-              </motion.div>
-            </div>
           </div>
         </div>
 

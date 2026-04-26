@@ -7,7 +7,6 @@ import {
   FileText,
   TrendingUp,
   Mic,
-  Landmark,
   ArrowRight,
   Sparkles,
   Zap,
@@ -29,19 +28,7 @@ const products = [
     color: '#3b82f6',
     glow: 'shadow-blue-500/20',
   },
-  {
-    id: 1,
-    name: 'Covexis AI',
-    tagline: 'FinTech AI',
-    description: 'AI-driven insights, analytics, and smart automation for financial decisions.',
-    icon: Landmark,
-    features: ['Smart Analytics', 'AI Assistant', 'Real-Time Data'],
-    link: '/products#covexis',
-    status: 'Live',
-    gradient: 'from-orange-500 to-rose-600',
-    color: '#f97316',
-    glow: 'shadow-orange-500/20',
-  },
+
   {
     id: 2,
     name: 'Click4AI',

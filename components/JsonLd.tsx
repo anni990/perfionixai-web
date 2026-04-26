@@ -89,7 +89,7 @@ const JsonLd = () => {
       'Shubham Rahangdale Perfionix'
     ],
     jobTitle: FOUNDER.role,
-    description: `${FOUNDER.name} (${FOUNDER.fullName}) is the Founder & CEO of ${SITE_NAME}, an AI consulting & technology company building next-generation AI products including Click4AI, Laplacian, DocNavigator, Covexis AI, Friday & RenewForecast.`,
+    description: `${FOUNDER.name} (${FOUNDER.fullName}) is the Founder & CEO of ${SITE_NAME}, an AI consulting & technology company building next-generation AI products including Click4AI, Laplacian, DocNavigator, Friday & RenewForecast.`,
     worksFor: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,

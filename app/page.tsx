@@ -10,7 +10,7 @@ import { SITE_URL, SITE_DESCRIPTION, SITE_NAME, SITE_LOGO } from '@/lib/siteConf
 
 export const metadata: Metadata = {
   title: 'AI Consulting & Intelligent Solutions for Enterprises | Click4AI | Best AI Company India 2026 | Perfionix AI',
-  description: `${SITE_DESCRIPTION} Transform your business with Click4AI, Laplacian, DocNavigator, Friday Voice Assistant, RenewForecast, and Covexis AI — top trending AI products by Perfionix AI.`,
+  description: `${SITE_DESCRIPTION} Transform your business with Click4AI, Laplacian, DocNavigator, Friday Voice Assistant, and RenewForecast — top trending AI products by Perfionix AI.`,
   keywords: [
     // Brand & Core
     'Perfionix AI',
@@ -40,7 +40,6 @@ export const metadata: Metadata = {
     // Other Products
     'Laplacian',
     'Laplacian AI',
-    'Covexis AI',
     'DocNavigator AI',
     'Friday AI voice assistant',
     'RenewForecast',

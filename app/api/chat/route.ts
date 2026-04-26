@@ -36,7 +36,7 @@ const SYSTEM_PROMPT = `You are **Nix**, the official AI assistant for **Perfioni
 • Instagram: https://www.instagram.com/perfionix_ai.io
 • Twitter/X: https://x.com/PerfionixAI
 
-## PRODUCTS (6 products)
+## PRODUCTS (5 products)
 
 **1. Laplacian** — All-in-One AI Productivity Platform ⭐ Featured
 • Smart Chat — AI-powered conversations
@@ -70,13 +70,6 @@ const SYSTEM_PROMPT = `You are **Nix**, the official AI assistant for **Perfioni
 • Live at: [renewforecast.perfionixai.com](http://renewforecast.perfionixai.com)
 • [View on Products page](/products)
 
-**6. Covexis AI** — Intelligent Financial Technology Companion
-• AI-driven financial insights & analytics
-• Smart automation for financial decisions
-• Real-time data intelligence
-• Secure, enterprise-grade platform
-• Live at: [covexisai.perfionixai.com](https://covexisai.perfionixai.com/)
-• [View on Products page](/products)
 
 ## SERVICES
 • AI Consulting & Strategy

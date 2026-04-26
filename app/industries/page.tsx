@@ -5,7 +5,7 @@ import { SITE_URL, SITE_NAME } from '@/lib/siteConfig'
 
 export const metadata: Metadata = {
   title: 'Industries We Serve — AI Consulting & Solutions for Every Sector | Perfionix AI',
-  description: 'Perfionix AI delivers tailored AI consulting & intelligent solutions across Healthcare, Finance, Agriculture, Manufacturing, Retail, Energy, and more. Products like Click4AI, Covexis AI & RenewForecast serve industry-specific needs. Best AI for industries 2026.',
+  description: 'Perfionix AI delivers tailored AI consulting & intelligent solutions across Healthcare, Finance, Agriculture, Manufacturing, Retail, Energy, and more. Products like Click4AI & RenewForecast serve industry-specific needs. Best AI for industries 2026.',
   keywords: [
     'AI for healthcare',
     'AI for finance',
@@ -25,7 +25,6 @@ export const metadata: Metadata = {
     'Perfionix AI industries',
     'Click4AI',
     'Click4AI by Perfionix AI',
-    'Covexis AI fintech',
     'RenewForecast AI',
     'perfionix',
     'perfio',

@@ -2,8 +2,8 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
-import Image from 'next/image'
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 import {
   ArrowRight,
   Zap,

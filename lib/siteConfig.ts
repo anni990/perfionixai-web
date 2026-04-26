@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://www.perfionixai.com'
 export const SITE_NAME = 'Perfionix AI'
-export const SITE_DESCRIPTION = 'Perfionix AI is a leading AI consulting company delivering strategic artificial intelligence solutions, AI agents, and enterprise AI tools that accelerate digital transformation, unlock operational efficiencies, and drive data-powered decision making. Founded by Shubham Rahangdale, we build next-gen AI products including Click4AI, Laplacian, Covexis AI, DocNavigator, Friday Voice Assistant, and RenewForecast.'
+export const SITE_DESCRIPTION = 'Perfionix AI is a leading AI consulting company delivering strategic artificial intelligence solutions, AI agents, and enterprise AI tools that accelerate digital transformation, unlock operational efficiencies, and drive data-powered decision making. Founded by Shubham Rahangdale, we build next-gen AI products including Click4AI, Laplacian, DocNavigator, Friday Voice Assistant, and RenewForecast.'
 export const CONTACT_EMAIL = 'connect@perfionixai.com'
 export const CONTACT_PHONE = '+91 6261330148'
 export const SITE_LOGO = '/PerfioNix logo.png'
@@ -133,8 +133,6 @@ export const SEO_KEYWORDS = [
   'solar power prediction',
   'wind energy prediction',
   'AI productivity platform',
-  'Covexis AI',
-  'Covexis AI fintech',
   'AI fintech',
   'financial technology AI',
   'AI financial assistant',
@@ -363,7 +361,6 @@ export const SEO_KEYWORDS = [
   'Perfionix AI careers',
   'how to use Click4AI',
   'how to use DocNavigator',
-  'what is Covexis AI',
   'what is Click4AI',
   'Click4AI review 2026',
   'is Click4AI free',
@@ -420,12 +417,6 @@ export const PRODUCTS = [
     url: 'http://renewforecast.perfionixai.com',
     category: 'Energy Software'
   },
-  {
-    name: 'Covexis AI',
-    description: 'Intelligent financial technology companion providing AI-driven insights, analytics, and smart automation for financial decisions',
-    url: 'https://covexisai.perfionixai.com/',
-    category: 'Financial Technology'
-  }
 ]
 
 // Services for SEO

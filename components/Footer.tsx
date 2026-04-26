@@ -31,7 +31,6 @@ const Footer = () => {
     { label: 'DocNavigator AI', href: '/products#docnavigator' },
     { label: 'Friday AI', href: '/products#friday' },
     { label: 'RenewForecast', href: '/products#renewforecast' },
-    { label: 'Covexis AI', href: '/products#covexis' },
   ]
 
   const services = [

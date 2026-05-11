@@ -211,14 +211,14 @@ const IndustrySections = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-left mb-24 border-l-4 border-blue-600 pl-8"
+          className="text-left mb-12 lg:mb-24 border-l-4 border-blue-600 pl-6 lg:pl-8"
         >
-          <h2 className="text-5xl md:text-6xl font-serif text-slate-900 mb-6 tracking-tight leading-none">
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-serif text-slate-900 mb-6 tracking-tight leading-tight md:leading-none">
             Strategic
             <br />
             <span className="text-blue-600 italic">Industry</span> Verticals
           </h2>
-          <p className="text-xl text-slate-500 max-w-2xl font-serif italic">
+          <p className="text-lg md:text-xl text-slate-500 max-w-2xl font-serif italic">
             Tailored artificial intelligence architectures designed for the specific demands of global enterprise sectors.
           </p>
         </motion.div>
@@ -226,8 +226,8 @@ const IndustrySections = () => {
         {/* Main Layout */}
         <div className="grid lg:grid-cols-12 gap-8">
           {/* Left Sidebar - Industry Tabs */}
-          <div className="lg:col-span-3">
-            <div className="sticky top-32 space-y-0 border-r border-slate-100">
+          <div className="lg:col-span-3 mb-8 lg:mb-0 w-full min-w-0 overflow-hidden">
+            <div className="flex lg:flex-col overflow-x-auto lg:overflow-x-visible lg:sticky lg:top-32 space-y-0 border-b lg:border-b-0 lg:border-r border-slate-100 scrollbar-hide">
               {industries.map((industry, index) => {
                 const isActive = index === activeIndustry
 
@@ -235,17 +235,17 @@ const IndustrySections = () => {
                   <motion.button
                     key={industry.id}
                     onClick={() => setActiveIndustry(index)}
-                    className={`w-full flex items-center justify-between p-6 text-left transition-all duration-500 group border-b border-slate-50 ${
+                    className={`flex-shrink-0 lg:w-full flex items-center justify-between p-4 lg:p-6 text-left transition-all duration-500 group border-b lg:border-b-0 lg:border-r-0 ${
                       isActive
-                        ? 'bg-slate-50 border-r-2 border-r-blue-600'
-                        : 'bg-white hover:bg-slate-50/50'
+                        ? 'bg-slate-50 border-b-2 lg:border-b-0 lg:border-r-2 border-blue-600'
+                        : 'bg-white hover:bg-slate-50/50 border-b-2 border-transparent lg:border-b-0'
                     }`}
                   >
                     <div className="flex flex-col">
-                      <span className={`text-xs font-mono mb-1 ${isActive ? 'text-blue-600' : 'text-slate-300'}`}>
+                      <span className={`text-[10px] lg:text-xs font-mono mb-1 ${isActive ? 'text-blue-600' : 'text-slate-300'}`}>
                         {String(index + 1).padStart(2, '0')}
                       </span>
-                      <span className={`text-xl font-serif transition-colors duration-300 ${
+                      <span className={`text-base lg:text-xl font-serif whitespace-nowrap lg:whitespace-normal transition-colors duration-300 ${
                         isActive ? 'text-slate-900' : 'text-slate-400 group-hover:text-slate-600'
                       }`}>
                         {industry.name}
@@ -261,7 +261,7 @@ const IndustrySections = () => {
           </div>
 
           {/* Right Content Panel */}
-          <div className="lg:col-span-9 pl-8">
+          <div className="lg:col-span-9 lg:pl-8 w-full min-w-0">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeData.id}
@@ -269,12 +269,12 @@ const IndustrySections = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.5, ease: "circOut" }}
-                className="bg-white border border-slate-100 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.05)] p-8 relative"
+                className="bg-white border border-slate-100 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.05)] p-5 md:p-8 relative w-full overflow-hidden"
               >
                 {/* Header Content */}
                 <div className="relative">
                   <div className="flex flex-col lg:flex-row gap-12">
-                      <div className="lg:w-full">
+                      <div className="w-full">
                         <div className="flex items-center gap-4 mb-8">
                           <div className="w-12 h-12 bg-blue-600 flex items-center justify-center text-white">
                             <Icon className="w-6 h-6" />
@@ -284,11 +284,11 @@ const IndustrySections = () => {
                           </span>
                         </div>
                         
-                        <h3 className="text-4xl md:text-5xl font-serif text-slate-900 mb-6 tracking-tight">
+                        <h3 className="text-3xl md:text-5xl font-serif text-slate-900 mb-6 tracking-tight break-words">
                           {activeData.title}
                         </h3>
                         
-                        <p className="text-xl text-slate-600 font-serif leading-relaxed italic border-l-4 border-slate-100 pl-6 py-1">
+                        <p className="text-lg md:text-xl text-slate-600 font-serif leading-relaxed italic border-l-4 border-slate-100 pl-6 py-1 break-words whitespace-normal">
                           {activeData.description}
                         </p>
                       </div>
@@ -318,7 +318,7 @@ const IndustrySections = () => {
                 {/* Solutions Grid */}
                 <div className="grid lg:grid-cols-2 gap-12 mt-12 pt-8 border-t border-slate-100">
                   <div className="space-y-8">
-                    <h4 className="text-2xl font-serif text-slate-900 flex items-center gap-4">
+                    <h4 className="text-xl md:text-2xl font-serif text-slate-900 flex items-center gap-4">
                       <span className="w-8 h-[1px] bg-blue-600" />
                       Industrial AI Solutions
                     </h4>
@@ -341,7 +341,7 @@ const IndustrySections = () => {
                   </div>
 
                   <div className="space-y-8">
-                    <h4 className="text-2xl font-serif text-slate-900 flex items-center gap-4">
+                    <h4 className="text-xl md:text-2xl font-serif text-slate-900 flex items-center gap-4">
                       <span className="w-8 h-[1px] bg-cyan-600" />
                       Core Use Cases
                     </h4>
@@ -378,7 +378,7 @@ const IndustrySections = () => {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-32 p-12 bg-white border border-slate-100 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.05)] text-center relative overflow-hidden"
+          className="mt-16 lg:mt-32 p-8 lg:p-12 bg-white border border-slate-100 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.05)] text-center relative overflow-hidden"
         >
           {/* Subtle background decoration */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />

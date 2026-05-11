@@ -205,7 +205,7 @@ const ChatWidget = () => {
     setHasError(false)
   }
 
-  const renderStructuredContent = (content: string) => {
+  const renderStructuredContent = (content: string, role: ChatRole) => {
     const blocks = content.split(/\n\n+/).map((block) => block.trim()).filter(Boolean)
 
     if (blocks.length === 0) {
@@ -240,7 +240,7 @@ const ChatWidget = () => {
         return (
           <ul key={`ul-${index}`} className="space-y-1.5 mb-2">
             {lines.filter(line => line.trim()).map((line, li) => (
-              <li key={`ul-${index}-${li}`} className="flex items-start gap-2 text-slate-600">
+              <li key={`ul-${index}-${li}`} className={`flex items-start gap-2 ${role === 'user' ? 'text-white' : 'text-slate-600'}`}>
                 <span className="text-blue-500 mt-0.5 flex-shrink-0">•</span>
                 <span dangerouslySetInnerHTML={{ __html: formatInlineText(line.replace(/^[-•●🔹🔸*]\s*/, '')) }} />
               </li>
@@ -253,7 +253,7 @@ const ChatWidget = () => {
         return (
           <ol key={`ol-${index}`} className="space-y-1.5 mb-2">
             {lines.filter(line => line.trim()).map((line, li) => (
-              <li key={`ol-${index}-${li}`} className="flex items-start gap-2 text-slate-600">
+              <li key={`ol-${index}-${li}`} className={`flex items-start gap-2 ${role === 'user' ? 'text-white' : 'text-slate-600'}`}>
                 <span className="text-blue-600 font-semibold min-w-[20px] flex-shrink-0">{li + 1}.</span>
                 <span dangerouslySetInnerHTML={{ __html: formatInlineText(line.replace(/^\d+\.\s*/, '')) }} />
               </li>
@@ -268,7 +268,7 @@ const ChatWidget = () => {
       }
 
       return (
-        <p key={`p-${index}`} className="leading-relaxed text-slate-600 mb-2">
+        <p key={`p-${index}`} className={`leading-relaxed mb-2 ${role === 'user' ? 'text-white' : 'text-slate-600'}`}>
           {lines.map((line, li) => (
             <span key={`p-${index}-${li}`}>
               <span dangerouslySetInnerHTML={{ __html: formatInlineText(line) }} />
@@ -304,8 +304,8 @@ const ChatWidget = () => {
   return (
     <div
       ref={widgetRef}
-      className="fixed bottom-6 right-6 z-50 w-[400px] max-w-[95vw] rounded-none shadow-2xl overflow-hidden flex flex-col border border-slate-200"
-      style={{ maxHeight: 'calc(100vh - 100px)' }}
+      className="fixed bottom-6 right-6 z-50 w-[420px] max-w-[95vw] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] overflow-hidden flex flex-col border border-slate-200/60 bg-white backdrop-blur-xl"
+      style={{ maxHeight: 'calc(100vh - 120px)' }}
     >
       <div className="relative bg-white rounded-none overflow-hidden flex flex-col" style={{ maxHeight: 'calc(100vh - 100px)' }}>
         {/* Header */}
@@ -321,12 +321,12 @@ const ChatWidget = () => {
               />
             </div>
             <div>
-              <h3 className="font-serif font-bold text-slate-900 text-sm">
-                Nix — Perfionix AI
+              <h3 className="font-bold text-slate-900 text-sm tracking-tight">
+                Nix Assistant
               </h3>
-              <p className="text-[10px] uppercase tracking-widest text-slate-500 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 bg-blue-600 rounded-none animate-pulse" />
-                {isLoading ? 'Thinking...' : 'Online'}
+              <p className="text-[10px] uppercase tracking-[0.2em] text-blue-600 font-bold flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 bg-blue-600 rounded-full animate-pulse" />
+                {isLoading ? 'Processing' : 'Active'}
               </p>
             </div>
           </div>
@@ -354,7 +354,7 @@ const ChatWidget = () => {
           {messages.map((message, index) => (
             <div
               key={`${message.role}-${index}`}
-              className={`flex gap-2.5 ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
+              className={`flex items-start gap-2.5 ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
             >
               <div className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center ${message.role === 'user'
                   ? 'bg-blue-600'
@@ -367,14 +367,14 @@ const ChatWidget = () => {
                 )}
               </div>
 
-              <div className={`max-w-[82%] ${message.role === 'user' ? 'text-right' : 'text-left'}`}>
+              <div className={`max-w-[85%] ${message.role === 'user' ? 'text-right' : 'text-left'}`}>
                 <div
-                  className={`inline-block rounded-none px-4 py-3 text-[13px] text-left leading-relaxed ${message.role === 'user'
-                      ? 'bg-slate-900 text-white shadow-lg'
-                      : 'bg-white border border-slate-200 text-slate-800 font-serif'
+                  className={`inline-block rounded-2xl px-5 py-3 text-[13px] text-left leading-relaxed shadow-sm ${message.role === 'user'
+                      ? 'bg-blue-600 text-white rounded-tr-none shadow-blue-500/10'
+                      : 'bg-slate-100 border border-slate-200 text-slate-800 rounded-tl-none'
                     }`}
                 >
-                  {renderStructuredContent(message.content)}
+                  {renderStructuredContent(message.content, message.role)}
                 </div>
               </div>
             </div>
@@ -388,7 +388,7 @@ const ChatWidget = () => {
               </div>
               <div className="max-w-[82%] text-left">
                 <div className="inline-block rounded-xl rounded-tl-sm px-3.5 py-2.5 text-[13px] text-left leading-relaxed bg-slate-50 border border-slate-100 text-slate-700">
-                  {renderStructuredContent(streamingContent)}
+                  {renderStructuredContent(streamingContent, 'assistant')}
                   <span className="inline-block w-1.5 h-4 bg-blue-400 rounded-sm animate-pulse ml-0.5 align-middle" />
                 </div>
               </div>

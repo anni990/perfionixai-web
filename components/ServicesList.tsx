@@ -1,6 +1,5 @@
 'use client'
 
-import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   Route,
@@ -12,192 +11,171 @@ import {
   Cloud,
   Code,
   Layers,
-  ArrowUpRight,
-  ChevronRight
+  ArrowRight
 } from 'lucide-react'
 
 const ServicesList = () => {
-  const [hoveredId, setHoveredId] = useState<number | null>(null)
-
   const services = [
     {
       id: 1,
       number: '01',
       icon: Route,
       title: 'AI Strategy & Consulting',
-      shortDesc: 'Roadmap Design',
-      description: 'We help you navigate the AI landscape with strategic planning, technology assessment, and implementation roadmaps tailored to your business objectives.',
-      tags: ['Strategy', 'Assessment', 'ROI Planning'],
+      category: 'STRATEGY',
+      description: 'Strategic planning, technology assessment, and implementation roadmaps tailored to your enterprise objectives.',
+      image: '/images/services/strategy.png'
     },
     {
       id: 2,
       number: '02',
       icon: TrendingUp,
       title: 'Predictive Analytics',
-      shortDesc: 'Data-Driven Insights',
-      description: 'Transform your data into actionable insights with advanced forecasting models, trend analysis, and predictive intelligence solutions.',
-      tags: ['Forecasting', 'Analytics', 'Insights'],
+      category: 'INTELLIGENCE',
+      description: 'Transform your data into actionable assets with advanced forecasting models and trend analysis solutions.',
+      image: '/images/services/analytics.png'
     },
     {
       id: 3,
       number: '03',
       icon: MessageSquare,
       title: 'Natural Language Processing',
-      shortDesc: 'Language AI',
-      description: 'Build intelligent conversational AI, sentiment analysis systems, and document processing solutions that understand human language.',
-      tags: ['Chatbots', 'NLP', 'Text Analysis'],
+      category: 'NLP RESEARCH',
+      description: 'Build intelligent conversational systems and document processing solutions that master human language.',
+      image: '/images/services/nlp.png'
     },
     {
       id: 4,
       number: '04',
       icon: Eye,
       title: 'Computer Vision',
-      shortDesc: 'Visual Intelligence',
-      description: 'Implement image recognition, object detection, and visual analysis systems for quality control, security, and automation.',
-      tags: ['Detection', 'Recognition', 'OCR'],
+      category: 'OPTICAL AI',
+      description: 'Implement image recognition and object detection systems for precision quality control and automation.',
+      image: '/images/services/vision.png'
     },
     {
       id: 5,
       number: '05',
       icon: Database,
       title: 'Generative AI & LLMs',
-      shortDesc: 'Next-Gen AI',
-      description: 'Harness the power of large language models and generative AI for content creation, RAG systems, and intelligent automation.',
-      tags: ['LLM', 'RAG', 'Gen AI'],
+      category: 'GEN AI',
+      description: 'Harness large language models for specialized content creation and RAG-powered enterprise automation.',
+      image: '/images/services/genai.png'
     },
     {
       id: 6,
       number: '06',
       icon: Cog,
       title: 'AI Automation',
-      shortDesc: 'Smart Workflows',
-      description: 'Automate complex business processes with intelligent workflow automation, document processing, and decision systems.',
-      tags: ['RPA', 'Workflows', 'Automation'],
+      category: 'AUTOMATION',
+      description: 'Automate high-complexity business processes with intelligent workflow orchestration and autonomous systems.',
+      image: '/images/services/automation.png'
     },
     {
       id: 7,
       number: '07',
       icon: Cloud,
       title: 'Cloud AI Infrastructure',
-      shortDesc: 'Scalable Deployment',
-      description: 'Deploy and scale AI solutions on cloud platforms with optimized infrastructure, monitoring, and cost management.',
-      tags: ['AWS', 'GCP', 'MLOps'],
+      category: 'SYSTEMS',
+      description: 'Deploy and scale robust AI solutions with optimized MLOps infrastructure and cost-efficient management.',
+      image: '/images/services/cloud.png'
     },
     {
       id: 8,
       number: '08',
       icon: Code,
-      title: 'Custom Development',
-      shortDesc: 'Full-Stack Solutions',
-      description: 'End-to-end software development with AI integration, from web applications to mobile solutions and APIs.',
-      tags: ['Web', 'Mobile', 'APIs'],
+      title: 'Custom AI Development',
+      category: 'ENGINEERING',
+      description: 'End-to-end software engineering with seamless AI integration for specialized enterprise microservices.',
+      image: '/images/services/custom.png'
     },
     {
       id: 9,
       number: '09',
       icon: Layers,
-      title: 'Data Engineering',
-      shortDesc: 'Data Infrastructure',
-      description: 'Build robust data pipelines, warehouses, and lakes that power your AI and analytics initiatives.',
-      tags: ['ETL', 'Pipelines', 'Data Lakes'],
+      title: 'Data Architecture',
+      category: 'DATA TECH',
+      description: 'Build resilient data pipelines and warehouses that serve as the bedrock for your AI initiatives.',
+      image: '/images/services/data.png'
     },
   ]
 
   return (
-    <section className="relative py-20 bg-[#0a0a0f]">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative pt-12 pb-24 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="flex items-center justify-between mb-16"
+          className="text-center mb-12"
         >
-          <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-2">
-              What We Do
-            </h2>
-            <p className="text-slate-500">9 specialized services to power your AI journey</p>
+          <div className="inline-flex items-center gap-3 mb-6">
+            <div className="w-12 h-px bg-slate-200" />
+            <span className="text-xs font-black text-slate-400 uppercase tracking-[0.4em]">Expertise</span>
+            <div className="w-12 h-px bg-slate-200" />
           </div>
-          <a
-            href="/contact"
-            className="hidden md:flex items-center gap-2 px-5 py-2.5 text-sm font-medium text-orange-400 border border-orange-500/30 rounded-full hover:bg-orange-500/10 transition-colors"
-          >
-            Get Quote
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
+          <h2 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tighter mb-6">
+            Our <span className="italic font-serif">Services</span>
+          </h2>
         </motion.div>
 
-        {/* Services List */}
-        <div className="space-y-4">
+        {/* Services Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service, index) => {
-            const Icon = service.icon
-            const isHovered = hoveredId === service.id
-
             return (
               <motion.div
                 key={service.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                onMouseEnter={() => setHoveredId(service.id)}
-                onMouseLeave={() => setHoveredId(null)}
-                className="group cursor-pointer"
+                transition={{ delay: index * 0.1 }}
+                className="group relative h-[450px] w-full overflow-hidden bg-slate-900 cursor-pointer shadow-xl shadow-slate-200/50"
               >
-                <div className={`relative border-b border-white/5 py-6 md:py-8 transition-all duration-300 ${isHovered ? 'border-orange-500/30' : ''}`}>
-                  {/* Background highlight */}
-                  <div className={`absolute inset-0 bg-gradient-to-r from-orange-500/5 to-transparent transition-opacity duration-300 ${isHovered ? 'opacity-100' : 'opacity-0'}`} />
+                {/* Background Image */}
+                <img 
+                  src={service.image} 
+                  alt={service.title}
+                  className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-40 group-hover:scale-110 transition-all duration-700 ease-in-out"
+                />
 
-                  <div className="relative flex items-start md:items-center gap-4 md:gap-8">
-                    {/* Number */}
-                    <span className={`text-sm font-mono transition-colors duration-300 ${isHovered ? 'text-orange-400' : 'text-slate-600'}`}>
+                {/* Overlays */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/40 to-transparent opacity-80 group-hover:from-slate-950/100 group-hover:via-slate-950/70 transition-all duration-500" />
+                
+                {/* Content */}
+                <div className="relative h-full p-10 flex flex-col justify-between z-10">
+                  {/* Top Section */}
+                  <div className="flex justify-between items-start">
+                    {/* Big Background Number */}
+                    <span className="text-7xl font-serif font-bold text-white/10 select-none transform -translate-x-4 -translate-y-4 group-hover:text-white/5 transition-colors">
                       {service.number}
                     </span>
-
-                    {/* Icon */}
-                    <div className={`w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 ${isHovered ? 'bg-orange-500/20' : 'bg-white/5'}`}>
-                      <Icon className={`w-5 h-5 transition-colors duration-300 ${isHovered ? 'text-orange-400' : 'text-slate-500'}`} />
+                    
+                    {/* Category Badge */}
+                    <div className="px-4 py-1.5 border border-white/20 rounded-full backdrop-blur-sm group-hover:border-white/40 transition-colors">
+                      <span className="text-[10px] font-bold text-white uppercase tracking-widest">
+                        {service.category}
+                      </span>
                     </div>
+                  </div>
 
-                    {/* Content */}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex flex-col md:flex-row md:items-center gap-1 md:gap-4">
-                        <h3 className={`text-lg md:text-xl font-semibold transition-colors duration-300 ${isHovered ? 'text-white' : 'text-slate-300'}`}>
-                          {service.title}
-                        </h3>
-                        <span className="text-xs text-slate-600 md:px-2 md:py-1 md:bg-white/5 md:rounded">
-                          {service.shortDesc}
-                        </span>
+                  {/* Bottom Section */}
+                  <div className="relative">
+                    {/* Title */}
+                    <h3 className="text-3xl md:text-4xl font-serif text-white leading-tight mb-4 transform group-hover:-translate-y-2 transition-transform duration-500">
+                      {service.title}
+                    </h3>
+                    
+                    {/* Description (Reveal on Hover) */}
+                    <p className="text-slate-300 text-sm font-medium leading-relaxed max-w-[280px] opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500 delay-100">
+                      {service.description}
+                    </p>
+
+                    {/* Bottom Utility (Arrow) */}
+                    <div className="mt-8 flex justify-end">
+                      <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:border-white transition-all duration-300">
+                        <ArrowRight className="w-5 h-5 text-white group-hover:text-slate-900 transform group-hover:translate-x-1 transition-all" />
                       </div>
-
-                      {/* Expanded content */}
-                      <motion.div
-                        initial={false}
-                        animate={{ height: isHovered ? 'auto' : 0, opacity: isHovered ? 1 : 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="overflow-hidden"
-                      >
-                        <p className="text-sm text-slate-500 mt-3 max-w-2xl">
-                          {service.description}
-                        </p>
-                        <div className="flex flex-wrap gap-2 mt-3">
-                          {service.tags.map((tag, idx) => (
-                            <span
-                              key={idx}
-                              className="px-2.5 py-1 text-xs bg-white/5 text-slate-400 rounded-md"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </motion.div>
-                    </div>
-
-                    {/* Arrow */}
-                    <div className={`w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300 ${isHovered ? 'bg-orange-500 text-white' : 'bg-white/5 text-slate-600'}`}>
-                      <ChevronRight className={`w-5 h-5 transition-transform duration-300 ${isHovered ? 'translate-x-0.5' : ''}`} />
                     </div>
                   </div>
                 </div>
@@ -206,30 +184,31 @@ const ServicesList = () => {
           })}
         </div>
 
-        {/* Bottom CTA */}
+        {/* Bottom Strategic CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-16 text-center"
+          className="mt-24 text-center"
         >
-          <p className="text-slate-500 mb-6">
-            Don&apos;t see what you need? We build custom solutions too.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-orange-500 to-rose-500 text-white font-semibold rounded-xl hover:shadow-[0_0_30px_rgba(249,115,22,0.3)] transition-all duration-300"
-            >
-              Start a Project
-              <ArrowUpRight className="w-5 h-5" />
-            </a>
-            <a
-              href="/collaboration"
-              className="inline-flex items-center gap-2 px-8 py-4 border border-white/10 text-white font-semibold rounded-xl hover:bg-white/5 transition-all duration-300"
-            >
-              Partner With Us
-            </a>
+          <div className="max-w-3xl mx-auto">
+            <h3 className="text-3xl md:text-4xl font-black text-slate-900 mb-8 tracking-tight">
+              Ready to build the future?
+            </h3>
+            <div className="flex flex-wrap items-center justify-center gap-6">
+              <a
+                href="/contact"
+                className="px-10 py-4 bg-slate-900 text-white font-black hover:bg-indigo-600 transition-all"
+              >
+                Launch Your Project
+              </a>
+              <a
+                href="/collaboration"
+                className="px-10 py-4 border border-slate-900 text-slate-900 font-black hover:bg-slate-900 hover:text-white transition-all"
+              >
+                Partner With Us
+              </a>
+            </div>
           </div>
         </motion.div>
 

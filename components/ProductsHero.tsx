@@ -53,36 +53,32 @@ const ProductsHero = () => {
   }, [])
 
   return (
-    <section className="relative min-h-[85vh] flex items-center justify-center bg-[#050507] pt-20 overflow-hidden">
-      {/* Animated Particle Dots */}
-      <ParticleDots />
+    <section className="relative min-h-[85vh] flex items-center justify-center bg-slate-50 pt-20 overflow-hidden">
+      {/* Home Page Style Background */}
+      <div className="absolute inset-0">
+        {/* Grid Pattern */}
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:80px_80px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
 
-      {/* Floating Gradient Orbs — CSS only */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-1/4 left-[15%] w-[400px] h-[400px] bg-gradient-to-br from-orange-500/20 to-rose-500/10 rounded-full blur-[100px] animate-float" />
-        <div className="absolute bottom-1/4 right-[15%] w-[500px] h-[500px] bg-gradient-to-br from-purple-500/20 to-blue-500/10 rounded-full blur-[120px] animate-float-slow" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-br from-cyan-500/10 to-emerald-500/5 rounded-full blur-[100px] animate-float-fast" />
+        {/* Floating Orbs — CSS only */}
+        <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-gradient-to-br from-indigo-400/20 to-violet-400/10 rounded-full blur-[120px] animate-float-slow" />
+        <div className="absolute bottom-[20%] right-[10%] w-[600px] h-[600px] bg-gradient-to-br from-blue-400/20 to-sky-400/10 rounded-full blur-[140px] animate-float" />
       </div>
 
       {/* Main Content */}
       <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
-        {/* Glowing Badge */}
+        {/* Top Badge */}
         <motion.div
-          initial={{ opacity: 0, y: 20, scale: 0.9 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.5 }}
-          className="inline-block mb-8"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mb-8"
         >
-          <div className="relative">
-            <div className="absolute -inset-1 bg-gradient-to-r from-orange-500/50 to-purple-500/50 rounded-full blur-lg opacity-60" />
-            <div className="relative inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0a0a0f]/80 border border-white/10 backdrop-blur-xl">
-              <div className="flex items-center gap-1">
-                <span className="w-2 h-2 rounded-full bg-orange-500 animate-pulse" />
-                <span className="w-2 h-2 rounded-full bg-rose-500 animate-pulse delay-75" />
-                <span className="w-2 h-2 rounded-full bg-purple-500 animate-pulse delay-150" />
-              </div>
-              <span className="text-sm font-medium text-white/90">5 AI Products Available</span>
+          <div className="relative inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white border border-slate-200 shadow-sm">
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
+              <span className="text-sm text-indigo-600 font-bold tracking-wide uppercase">Innovation Hub</span>
             </div>
+            <div className="w-px h-4 bg-slate-200" />
+            <span className="text-sm text-slate-500 font-medium">5 AI Products Available</span>
           </div>
         </motion.div>
 
@@ -93,9 +89,9 @@ const ProductsHero = () => {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mb-6"
         >
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[0.9] tracking-tight">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-slate-900 leading-[0.9] tracking-tight">
             <span className="block">Next-Gen</span>
-            <span className="block mt-2 bg-gradient-to-r from-orange-400 via-rose-400 to-purple-400 bg-clip-text text-transparent">
+            <span className="block mt-2 bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-800 bg-clip-text text-transparent">
                 AI Products
             </span>
           </h1>
@@ -106,12 +102,12 @@ const ProductsHero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-12 leading-relaxed"
+          className="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-12 leading-relaxed font-medium"
         >
-          Intelligent solutions engineered for productivity, documentation, voice AI, renewable energy forecasting, and financial technology
+          Intelligent solutions engineered for productivity, documentation, voice AI, renewable energy forecasting, and financial technology.
         </motion.p>
 
-        {/* Product Icon Strip - Glassmorphic Cards */}
+        {/* Product Icon Strip - Home Style Cards */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -127,20 +123,15 @@ const ProductsHero = () => {
               whileHover={{ scale: 1.05, y: -4 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => scrollToProduct(product.id)}
-              className="group relative flex-shrink-0 flex flex-col items-center gap-2.5 w-[100px] sm:w-[110px] py-4 rounded-2xl bg-white/[0.04] backdrop-blur-xl border border-white/[0.08] hover:border-white/20 transition-all duration-300 cursor-pointer"
+              className="group relative flex-shrink-0 flex flex-col items-center gap-2.5 w-[100px] sm:w-[110px] py-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300 cursor-pointer"
             >
-              {/* Colored glow on hover */}
               <div
-                className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl -z-10"
-                style={{ backgroundColor: product.color + '20' }}
-              />
-              <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center"
-                style={{ backgroundColor: product.color + '25', borderColor: product.color + '40' }}
+                className="w-10 h-10 rounded-xl flex items-center justify-center border transition-colors"
+                style={{ backgroundColor: product.color + '10', borderColor: product.color + '20' }}
               >
                 <product.icon className="w-5 h-5" style={{ color: product.color }} />
               </div>
-              <span className="text-xs sm:text-sm font-medium text-slate-300 group-hover:text-white transition-colors whitespace-nowrap">
+              <span className="text-xs sm:text-sm font-bold text-slate-600 group-hover:text-slate-900 transition-colors whitespace-nowrap">
                 {product.name}
               </span>
             </motion.button>
@@ -154,19 +145,19 @@ const ProductsHero = () => {
           transition={{ delay: 1 }}
           className="flex flex-col items-center gap-3"
         >
-          <span className="text-slate-500 text-sm tracking-wide uppercase">Explore Products</span>
+          <span className="text-slate-400 text-sm font-bold tracking-wide uppercase">Explore Products</span>
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-10 h-10 rounded-full border border-slate-700 flex items-center justify-center"
+            className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center bg-white shadow-sm"
           >
-            <ArrowDown className="w-5 h-5 text-slate-500" />
+            <ArrowDown className="w-5 h-5 text-slate-400" />
           </motion.div>
         </motion.div>
       </div>
 
       {/* Bottom Gradient Fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#050507] to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
     </section>
   )
 }

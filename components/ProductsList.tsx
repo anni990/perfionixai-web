@@ -68,15 +68,15 @@ const StickyProductNav = ({ activeId }: { activeId: string }) => {
       style={{ display: visible ? 'block' : 'none' }}
     >
       <div className="max-w-4xl mx-auto px-4">
-        <div className="pointer-events-auto flex items-center gap-1 p-1.5 rounded-2xl bg-[#0a0a0f]/80 backdrop-blur-2xl border border-white/[0.08] shadow-2xl shadow-black/50 overflow-x-auto scrollbar-hide">
+        <div className="pointer-events-auto flex items-center gap-1 p-1.5 rounded-2xl bg-white/80 backdrop-blur-2xl border border-slate-200 shadow-xl shadow-slate-200/50 overflow-x-auto scrollbar-hide">
           {productNav.map((product) => {
             const isActive = activeId === product.id
             return (
               <button
                 key={product.id}
                 onClick={() => scrollTo(product.id)}
-                className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-300 flex-shrink-0 ${
-                  isActive ? 'text-white' : 'text-slate-400 hover:text-slate-200'
+                className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-300 flex-shrink-0 ${
+                  isActive ? 'text-slate-900' : 'text-slate-500 hover:text-slate-900'
                 }`}
               >
                 {isActive && (
@@ -112,10 +112,10 @@ const fadeUp = {
 const AnimatedStat = ({ value, label, color }: { value: string; label: string; color: string }) => (
   <motion.div
     variants={fadeUp}
-    className="text-center p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06] hover:border-white/[0.12] transition-colors"
+    className="text-center p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-slate-200 transition-colors"
   >
-    <div className="text-2xl md:text-3xl font-bold mb-1" style={{ color }}>{value}</div>
-    <div className="text-[11px] text-slate-500 uppercase tracking-wider font-medium">{label}</div>
+    <div className="text-2xl md:text-3xl font-extrabold mb-1" style={{ color }}>{value}</div>
+    <div className="text-[11px] text-slate-500 uppercase tracking-widest font-bold">{label}</div>
   </motion.div>
 )
 
@@ -170,10 +170,10 @@ const ProductsList = () => {
   }, [])
 
   return (
-    <section className="relative bg-[#050507] overflow-hidden">
+    <section className="relative bg-white overflow-hidden">
       {/* Global ambient grid */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.012)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.012)_1px,transparent_1px)] bg-[size:60px_60px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
       </div>
 
       <StickyProductNav activeId={activeProduct} />
@@ -202,11 +202,11 @@ const ProductsList = () => {
                   <motion.div
                     animate={{ opacity: [0.4, 1, 0.4] }}
                     transition={{ duration: 2, repeat: Infinity }}
-                    className="absolute -inset-1 bg-gradient-to-r from-blue-500/40 to-indigo-500/40 rounded-full blur-lg"
+                    className="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-indigo-500/20 rounded-full blur-lg"
                   />
-                  <div className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#0a0a0f]/80 border border-blue-500/30 backdrop-blur-xl">
-                    <Star className="w-4 h-4 text-blue-400 fill-blue-400" />
-                    <span className="text-sm font-semibold text-blue-300">Featured Product</span>
+                  <div className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-blue-200 shadow-sm backdrop-blur-xl">
+                    <Star className="w-4 h-4 text-blue-500 fill-blue-500" />
+                    <span className="text-sm font-bold text-blue-600 uppercase tracking-wide">Featured Product</span>
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
@@ -220,9 +220,9 @@ const ProductsList = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.1 }}
-                className="text-6xl md:text-8xl font-bold mb-6 tracking-tight"
+                className="text-6xl md:text-8xl font-extrabold mb-6 tracking-tight"
               >
-                <span className="bg-gradient-to-r from-blue-400 via-indigo-400 to-violet-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">
                   Laplacian
                 </span>
               </motion.h2>
@@ -232,7 +232,7 @@ const ProductsList = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.2 }}
-                className="text-xl md:text-2xl text-slate-400 max-w-3xl mx-auto leading-relaxed"
+                className="text-xl md:text-2xl text-slate-500 max-w-3xl mx-auto leading-relaxed font-medium"
               >
                 Your complete AI workspace — Smart Chat, Document Intelligence, Data Visualization,
                 Task Management &amp; more, powered by LLM and RAG technology.
@@ -251,18 +251,18 @@ const ProductsList = () => {
               <motion.div
                 variants={fadeUp}
                 whileHover={{ y: -6, scale: 1.01 }}
-                className="col-span-2 md:col-span-1 md:row-span-2 group relative rounded-3xl p-7 bg-gradient-to-br from-blue-500/[0.12] to-indigo-500/[0.06] border border-blue-500/20 hover:border-blue-400/40 transition-all duration-500 overflow-hidden"
+                className="col-span-2 md:col-span-1 md:row-span-2 group relative rounded-3xl p-7 bg-white border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition-all duration-500 overflow-hidden"
               >
-                <div className="absolute top-0 right-0 w-40 h-40 bg-blue-500/10 rounded-full blur-[60px] group-hover:bg-blue-500/20 transition-all pointer-events-none" />
+                <div className="absolute top-0 right-0 w-40 h-40 bg-blue-500/5 rounded-full blur-[60px] group-hover:bg-blue-500/10 transition-all pointer-events-none" />
                 <div className="relative">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/30 to-indigo-500/30 border border-blue-500/20 flex items-center justify-center mb-5">
-                    <Brain className="w-7 h-7 text-blue-400" />
+                  <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mb-5">
+                    <Brain className="w-7 h-7 text-blue-600" />
                   </div>
-                  <h4 className="text-xl font-bold text-white mb-2">Smart Chat</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed mb-4">AI-powered conversations with context awareness. Ask anything, get intelligent answers backed by cutting-edge language models.</p>
+                  <h4 className="text-xl font-extrabold text-slate-900 mb-2">Smart Chat</h4>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-4 font-medium">AI-powered conversations with context awareness. Ask anything, get intelligent answers backed by cutting-edge language models.</p>
                   <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[11px] text-blue-300 font-medium">LLM Powered</span>
-                    <span className="px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[11px] text-blue-300 font-medium">Contextual</span>
+                    <span className="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[11px] text-blue-700 font-bold uppercase tracking-wide">LLM Powered</span>
+                    <span className="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[11px] text-indigo-700 font-bold uppercase tracking-wide">Contextual</span>
                   </div>
                 </div>
               </motion.div>
@@ -278,13 +278,13 @@ const ProductsList = () => {
                   key={idx}
                   variants={fadeUp}
                   whileHover={{ y: -5 }}
-                  className="group relative rounded-2xl p-5 bg-gradient-to-br from-slate-900/80 to-slate-800/30 border border-white/[0.06] hover:border-blue-500/25 transition-all duration-400 overflow-hidden"
+                  className="group relative rounded-2xl p-5 bg-white border border-slate-100 hover:border-blue-200 shadow-sm hover:shadow-md transition-all duration-400 overflow-hidden"
                 >
                   <div className="absolute -top-10 -right-10 w-24 h-24 bg-blue-500/5 rounded-full blur-2xl group-hover:bg-blue-500/10 transition-all pointer-events-none" />
-                  <f.icon className="w-6 h-6 text-blue-400 mb-3 relative z-10" />
-                  <h4 className="text-white font-semibold mb-1 relative z-10">{f.title}</h4>
-                  <p className="text-xs text-slate-500 mb-3 relative z-10">{f.desc}</p>
-                  <span className="px-2 py-0.5 rounded-md bg-blue-500/10 text-[10px] text-blue-400 font-medium relative z-10">{f.tag}</span>
+                  <f.icon className="w-6 h-6 text-blue-600 mb-3 relative z-10" />
+                  <h4 className="text-slate-900 font-bold mb-1 relative z-10">{f.title}</h4>
+                  <p className="text-xs text-slate-500 font-medium mb-3 relative z-10">{f.desc}</p>
+                  <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[10px] text-blue-700 font-bold uppercase tracking-wide relative z-10">{f.tag}</span>
                 </motion.div>
               ))}
 
@@ -351,31 +351,31 @@ const ProductsList = () => {
                   </div>
                 </div>
 
-                <h3 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
-                  <span className="text-white">Click</span>
-                  <span className="bg-gradient-to-r from-violet-400 to-purple-400 bg-clip-text text-transparent">4AI</span>
+                <h3 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
+                  <span className="text-slate-900">Click</span>
+                  <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">4AI</span>
                 </h3>
 
-                <p className="text-lg text-slate-400 mb-8 leading-relaxed max-w-xl">
+                <p className="text-lg text-slate-600 mb-8 leading-relaxed max-w-xl font-medium">
                   Master AI &amp; Machine Learning through hands-on coding challenges.
                   Bridge the gap between theory and practice with 500+ problems and real-time code execution.
                 </p>
 
-                {/* Feature pills */}
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {[
-                    { icon: Code, label: '500+ Problems' },
-                    { icon: GraduationCap, label: '6 Tracks' },
-                    { icon: Play, label: 'Monaco Editor' },
-                    { icon: Trophy, label: 'Gamification' },
-                    { icon: Target, label: 'Progress Tracking' },
-                  ].map((f, i) => (
-                    <span key={i} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-500/10 border border-violet-500/15 text-xs text-violet-300 font-medium hover:bg-violet-500/15 hover:border-violet-500/25 transition-colors">
-                      <f.icon className="w-3.5 h-3.5" />
-                      {f.label}
-                    </span>
-                  ))}
-                </div>
+                  {/* Feature pills */}
+                  <div className="flex flex-wrap gap-2 mb-8">
+                    {[
+                      { icon: Code, label: '500+ Problems' },
+                      { icon: GraduationCap, label: '6 Tracks' },
+                      { icon: Play, label: 'Monaco Editor' },
+                      { icon: Trophy, label: 'Gamification' },
+                      { icon: Target, label: 'Progress Tracking' },
+                    ].map((f, i) => (
+                      <span key={i} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-50 border border-violet-100 text-xs text-violet-700 font-bold uppercase tracking-wide hover:bg-violet-100 transition-colors">
+                        <f.icon className="w-3.5 h-3.5" />
+                        {f.label}
+                      </span>
+                    ))}
+                  </div>
 
                 <a
                   href="https://click4ai.perfionixai.com/"
@@ -399,25 +399,25 @@ const ProductsList = () => {
                       { icon: Play, label: 'Write Code', sub: 'Hands-on practice' },
                       { icon: Trophy, label: 'Master Skills', sub: 'Build expertise' },
                     ].map((step, idx) => (
-                      <motion.div
-                        key={idx}
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.3 + idx * 0.15 }}
-                        className="flex items-center gap-4 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-violet-500/20 transition-colors"
-                      >
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-violet-500/20 to-purple-500/20 border border-violet-500/20 flex items-center justify-center shrink-0">
-                          <step.icon className="w-5 h-5 text-violet-400" />
-                        </div>
-                        <div>
-                          <div className="text-sm font-semibold text-white">{step.label}</div>
-                          <div className="text-[11px] text-slate-500">{step.sub}</div>
-                        </div>
-                        {idx < 2 && (
-                          <ChevronRight className="w-4 h-4 text-violet-500/40 ml-auto" />
-                        )}
-                      </motion.div>
+                        <motion.div
+                          key={idx}
+                          initial={{ opacity: 0, x: 20 }}
+                          whileInView={{ opacity: 1, x: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: 0.3 + idx * 0.15 }}
+                          className="flex items-center gap-4 p-3 rounded-xl bg-white border border-slate-100 hover:border-violet-200 shadow-sm transition-colors"
+                        >
+                          <div className="w-12 h-12 rounded-xl bg-violet-50 border border-violet-100 flex items-center justify-center shrink-0">
+                            <step.icon className="w-5 h-5 text-violet-600" />
+                          </div>
+                          <div>
+                            <div className="text-sm font-bold text-slate-900">{step.label}</div>
+                            <div className="text-[11px] text-slate-500 font-medium">{step.sub}</div>
+                          </div>
+                          {idx < 2 && (
+                            <ChevronRight className="w-4 h-4 text-violet-300 ml-auto" />
+                          )}
+                        </motion.div>
                     ))}
                   </div>
 
@@ -428,9 +428,9 @@ const ProductsList = () => {
                       { value: '6', label: 'Tracks' },
                       { value: '10K+', label: 'Users' },
                     ].map((s, i) => (
-                      <div key={i} className="text-center p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-                        <div className="text-lg font-bold text-violet-400">{s.value}</div>
-                        <div className="text-[10px] text-slate-500 uppercase tracking-wider">{s.label}</div>
+                      <div key={i} className="text-center p-3 rounded-xl bg-slate-50 border border-slate-100">
+                        <div className="text-lg font-extrabold text-violet-600">{s.value}</div>
+                        <div className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">{s.label}</div>
                       </div>
                     ))}
                   </div>

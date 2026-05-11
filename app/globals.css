@@ -6,12 +6,12 @@
 
 /* CSS Variables - Clean Modern Theme */
 :root {
-  --color-background: #ffffff;
-  --color-background-alt: #f8fafc;
+  --color-background: #fafafa;
+  --color-background-alt: #f1f5f9;
   --color-surface: #ffffff;
-  --color-primary: #4f46e5;
-  --color-primary-light: #eff6ff;
-  --color-primary-dark: #3730a3;
+  --color-primary: #0047ab;
+  --color-primary-light: #e0effe;
+  --color-primary-dark: #0c4a6e;
   --color-text-primary: #0f172a;
   --color-text-secondary: #475569;
   --color-text-muted: #94a3b8;
@@ -26,7 +26,7 @@
 
   body {
     @apply text-slate-900;
-    background: #ffffff;
+    background: #fafafa;
     font-family: 'Inter', system-ui, sans-serif;
   }
 
@@ -35,7 +35,8 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  img, video {
+  img,
+  video {
     content-visibility: auto;
     max-width: 100%;
     height: auto;
@@ -43,6 +44,7 @@
 
   /* Reduce motion for users who prefer it */
   @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -60,42 +62,47 @@
   }
 
   ::-webkit-scrollbar-track {
-    background: #f5f3e6;
+    background: #f1f5f9;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #d8d4be;
+    background: #cbd5e1;
     border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #c4bfa4;
+    background: #94a3b8;
   }
 
   /* Selection Color */
   ::selection {
-    background: rgba(217, 119, 87, 0.2);
-    color: #131314;
+    background: rgba(0, 71, 171, 0.15);
+    color: #0047ab;
   }
 }
 
 @layer components {
-  /* ===== WARM GRADIENTS ===== */
+
+  /* ===== PROFESSIONAL GRADIENTS ===== */
   .gradient-primary {
-    background: linear-gradient(135deg, #d97757 0%, #e8a54a 100%);
+    background: linear-gradient(135deg, #0047ab 0%, #00a9e0 100%);
+  }
+
+  .gradient-blue {
+    background: linear-gradient(135deg, #0047ab 0%, #00a9e0 100%);
   }
 
   .gradient-primary-text {
     @apply text-transparent bg-clip-text;
-    background: linear-gradient(135deg, #d97757 0%, #c45f3f 100%);
+    background: linear-gradient(135deg, #0047ab 0%, #0369a1 100%);
   }
 
-  .gradient-coral {
-    background: linear-gradient(135deg, #d97757 0%, #c45f3f 100%);
+  .gradient-sky {
+    background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%);
   }
 
-  .gradient-warm {
-    background: linear-gradient(180deg, #fdfcf7 0%, #faf9f0 50%, #f5f3e6 100%);
+  .gradient-neutral {
+    background: linear-gradient(180deg, #ffffff 0%, #fafafa 50%, #f5f5f5 100%);
   }
 
   /* ===== CARD STYLES - Light Theme ===== */
@@ -111,8 +118,8 @@
   }
 
   .card-hover:hover {
-    border-color: #d97757;
-    box-shadow: 0 20px 40px -12px rgba(19, 19, 20, 0.1);
+    border-color: #0047ab;
+    box-shadow: 0 20px 40px -12px rgba(0, 71, 171, 0.1);
     transform: translateY(-4px);
   }
 
@@ -125,8 +132,8 @@
   }
 
   .card-warm:hover {
-    border-color: rgba(217, 119, 87, 0.3);
-    box-shadow: 0 10px 40px rgba(19, 19, 20, 0.08);
+    border-color: rgba(0, 71, 171, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 71, 171, 0.08);
   }
 
   /* Glass effect for overlays */
@@ -146,7 +153,7 @@
 
   .glass-card:hover {
     background: rgba(255, 255, 255, 0.95);
-    border-color: rgba(217, 119, 87, 0.2);
+    border-color: rgba(0, 71, 171, 0.2);
   }
 
   /* ===== HOVER EFFECTS ===== */
@@ -167,15 +174,15 @@
     transform: scale(1.02);
   }
 
-  /* ===== BUTTON STYLES - Coral Theme ===== */
+  /* ===== BUTTON STYLES - Blue Theme ===== */
   .btn-primary {
     @apply relative inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold text-white overflow-hidden transition-all duration-300;
-    background: #d97757;
+    background: #0047ab;
   }
 
   .btn-primary:hover {
-    background: #c45f3f;
-    box-shadow: 0 10px 30px -10px rgba(217, 119, 87, 0.5);
+    background: #003380;
+    box-shadow: 0 10px 30px -10px rgba(0, 71, 171, 0.5);
     transform: translateY(-2px);
   }
 
@@ -204,39 +211,39 @@
     color: white;
   }
 
-  /* White button for coral backgrounds */
+  /* White button for blue backgrounds */
   .btn-white {
     @apply inline-flex items-center gap-2 px-8 py-4 rounded-xl font-semibold transition-all duration-300;
     background: white;
-    color: #d97757;
+    color: #0047ab;
   }
 
   .btn-white:hover {
-    background: #fef7f4;
+    background: #f0f7ff;
     transform: translateY(-2px);
   }
 
   /* ===== SECTION BACKGROUNDS ===== */
   .section-cream {
-    background: #faf9f0;
+    background: #f8fafc;
   }
 
   .section-light {
-    background: #fdfcf7;
+    background: #fafafa;
   }
 
   .section-warm {
-    background: #f5f3e6;
+    background: #f1f5f9;
   }
 
-  .section-coral {
-    background: linear-gradient(135deg, #d97757 0%, #c45f3f 100%);
+  .section-blue {
+    background: linear-gradient(135deg, #0047ab 0%, #0369a1 100%);
   }
 
   /* ===== TEXT STYLES ===== */
   .text-gradient {
     @apply text-transparent bg-clip-text;
-    background: linear-gradient(135deg, #d97757 0%, #c45f3f 100%);
+    background: linear-gradient(135deg, #0047ab 0%, #00a9e0 100%);
   }
 
   .text-muted {
@@ -266,9 +273,9 @@
   /* ===== BADGE STYLES ===== */
   .badge {
     @apply inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium;
-    background: #fceee8;
-    border: 1px solid #f9d5c7;
-    color: #d97757;
+    background: #f0f7ff;
+    border: 1px solid #bae0fd;
+    color: #0047ab;
   }
 
   .badge-success {
@@ -308,24 +315,24 @@
 
   .input:focus {
     @apply outline-none ring-2;
-    border-color: #d97757;
-    ring-color: rgba(217, 119, 87, 0.2);
+    border-color: #0047ab;
+    ring-color: rgba(0, 71, 171, 0.2);
   }
 
   /* ===== ICON CONTAINERS ===== */
   .icon-container {
     @apply flex items-center justify-center w-12 h-12 rounded-xl;
-    background: #fceee8;
+    background: #f0f7ff;
   }
 
   .icon-container-lg {
     @apply flex items-center justify-center w-16 h-16 rounded-2xl;
-    background: #fceee8;
+    background: #f0f7ff;
   }
 
   /* ===== SUBTLE BACKGROUND PATTERNS ===== */
   .dot-pattern {
-    background-image: radial-gradient(rgba(217, 119, 87, 0.06) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(0, 71, 171, 0.06) 1px, transparent 1px);
     background-size: 24px 24px;
   }
 
@@ -346,8 +353,15 @@
   }
 
   @keyframes float {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-10px); }
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
   }
 
   /* ===== STAT COUNTER STYLES ===== */
@@ -369,7 +383,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #d97757, #e8a54a);
+    background: linear-gradient(90deg, #0047ab, #00a9e0);
   }
 
   /* ===== BENTO GRID SYSTEM ===== */
@@ -396,6 +410,7 @@
     .bento-grid {
       grid-template-columns: repeat(2, 1fr);
     }
+
     .bento-large {
       grid-column: span 2;
       grid-row: span 1;
@@ -406,6 +421,7 @@
     .bento-grid {
       grid-template-columns: 1fr;
     }
+
     .bento-large,
     .bento-wide,
     .bento-tall {
@@ -424,14 +440,14 @@
   }
 
   .bento-card:hover {
-    border-color: rgba(217, 119, 87, 0.3);
+    border-color: rgba(0, 71, 171, 0.3);
     transform: translateY(-4px);
-    box-shadow: 0 25px 50px -12px rgba(19, 19, 20, 0.1);
+    box-shadow: 0 25px 50px -12px rgba(0, 71, 171, 0.1);
   }
 
   .bento-card-featured {
-    background: linear-gradient(135deg, #fef7f4 0%, #fceee8 100%);
-    border-color: rgba(217, 119, 87, 0.2);
+    background: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%);
+    border-color: rgba(0, 71, 171, 0.2);
   }
 
   /* ===== 3D TILT EFFECT ===== */
@@ -455,6 +471,7 @@
   .scrollbar-hide::-webkit-scrollbar {
     display: none;
   }
+
   .scrollbar-hide {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -469,6 +486,7 @@
       opacity: 0;
       transform: translateY(20px);
     }
+
     to {
       opacity: 1;
       transform: translateY(0);
@@ -489,14 +507,37 @@
   }
 
   /* Animation delays */
-  .delay-100 { animation-delay: 100ms; }
-  .delay-200 { animation-delay: 200ms; }
-  .delay-300 { animation-delay: 300ms; }
-  .delay-400 { animation-delay: 400ms; }
-  .delay-500 { animation-delay: 500ms; }
-  .delay-600 { animation-delay: 600ms; }
-  .delay-700 { animation-delay: 700ms; }
-  .delay-800 { animation-delay: 800ms; }
+  .delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .delay-500 {
+    animation-delay: 500ms;
+  }
+
+  .delay-600 {
+    animation-delay: 600ms;
+  }
+
+  .delay-700 {
+    animation-delay: 700ms;
+  }
+
+  .delay-800 {
+    animation-delay: 800ms;
+  }
 
   .fill-forwards {
     animation-fill-mode: forwards;
@@ -528,17 +569,38 @@
 
 /* ===== BLINK LIGHT SWEEP ===== */
 @keyframes blinkSweep {
-  0%   { transform: translateX(-150%) skewX(-12deg); opacity: 0; }
-  40%  { opacity: 0; }
-  50%  { opacity: 1; }
-  60%  { opacity: 0; }
-  100% { transform: translateX(250%) skewX(-12deg); opacity: 0; }
+  0% {
+    transform: translateX(-150%) skewX(-12deg);
+    opacity: 0;
+  }
+
+  40% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  60% {
+    opacity: 0;
+  }
+
+  100% {
+    transform: translateX(250%) skewX(-12deg);
+    opacity: 0;
+  }
 }
 
 /* ===== MARQUEE ANIMATION ===== */
 @keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }
 
 .animate-marquee {
@@ -557,128 +619,308 @@
 }
 
 @keyframes borderSpin {
-  to { --border-angle: 360deg; }
+  to {
+    --border-angle: 360deg;
+  }
 }
 
 /* ===== BLOB MORPH ANIMATIONS ===== */
 @keyframes blobMorph1 {
-  0%   { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
-  25%  { border-radius: 58% 42% 55% 45% / 45% 60% 40% 55%; }
-  50%  { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
-  75%  { border-radius: 33% 67% 58% 42% / 63% 38% 62% 37%; }
-  100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  0% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+
+  25% {
+    border-radius: 58% 42% 55% 45% / 45% 60% 40% 55%;
+  }
+
+  50% {
+    border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%;
+  }
+
+  75% {
+    border-radius: 33% 67% 58% 42% / 63% 38% 62% 37%;
+  }
+
+  100% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
 }
 
 @keyframes blobMorph2 {
-  0%   { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
-  33%  { border-radius: 45% 55% 40% 60% / 60% 35% 65% 40%; }
-  66%  { border-radius: 60% 40% 65% 35% / 35% 55% 45% 65%; }
-  100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+  0% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+
+  33% {
+    border-radius: 45% 55% 40% 60% / 60% 35% 65% 40%;
+  }
+
+  66% {
+    border-radius: 60% 40% 65% 35% / 35% 55% 45% 65%;
+  }
+
+  100% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
 }
 
 /* ===== HERO FREQUENCY ANIMATIONS ===== */
 
 /* Rounded-square morph — shifts border-radius like a frequency wave */
 @keyframes freqMorph1 {
-  0%   { border-radius: 2.5rem; }
-  25%  { border-radius: 2.5rem 3.5rem 2rem 3rem; }
-  50%  { border-radius: 3rem 2rem 3.5rem 2.5rem; }
-  75%  { border-radius: 2rem 3rem 2.5rem 3.5rem; }
-  100% { border-radius: 2.5rem; }
+  0% {
+    border-radius: 2.5rem;
+  }
+
+  25% {
+    border-radius: 2.5rem 3.5rem 2rem 3rem;
+  }
+
+  50% {
+    border-radius: 3rem 2rem 3.5rem 2.5rem;
+  }
+
+  75% {
+    border-radius: 2rem 3rem 2.5rem 3.5rem;
+  }
+
+  100% {
+    border-radius: 2.5rem;
+  }
 }
 
 @keyframes freqMorph2 {
-  0%   { border-radius: 2rem; }
-  33%  { border-radius: 3rem 2rem 2.5rem 3.5rem; }
-  66%  { border-radius: 2rem 3.5rem 3rem 2rem; }
-  100% { border-radius: 2rem; }
+  0% {
+    border-radius: 2rem;
+  }
+
+  33% {
+    border-radius: 3rem 2rem 2.5rem 3.5rem;
+  }
+
+  66% {
+    border-radius: 2rem 3.5rem 3rem 2rem;
+  }
+
+  100% {
+    border-radius: 2rem;
+  }
 }
 
 /* Ripple — expands outward from image and fades */
 @keyframes freqRipple {
-  0%   { transform: scale(1); opacity: 1; }
-  100% { transform: scale(1.12); opacity: 0; }
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
 }
 
 /* Dot glow pulse */
 @keyframes dotPulse {
-  0%, 100% { transform: scale(1); opacity: 0.5; }
-  50%      { transform: scale(1.5); opacity: 1; }
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
 }
 
 /* 3D AI Animation Keyframes */
 @keyframes ai3dRotate {
-  0%   { transform: rotateY(0deg) rotateX(10deg); }
-  100% { transform: rotateY(360deg) rotateX(10deg); }
+  0% {
+    transform: rotateY(0deg) rotateX(10deg);
+  }
+
+  100% {
+    transform: rotateY(360deg) rotateX(10deg);
+  }
 }
 
 @keyframes corePulse {
-  0%, 100% { transform: scale(1); filter: brightness(1); }
-  50%      { transform: scale(1.08); filter: brightness(1.2); }
+
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+    filter: brightness(1.2);
+  }
 }
 
 @keyframes orbitSpin {
-  0%   { transform: rotateX(75deg) rotateZ(0deg); }
-  100% { transform: rotateX(75deg) rotateZ(360deg); }
+  0% {
+    transform: rotateX(75deg) rotateZ(0deg);
+  }
+
+  100% {
+    transform: rotateX(75deg) rotateZ(360deg);
+  }
 }
 
 @keyframes nodeBlink {
-  0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(1); }
-  50%      { opacity: 1;   transform: translate(-50%, -50%) scale(1.4); }
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.4);
+  }
 }
 
 @keyframes iconFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50%      { transform: translateY(-4px) rotate(5deg); }
+
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-4px) rotate(5deg);
+  }
 }
 
 /* Holographic AI Animation Extras */
 @keyframes sceneTilt {
-  0%, 100% { transform: rotateX(0deg) rotateY(0deg); }
-  25%      { transform: rotateX(5deg) rotateY(-5deg); }
-  50%      { transform: rotateX(0deg) rotateY(5deg); }
-  75%      { transform: rotateX(-5deg) rotateY(0deg); }
+
+  0%,
+  100% {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+
+  25% {
+    transform: rotateX(5deg) rotateY(-5deg);
+  }
+
+  50% {
+    transform: rotateX(0deg) rotateY(5deg);
+  }
+
+  75% {
+    transform: rotateX(-5deg) rotateY(0deg);
+  }
 }
 
 @keyframes coreFloat {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-6px); }
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 @keyframes hudPulse {
-  0%, 100% { opacity: 0.4; }
-  50%      { opacity: 1; }
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 1;
+  }
 }
 
 @keyframes neuralFlow {
-  0%, 100% { opacity: 0.3; stroke-dasharray: 0 200; }
-  50%      { opacity: 1;   stroke-dasharray: 200 0; }
+
+  0%,
+  100% {
+    opacity: 0.3;
+    stroke-dasharray: 0 200;
+  }
+
+  50% {
+    opacity: 1;
+    stroke-dasharray: 200 0;
+  }
 }
 
 @keyframes iconOrbit {
-  0%   { transform: translate(-50%, -50%) rotate(0deg) translateY(-48%) rotate(0deg); }
-  100% { transform: translate(-50%, -50%) rotate(360deg) translateY(-48%) rotate(-360deg); }
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg) translateY(-48%) rotate(0deg);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg) translateY(-48%) rotate(-360deg);
+  }
 }
 
 @keyframes iconPulse {
-  0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(249,115,22,0.3); }
-  50%      { transform: scale(1.15); box-shadow: 0 0 25px rgba(249,115,22,0.7); }
+
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(249, 115, 22, 0.3);
+  }
+
+  50% {
+    transform: scale(1.15);
+    box-shadow: 0 0 25px rgba(249, 115, 22, 0.7);
+  }
 }
 
 @keyframes scanLine {
-  0%   { top: 0%;   opacity: 0; }
-  10%  { opacity: 1; }
-  90%  { opacity: 1; }
-  100% { top: 100%; opacity: 0; }
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
 }
 
 @keyframes dataFlow {
-  0%, 100% { opacity: 0.2; transform: translateY(0); }
-  50%      { opacity: 0.8; transform: translateY(-4px); }
+
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.8;
+    transform: translateY(-4px);
+  }
 }
 
 /* Network Earth rotation */
 @keyframes earthSpin {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
 }

@@ -57,7 +57,7 @@ const TeamHero = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-4xl mx-auto border-t border-slate-100 pt-16"
+          className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-4xl mx-auto border-t border-slate-200 pt-16"
         >
           {[
             { value: '05', label: 'Core Strategists', icon: Users },
@@ -67,7 +67,7 @@ const TeamHero = () => {
             const Icon = stat.icon
             return (
               <div key={index} className="flex flex-col items-center group">
-                <div className="w-10 h-10 bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 mb-4">
+                <div className="w-10 h-10 bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 mb-4">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div className="text-5xl font-serif text-slate-900 mb-1">{stat.value}</div>

@@ -55,7 +55,7 @@ const TeamMessage = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="group h-full p-8 bg-white border border-slate-100 hover:border-blue-600 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.06)] transition-all duration-500"
+                className="group h-full p-8 bg-slate-50/80 border border-slate-200 hover:border-blue-600 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.1)] transition-all duration-500"
               >
                 <div className="w-12 h-12 bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500 mb-6">
                   <Icon className="w-6 h-6" />
@@ -73,7 +73,7 @@ const TeamMessage = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.3 }}
-          className="relative bg-white border border-slate-100 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.05)] p-12 md:p-20 text-center overflow-hidden"
+          className="relative bg-slate-50/80 border border-slate-200 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] p-12 md:p-20 text-center overflow-hidden"
         >
           {/* Subtle decoration */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />

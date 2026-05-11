@@ -187,87 +187,77 @@ const Hero = () => {
           
           {/* Left Content */}
           <div className="w-full flex flex-col justify-center">
-            {/* Brand Name */}
+            {/* Sub-header (Aesthetic from photo) */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              className="mb-4"
+            >
+              <span className="text-sm font-bold text-[#0047ab] tracking-[0.15em] uppercase">
+                Welcome to our Innovation Space
+              </span>
+            </motion.div>
+
+            {/* Main Title (Brand Name) */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: "easeOut" }}
-              className="mb-6 flex items-center gap-4"
+              transition={{ delay: 0.2, duration: 0.8, ease: "easeOut" }}
+              className="mb-6"
             >
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#00bcd4] to-[#0047ab] flex items-center justify-center shadow-lg shadow-blue-500/20">
-                <span className="text-white font-bold text-xl">P</span>
-              </div>
-              <h1 className="text-5xl md:text-6xl font-extrabold text-slate-900 tracking-tight">
-                Perfionix AI
+              <h1 className="text-6xl md:text-8xl font-bold tracking-tight leading-[1.1]">
+                <span className="bg-gradient-to-r from-[#0047ab] via-[#00a9e0] to-[#0047ab] bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient">
+                  Perfionix AI
+                </span>
               </h1>
             </motion.div>
 
-            {/* Styled Taglines (Aesthetic from photo) */}
+            {/* Tagline (Medium weight, gray) */}
             <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.3, duration: 0.8 }}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.8 }}
+              className="mb-6"
             >
-              <TypewriterTagline />
+              <h2 className="text-2xl md:text-3xl font-semibold text-slate-500 tracking-tight">
+                AI Product Company & Strategic Consulting
+              </h2>
             </motion.div>
 
-            {/* Info Section */}
+            {/* Description (Small weight, gray) */}
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.7, duration: 0.8 }}
-              className="mb-8"
+              transition={{ delay: 0.6, duration: 0.8 }}
+              className="mb-10 max-w-xl"
             >
-              <p className="text-base md:text-[1.05rem] text-slate-500 leading-relaxed font-medium max-w-lg">
-                Perfionix AI builds enterprise-grade AI products and consulting services 
-                that transform how modern businesses operate — from automation to 
-                intelligent analytics.
+              <p className="text-lg text-slate-400 font-medium leading-relaxed">
+                Specialized in building secure, scalable AI ecosystems and 
+                conducting rigorous business transformation. Expertise in 
+                LLMs, Computer Vision, and Enterprise Automation.
               </p>
             </motion.div>
-
-            {/* Sub-tagline & Quote style */}
-            <div className="space-y-3 mb-10">
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.9, duration: 0.8 }}
-                className="flex items-center gap-4"
-              >
-                <div className="w-8 h-[2px] bg-gradient-to-r from-[#00bcd4] to-[#0047ab]" />
-                <span className="text-xs md:text-sm font-bold text-slate-600 tracking-[0.2em] uppercase">
-                  Advanced Cognitive Systems
-                </span>
-              </motion.div>
-
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 1.1, duration: 0.8 }}
-                className="text-base text-slate-400 italic"
-              >
-                "Empowering Businesses through Intelligence."
-              </motion.p>
-            </div>
 
             {/* Action Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.3, duration: 0.8 }}
+              transition={{ delay: 0.8, duration: 0.8 }}
               className="flex flex-wrap gap-4"
             >
               <Link
-                href="/about"
-                className="px-6 py-3 rounded-full bg-gradient-to-r from-[#0047ab] to-blue-700 text-white font-semibold text-sm hover:shadow-lg hover:shadow-blue-500/30 transition-all transform hover:-translate-y-0.5"
+                href="/products"
+                className="group relative inline-flex items-center gap-2 px-8 py-4 rounded-lg bg-gradient-to-r from-[#0047ab] to-[#003380] text-white font-bold text-base hover:shadow-xl hover:shadow-blue-500/30 transition-all transform hover:-translate-y-1"
               >
-                ABOUT US
+                View Products
+                <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link
-                href="/products"
-                className="px-6 py-3 rounded-full border border-slate-200 text-slate-700 font-semibold text-sm hover:border-[#00bcd4] hover:text-[#00bcd4] hover:bg-teal-50 transition-all flex items-center gap-2"
+                href="/contact"
+                className="px-8 py-4 rounded-lg border border-slate-200 bg-white/50 backdrop-blur-sm text-[#0047ab] font-bold text-base hover:bg-white hover:border-[#0047ab] transition-all transform hover:-translate-y-1 shadow-sm"
               >
-                EXPLORE PRODUCTS
-                <ArrowRight className="w-4 h-4" />
+                Contact Us
               </Link>
             </motion.div>
           </div>
@@ -289,6 +279,10 @@ const Hero = () => {
               />
             </div>
             
+            {/* Shadow mask for robot legs - hides the cut edges */}
+            <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white via-white/20 to-transparent z-20 pointer-events-none" />
+
+            
             {/* Floating badge */}
             <motion.div
               animate={{ y: [0, -6, 0] }}
@@ -304,7 +298,7 @@ const Hero = () => {
       </div>
 
       {/* Full-width bottom shadow for smooth transition to next section */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none z-20" />
+      <div className="absolute bottom-0 left-0 right-0 h-48 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none z-20" />
     </section>
   )
 }

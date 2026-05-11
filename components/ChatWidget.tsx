@@ -216,8 +216,8 @@ const ChatWidget = () => {
       // Main headings
       if (block.startsWith('## ')) {
         return (
-          <h3 key={`h-${index}`} className="text-base font-bold text-white mb-2 flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-orange-400 flex-shrink-0" />
+          <h3 key={`h-${index}`} className="text-base font-bold text-slate-900 mb-2 flex items-center gap-2">
+            <Sparkles className="w-4 h-4 text-blue-500 flex-shrink-0" />
             <span dangerouslySetInnerHTML={{ __html: formatInlineText(block.replace(/^##\s*/, '')) }} />
           </h3>
         )
@@ -226,7 +226,7 @@ const ChatWidget = () => {
       // Sub headings
       if (block.startsWith('### ')) {
         return (
-          <h4 key={`sh-${index}`} className="text-sm font-semibold text-gray-200 mb-1">
+          <h4 key={`sh-${index}`} className="text-sm font-semibold text-slate-700 mb-1">
             <span dangerouslySetInnerHTML={{ __html: formatInlineText(block.replace(/^###\s*/, '')) }} />
           </h4>
         )
@@ -240,8 +240,8 @@ const ChatWidget = () => {
         return (
           <ul key={`ul-${index}`} className="space-y-1.5 mb-2">
             {lines.filter(line => line.trim()).map((line, li) => (
-              <li key={`ul-${index}-${li}`} className="flex items-start gap-2 text-slate-300">
-                <span className="text-orange-400 mt-0.5 flex-shrink-0">•</span>
+              <li key={`ul-${index}-${li}`} className="flex items-start gap-2 text-slate-600">
+                <span className="text-blue-500 mt-0.5 flex-shrink-0">•</span>
                 <span dangerouslySetInnerHTML={{ __html: formatInlineText(line.replace(/^[-•●🔹🔸*]\s*/, '')) }} />
               </li>
             ))}
@@ -253,8 +253,8 @@ const ChatWidget = () => {
         return (
           <ol key={`ol-${index}`} className="space-y-1.5 mb-2">
             {lines.filter(line => line.trim()).map((line, li) => (
-              <li key={`ol-${index}-${li}`} className="flex items-start gap-2 text-slate-300">
-                <span className="text-orange-400 font-semibold min-w-[20px] flex-shrink-0">{li + 1}.</span>
+              <li key={`ol-${index}-${li}`} className="flex items-start gap-2 text-slate-600">
+                <span className="text-blue-600 font-semibold min-w-[20px] flex-shrink-0">{li + 1}.</span>
                 <span dangerouslySetInnerHTML={{ __html: formatInlineText(line.replace(/^\d+\.\s*/, '')) }} />
               </li>
             ))}
@@ -268,7 +268,7 @@ const ChatWidget = () => {
       }
 
       return (
-        <p key={`p-${index}`} className="leading-relaxed text-gray-300 mb-2">
+        <p key={`p-${index}`} className="leading-relaxed text-slate-600 mb-2">
           {lines.map((line, li) => (
             <span key={`p-${index}-${li}`}>
               <span dangerouslySetInnerHTML={{ __html: formatInlineText(line) }} />
@@ -282,18 +282,18 @@ const ChatWidget = () => {
 
   const formatInlineText = (text: string): string => {
     return text
-      .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>')
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-orange-400 hover:text-orange-300 underline transition-colors" target="_blank" rel="noopener noreferrer">$1</a>')
-      .replace(/(?<!\*)\*(?!\*)([^*]+)\*(?!\*)/g, '<em class="text-slate-400 italic">$1</em>')
-      .replace(/(?<!_)_([^_]+)_(?!_)/g, '<em class="text-slate-400 italic">$1</em>')
-      .replace(/`([^`]+)`/g, '<code class="bg-slate-700/50 px-1.5 py-0.5 rounded text-orange-300 text-xs">$1</code>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong class="text-slate-900 font-semibold">$1</strong>')
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="text-blue-600 hover:text-blue-700 underline transition-colors" target="_blank" rel="noopener noreferrer">$1</a>')
+      .replace(/(?<!\*)\*(?!\*)([^*]+)\*(?!\*)/g, '<em class="text-slate-500 italic">$1</em>')
+      .replace(/(?<!_)_([^_]+)_(?!_)/g, '<em class="text-slate-500 italic">$1</em>')
+      .replace(/`([^`]+)`/g, '<code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-700 text-xs">$1</code>')
   }
 
   if (!isOpen) {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="group fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-xl overflow-hidden shadow-lg shadow-orange-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400"
+        className="group fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-xl overflow-hidden shadow-lg shadow-blue-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl bg-blue-600 hover:bg-blue-500"
         aria-label="Open Perfionix AI Assistant"
       >
         <Bot className="w-7 h-7 text-white" />
@@ -304,14 +304,14 @@ const ChatWidget = () => {
   return (
     <div
       ref={widgetRef}
-      className="fixed bottom-6 right-6 z-50 w-[400px] max-w-[95vw] rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-slate-700"
+      className="fixed bottom-6 right-6 z-50 w-[400px] max-w-[95vw] rounded-none shadow-2xl overflow-hidden flex flex-col border border-slate-200"
       style={{ maxHeight: 'calc(100vh - 100px)' }}
     >
-      <div className="relative bg-dark-900 rounded-2xl overflow-hidden flex flex-col" style={{ maxHeight: 'calc(100vh - 100px)' }}>
+      <div className="relative bg-white rounded-none overflow-hidden flex flex-col" style={{ maxHeight: 'calc(100vh - 100px)' }}>
         {/* Header */}
-        <div className="bg-slate-800 border-b border-slate-700 px-5 py-3.5 flex items-center justify-between">
+        <div className="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl overflow-hidden border border-slate-600">
+            <div className="w-10 h-10 rounded-xl overflow-hidden border border-slate-200 bg-white">
               <Image
                 src="/PerfioNix logo.png"
                 alt="Perfionix AI"
@@ -321,11 +321,11 @@ const ChatWidget = () => {
               />
             </div>
             <div>
-              <h3 className="font-semibold text-white font-space text-sm">
+              <h3 className="font-serif font-bold text-slate-900 text-sm">
                 Nix — Perfionix AI
               </h3>
-              <p className="text-xs text-slate-400 flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
+              <p className="text-[10px] uppercase tracking-widest text-slate-500 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 bg-blue-600 rounded-none animate-pulse" />
                 {isLoading ? 'Thinking...' : 'Online'}
               </p>
             </div>
@@ -333,48 +333,46 @@ const ChatWidget = () => {
           <div className="flex items-center gap-1">
             <button
               onClick={handleClearChat}
-              className="w-8 h-8 hover:bg-slate-700 rounded-lg flex items-center justify-center transition-all"
+              className="w-8 h-8 hover:bg-slate-200 rounded-lg flex items-center justify-center transition-all"
               aria-label="Clear chat"
               title="Clear chat"
             >
-              <Trash2 size={14} className="text-slate-500 hover:text-slate-300" />
+              <Trash2 size={14} className="text-slate-400 hover:text-slate-600" />
             </button>
             <button
               onClick={() => setIsOpen(false)}
-              className="w-8 h-8 hover:bg-slate-700 rounded-lg flex items-center justify-center transition-all"
+              className="w-8 h-8 hover:bg-slate-200 rounded-lg flex items-center justify-center transition-all"
               aria-label="Close assistant"
             >
-              <X size={18} className="text-slate-400" />
+              <X size={18} className="text-slate-400 hover:text-slate-600" />
             </button>
           </div>
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-dark-900 min-h-[300px] max-h-[400px]">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-white min-h-[300px] max-h-[400px]">
           {messages.map((message, index) => (
             <div
               key={`${message.role}-${index}`}
               className={`flex gap-2.5 ${message.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}
             >
-              <div className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center ${
-                message.role === 'user'
-                  ? 'bg-gradient-to-r from-orange-500 to-rose-500'
-                  : 'bg-slate-700'
-              }`}>
+              <div className={`flex-shrink-0 w-7 h-7 rounded-lg flex items-center justify-center ${message.role === 'user'
+                  ? 'bg-blue-600'
+                  : 'bg-slate-100'
+                }`}>
                 {message.role === 'user' ? (
                   <User className="w-3.5 h-3.5 text-white" />
                 ) : (
-                  <Bot className="w-3.5 h-3.5 text-white" />
+                  <Bot className="w-3.5 h-3.5 text-blue-600" />
                 )}
               </div>
 
               <div className={`max-w-[82%] ${message.role === 'user' ? 'text-right' : 'text-left'}`}>
                 <div
-                  className={`inline-block rounded-xl px-3.5 py-2.5 text-[13px] text-left leading-relaxed ${
-                    message.role === 'user'
-                      ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white rounded-tr-sm'
-                      : 'bg-slate-800 border border-slate-700 text-gray-200 rounded-tl-sm'
-                  }`}
+                  className={`inline-block rounded-none px-4 py-3 text-[13px] text-left leading-relaxed ${message.role === 'user'
+                      ? 'bg-slate-900 text-white shadow-lg'
+                      : 'bg-white border border-slate-200 text-slate-800 font-serif'
+                    }`}
                 >
                   {renderStructuredContent(message.content)}
                 </div>
@@ -385,13 +383,13 @@ const ChatWidget = () => {
           {/* Streaming message */}
           {streamingContent && (
             <div className="flex gap-2.5">
-              <div className="flex-shrink-0 w-7 h-7 rounded-lg bg-slate-700 flex items-center justify-center">
-                <Bot className="w-3.5 h-3.5 text-white" />
+              <div className="flex-shrink-0 w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center">
+                <Bot className="w-3.5 h-3.5 text-blue-600" />
               </div>
               <div className="max-w-[82%] text-left">
-                <div className="inline-block rounded-xl rounded-tl-sm px-3.5 py-2.5 text-[13px] text-left leading-relaxed bg-slate-800 border border-slate-700 text-gray-200">
+                <div className="inline-block rounded-xl rounded-tl-sm px-3.5 py-2.5 text-[13px] text-left leading-relaxed bg-slate-50 border border-slate-100 text-slate-700">
                   {renderStructuredContent(streamingContent)}
-                  <span className="inline-block w-1.5 h-4 bg-orange-400 rounded-sm animate-pulse ml-0.5 align-middle" />
+                  <span className="inline-block w-1.5 h-4 bg-blue-400 rounded-sm animate-pulse ml-0.5 align-middle" />
                 </div>
               </div>
             </div>
@@ -400,15 +398,15 @@ const ChatWidget = () => {
           {/* Loading indicator (before streaming starts) */}
           {isLoading && !streamingContent && (
             <div className="flex gap-2.5">
-              <div className="flex-shrink-0 w-7 h-7 rounded-lg bg-slate-700 flex items-center justify-center">
-                <Bot className="w-3.5 h-3.5 text-white" />
+              <div className="flex-shrink-0 w-7 h-7 rounded-none bg-slate-100 flex items-center justify-center">
+                <Bot className="w-3.5 h-3.5 text-blue-600" />
               </div>
-              <div className="bg-slate-800 border border-slate-700 rounded-xl rounded-tl-sm px-3.5 py-2.5">
+              <div className="bg-slate-50 border border-slate-100 rounded-none px-3.5 py-2.5">
                 <div className="flex items-center gap-2">
                   <div className="flex gap-1">
-                    <span className="w-1.5 h-1.5 bg-orange-400 rounded-full animate-bounce" />
-                    <span className="w-1.5 h-1.5 bg-orange-400 rounded-full animate-bounce" style={{ animationDelay: '0.15s' }} />
-                    <span className="w-1.5 h-1.5 bg-orange-400 rounded-full animate-bounce" style={{ animationDelay: '0.3s' }} />
+                    <span className="w-1.5 h-1.5 bg-blue-400 rounded-none animate-bounce" />
+                    <span className="w-1.5 h-1.5 bg-blue-400 rounded-none animate-bounce" style={{ animationDelay: '0.15s' }} />
+                    <span className="w-1.5 h-1.5 bg-blue-400 rounded-none animate-bounce" style={{ animationDelay: '0.3s' }} />
                   </div>
                   <span className="text-[11px] text-slate-500">Nix is thinking...</span>
                 </div>
@@ -421,7 +419,7 @@ const ChatWidget = () => {
             <div className="flex justify-center">
               <button
                 onClick={handleRetry}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-orange-400 hover:text-orange-300 border border-orange-500/30 hover:border-orange-500/50 rounded-lg transition-all hover:bg-orange-500/5"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-blue-600 hover:text-blue-700 border border-blue-500/30 hover:border-blue-500/50 rounded-lg transition-all hover:bg-blue-50"
               >
                 <RotateCcw className="w-3 h-3" />
                 Retry
@@ -434,12 +432,12 @@ const ChatWidget = () => {
 
         {/* Quick Reply Suggestions */}
         {showSuggestions && (
-          <div className="px-4 pb-2 flex flex-wrap gap-1.5 bg-dark-900">
+          <div className="px-4 pb-2 flex flex-wrap gap-1.5 bg-white">
             {QUICK_REPLIES.map((qr) => (
               <button
                 key={qr.label}
                 onClick={() => sendMessage(qr.message)}
-                className="px-3 py-1.5 text-[11px] font-medium text-slate-300 bg-slate-800 border border-slate-700 rounded-lg hover:border-orange-500/40 hover:text-orange-300 hover:bg-slate-800/80 transition-all"
+                className="px-3 py-1.5 text-[11px] font-medium text-slate-600 bg-slate-50 border border-slate-200 rounded-lg hover:border-blue-500/40 hover:text-blue-600 hover:bg-blue-50 transition-all"
               >
                 {qr.label}
               </button>
@@ -448,7 +446,7 @@ const ChatWidget = () => {
         )}
 
         {/* Input */}
-        <div className="border-t border-slate-700 bg-slate-800 p-3">
+        <div className="border-t border-slate-200 bg-slate-50 p-3">
           <form onSubmit={handleSubmit}>
             <div className="relative">
               <textarea
@@ -457,7 +455,7 @@ const ChatWidget = () => {
                 onChange={(event) => setInput(event.target.value)}
                 onKeyDown={handleKeyDown}
                 rows={1}
-                className="w-full resize-none rounded-lg bg-slate-900 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-orange-500/50 focus:border-orange-500 pl-3.5 pr-12 py-2.5 text-sm transition-all"
+                className="w-full resize-none rounded-lg bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 pl-3.5 pr-12 py-2.5 text-sm transition-all shadow-sm"
                 placeholder="Ask Nix anything..."
                 disabled={isLoading}
                 style={{ minHeight: '42px', maxHeight: '100px' }}
@@ -466,7 +464,7 @@ const ChatWidget = () => {
                 <button
                   type="submit"
                   disabled={isLoading || !input.trim()}
-                  className="p-2 rounded-lg bg-gradient-to-r from-orange-500 to-rose-500 text-white disabled:opacity-40 disabled:cursor-not-allowed hover:from-orange-400 hover:to-rose-400 transition-all"
+                  className="p-2 rounded-lg bg-blue-600 text-white disabled:opacity-40 disabled:cursor-not-allowed hover:bg-blue-700 transition-all shadow-md shadow-blue-600/20"
                   title="Send message"
                 >
                   <Send className="w-3.5 h-3.5" />
@@ -474,7 +472,7 @@ const ChatWidget = () => {
               </div>
             </div>
           </form>
-          <p className="text-[10px] text-slate-600 text-center mt-1.5">
+          <p className="text-[10px] text-slate-400 text-center mt-1.5">
             Powered by Perfionix AI
           </p>
         </div>

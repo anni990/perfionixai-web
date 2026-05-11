@@ -49,9 +49,9 @@ const ContactForm = () => {
   }
 
   return (
-    <section id="contact-form" className="relative py-20 bg-[#0a0a0f] overflow-hidden">
+    <section id="contact-form" className="relative py-20 bg-slate-50 overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(0,71,171,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,71,171,0.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-5 gap-8 items-stretch">
@@ -62,23 +62,22 @@ const ContactForm = () => {
             viewport={{ once: true }}
             className="lg:col-span-3"
           >
-            <div className="h-full bg-gradient-to-br from-[#111118] to-[#0d0d14] rounded-3xl border border-white/5 p-8 md:p-10">
+            <div className="h-full bg-white rounded-none border border-slate-300 p-8 md:p-12 shadow-2xl">
               {/* Header */}
-              <div className="flex items-center gap-3 mb-8">
-                <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-rose-500 rounded-xl flex items-center justify-center">
-                  <Sparkles className="w-6 h-6 text-white" />
+              <div className="mb-12">
+                <div className="flex items-center gap-4 mb-4">
+                  <span className="text-[10px] font-bold tracking-[0.4em] text-blue-900">FORM 01</span>
+                  <div className="h-px flex-1 bg-slate-200" />
                 </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-white">Send a Message</h2>
-                  <p className="text-slate-500 text-sm">We&apos;ll respond within 24 hours</p>
-                </div>
+                <h2 className="text-4xl font-serif text-slate-900 mb-2">Send a Message</h2>
+                <p className="text-slate-500 font-medium italic">We&apos;ll respond within 24 hours</p>
               </div>
 
               {/* Form */}
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid md:grid-cols-2 gap-5">
                   <div>
-                    <label className="block text-sm text-slate-400 mb-2">Name *</label>
+                    <label className="block text-sm text-slate-600 mb-2">Name *</label>
                     <input
                       type="text"
                       name="name"
@@ -86,11 +85,11 @@ const ContactForm = () => {
                       onChange={handleChange}
                       required
                       placeholder="Your name"
-                      className="w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/20 transition-all"
+                      className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-none text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all"
                     />
                   </div>
                   <div>
-                    <label className="block text-sm text-slate-400 mb-2">Email *</label>
+                    <label className="block text-sm text-slate-600 mb-2">Email *</label>
                     <input
                       type="email"
                       name="email"
@@ -98,13 +97,13 @@ const ContactForm = () => {
                       onChange={handleChange}
                       required
                       placeholder="you@example.com"
-                      className="w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/20 transition-all"
+                      className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-none text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm text-slate-400 mb-2">Subject *</label>
+                  <label className="block text-sm text-slate-600 mb-2">Subject *</label>
                   <input
                     type="text"
                     name="subject"
@@ -112,12 +111,12 @@ const ContactForm = () => {
                     onChange={handleChange}
                     required
                     placeholder="How can we help?"
-                    className="w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/20 transition-all"
+                    className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-none text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm text-slate-400 mb-2">Message *</label>
+                  <label className="block text-sm text-slate-600 mb-2">Message *</label>
                   <textarea
                     name="message"
                     value={formData.message}
@@ -125,7 +124,7 @@ const ContactForm = () => {
                     required
                     rows={4}
                     placeholder="Tell us about your project..."
-                    className="w-full px-4 py-3.5 bg-white/5 border border-white/10 rounded-xl text-white placeholder-slate-500 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/20 transition-all resize-none"
+                    className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-none text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition-all resize-none"
                   />
                 </div>
 
@@ -134,16 +133,16 @@ const ContactForm = () => {
                   <motion.div
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-center gap-3"
+                    className="p-4 bg-emerald-50 border border-emerald-100 rounded-none flex items-center gap-3"
                   >
-                    <CheckCircle2 className="w-5 h-5 text-emerald-400" />
-                    <p className="text-emerald-300 text-sm">Message sent successfully!</p>
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+                    <p className="text-emerald-700 text-sm">Message sent successfully!</p>
                   </motion.div>
                 )}
 
                 {status === 'error' && error && (
-                  <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl">
-                    <p className="text-red-300 text-sm">{error}</p>
+                  <div className="p-4 bg-red-50 border border-red-100 rounded-xl">
+                    <p className="text-red-700 text-sm">{error}</p>
                   </div>
                 )}
 
@@ -151,7 +150,7 @@ const ContactForm = () => {
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="group w-full relative px-8 py-4 bg-gradient-to-r from-orange-500 to-rose-500 rounded-xl font-semibold text-white overflow-hidden transition-all duration-300 hover:shadow-[0_0_40px_rgba(249,115,22,0.3)] disabled:opacity-60"
+                  className="group w-full relative px-8 py-5 bg-slate-900 rounded-none font-bold text-[11px] uppercase tracking-[0.3em] text-white overflow-hidden transition-all duration-500 hover:bg-blue-900 disabled:opacity-60"
                 >
                   <span className="relative flex items-center justify-center gap-2">
                     {status === 'loading' ? (
@@ -182,30 +181,30 @@ const ContactForm = () => {
             transition={{ delay: 0.1 }}
             className="lg:col-span-2"
           >
-            <div className="h-full bg-gradient-to-br from-[#111118] to-[#0d0d14] rounded-3xl border border-white/5 overflow-hidden flex flex-col">
+            <div className="h-full bg-white rounded-none border border-slate-200 overflow-hidden flex flex-col shadow-2xl shadow-slate-200/60">
               {/* Map */}
               <div className="relative flex-1 min-h-[300px]">
                 <iframe
                   title="Perfionix AI location"
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.857707917566!2d79.96204309999999!3d21.422731!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a2b55154bef6f21%3A0x2c0783102d5015e4!2sTiroda%2C%20Maharashtra%20441714!5e0!3m2!1sen!2sin!4v1729151100000!5m2!1sen!2sin"
                   className="absolute inset-0 w-full h-full"
-                  style={{ border: 0, filter: 'grayscale(100%) invert(92%) contrast(83%)' }}
+                  style={{ border: 0 }}
                   loading="lazy"
                   allowFullScreen
                   referrerPolicy="no-referrer-when-downgrade"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#111118] via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
               </div>
 
               {/* Location Info */}
-              <div className="p-6 border-t border-white/5">
+              <div className="p-6 border-t border-slate-100">
                 <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-gradient-to-br from-orange-500/20 to-rose-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
-                    <MapPin className="w-6 h-6 text-orange-400" />
+                  <div className="w-12 h-12 bg-blue-50 rounded-none flex items-center justify-center flex-shrink-0">
+                    <MapPin className="w-6 h-6 text-blue-600" />
                   </div>
                   <div>
-                    <h3 className="text-white font-semibold mb-1">Our Office</h3>
-                    <p className="text-slate-400 text-sm leading-relaxed">
+                    <h3 className="text-slate-900 font-semibold mb-1">Our Office</h3>
+                    <p className="text-slate-600 text-sm leading-relaxed">
                       Nagpur, Maharashtra<br />
                       India - 441714
                     </p>
@@ -213,13 +212,13 @@ const ContactForm = () => {
                 </div>
 
                 {/* Quick Stats */}
-                <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-white/5">
-                  <div className="text-center">
-                    <div className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-rose-400 bg-clip-text text-transparent">24h</div>
+                <div className="grid grid-cols-2 gap-4 mt-6 pt-6 border-t border-slate-100">
+                  <div className="text-center border-r border-slate-100">
+                    <div className="text-2xl font-bold text-blue-600">24h</div>
                     <div className="text-xs text-slate-500">Response Time</div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold bg-gradient-to-r from-orange-400 to-rose-400 bg-clip-text text-transparent">100%</div>
+                    <div className="text-2xl font-bold text-blue-600">100%</div>
                     <div className="text-xs text-slate-500">Satisfaction</div>
                   </div>
                 </div>

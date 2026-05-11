@@ -30,7 +30,7 @@ const ProductsHero = () => {
   }, [])
 
   return (
-    <section className="relative min-h-[90vh] flex items-center justify-center bg-slate-50 pt-24 overflow-hidden">
+    <section className="relative min-h-[70vh] flex items-center justify-center bg-slate-50 pt-20 overflow-hidden">
       {/* Premium Background Architecture */}
       <div className="absolute inset-0 z-0">
         {/* Subtle Grid Pattern */}
@@ -93,7 +93,7 @@ const ProductsHero = () => {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-5 mb-20"
+          className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-5 mb-12"
         >
           {products.map((product, index) => (
             <motion.button
@@ -159,7 +159,7 @@ const ProductsHero = () => {
       </div>
 
       {/* Bottom Gradient Fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/80 to-transparent z-10" />
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-white via-white/80 to-transparent z-10" />
     </section>
   )
 }

@@ -68,7 +68,7 @@ const TeamMembers = () => {
           viewport={{ once: true }}
           className="mb-20"
         >
-          <div className="bg-white border border-slate-100 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.05)] p-8 md:p-14 relative group overflow-hidden">
+          <div className="bg-slate-50/80 border border-slate-200 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.08)] p-8 md:p-14 relative group overflow-hidden">
             {/* Background Accent */}
             <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 group-hover:bg-blue-600/10 transition-all duration-700" />
             
@@ -81,7 +81,7 @@ const TeamMembers = () => {
                     src={ceo.image}
                     alt={ceo.name}
                     fill
-                    className="object-cover transition-transform duration-700 grayscale hover:grayscale-0"
+                    className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
                   />
                 </div>
                 <div className="absolute top-0 right-0 w-16 h-16 bg-blue-600 flex items-center justify-center text-white shadow-xl z-20">
@@ -128,7 +128,7 @@ const TeamMembers = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="group flex flex-col h-full bg-white border border-slate-100 p-8 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.06)] transition-all duration-500 relative overflow-hidden"
+                className="group flex flex-col h-full bg-slate-50/80 border border-slate-200 p-8 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.1)] transition-all duration-500 relative overflow-hidden"
               >
                 {/* Header: Image & Role Icon */}
                 <div className="flex items-start justify-between mb-8">

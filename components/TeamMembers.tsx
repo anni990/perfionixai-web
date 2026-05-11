@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { Linkedin, Twitter, Github, Crown, Code2, Cpu, FlaskConical, Layers } from 'lucide-react'
+import { Linkedin, Twitter, Github, Crown, Code2, Cpu, FlaskConical, Layers, ArrowRight } from 'lucide-react'
 
 const TeamMembers = () => {
   const teamMembers = [
@@ -12,44 +12,23 @@ const TeamMembers = () => {
       expertise: 'Visionary founder leading Perfionix AI with a mission to make artificial intelligence accessible and impactful. Driving innovation, strategy, and building world-class AI solutions.',
       image: '/shubham CEO.png',
       icon: Crown,
-      color: 'orange',
       featured: true,
       socials: { linkedin: '#', twitter: '#', github: '#' }
     },
     {
-      name: 'Nikky Bisen',
-      role: 'Python Developer',
-      expertise: 'Python automation, data pipelines, API integrations',
-      image: '/Nikky B .png',
-      icon: Code2,
-      color: 'blue',
-      socials: { linkedin: '#', github: '#' }
-    },
-    {
-      name: 'Atul Jaitwar',
-      role: 'Software Engineer',
-      expertise: 'Cloud-native apps, performance optimization',
-      image: '/atul jaitwar.jpg',
-      icon: Cpu,
-      color: 'cyan',
-      socials: { linkedin: '#', github: '#' }
-    },
-    {
       name: 'Aniket Kumar Mishra',
       role: 'Fullstack AI Developer',
-      expertise: 'End-to-end AI solutions, full-stack development',
+      expertise: 'End-to-end AI deployment, responsive interfaces, and full-stack technical orchestration.',
       image: '/aniket_profile_image_1.jpg',
       icon: Layers,
-      color: 'purple',
       socials: { linkedin: '#', github: '#' }
     },
     {
       name: 'Malay Jain',
       role: 'Innovative Researcher',
-      expertise: 'AI research, experimentation & novel approaches',
+      expertise: 'Deep learning research, exploratory AI models, and algorithmic experimentation.',
       image: '/Malay.jpg',
       icon: FlaskConical,
-      color: 'green',
       socials: { linkedin: '#', github: '#' }
     }
   ]
@@ -57,100 +36,91 @@ const TeamMembers = () => {
   const ceo = teamMembers[0]
   const otherMembers = teamMembers.slice(1)
 
-  const colorMap: Record<string, { bg: string; border: string; text: string; glow: string }> = {
-    orange: { bg: 'bg-orange-500/10', border: 'border-orange-500/30', text: 'text-orange-400', glow: 'shadow-orange-500/20' },
-    blue: { bg: 'bg-blue-500/10', border: 'border-blue-500/30', text: 'text-blue-400', glow: 'shadow-blue-500/20' },
-    cyan: { bg: 'bg-cyan-500/10', border: 'border-cyan-500/30', text: 'text-cyan-400', glow: 'shadow-cyan-500/20' },
-    purple: { bg: 'bg-purple-500/10', border: 'border-purple-500/30', text: 'text-purple-400', glow: 'shadow-purple-500/20' },
-    green: { bg: 'bg-emerald-500/10', border: 'border-emerald-500/30', text: 'text-emerald-400', glow: 'shadow-emerald-500/20' },
-  }
-
   return (
-    <section className="relative py-20 bg-[#0a0a0f] overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.01)_1px,transparent_1px)] bg-[size:40px_40px]" />
+    <section className="relative py-32 bg-white overflow-hidden">
+      {/* Background Architecture */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:100px_100px]" />
+      </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
+        {/* Section Title */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-16"
+          className="text-left mb-24 border-l-4 border-blue-600 pl-8"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Leadership & Experts
+          <h2 className="text-5xl md:text-6xl font-serif text-slate-900 mb-6 tracking-tight leading-none">
+            Strategic
+            <br />
+            <span className="text-blue-600 italic">Personnel</span> Directory
           </h2>
-          <p className="text-slate-400 max-w-xl mx-auto">
-            A diverse team of strategists, engineers, and researchers
+          <p className="text-xl text-slate-500 max-w-2xl font-serif italic leading-relaxed">
+            A specialized collective of intelligence architects and research experts dedicated to industrial excellence.
           </p>
         </motion.div>
 
-        {/* Bento Grid Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {/* CEO Featured Card - Spans 2 columns on large screens */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="md:col-span-2 lg:col-span-4"
-          >
-            <div className="group relative h-full bg-gradient-to-br from-[#111118] to-[#0d0d12] rounded-3xl border border-white/5 hover:border-orange-500/30 transition-all duration-500 overflow-hidden">
-              {/* Glow Effect */}
-              <div className="absolute top-0 right-0 w-96 h-96 bg-orange-500/5 rounded-full blur-3xl group-hover:bg-orange-500/10 transition-all" />
-
-              <div className="relative p-8 md:p-10 h-full flex flex-col md:flex-row gap-8 items-center">
-                {/* Image */}
-                <div className="relative flex-shrink-0">
-                  {/* Outer Circle Outline */}
-                  <div className="absolute -inset-3 rounded-full border-2 border-orange-500/30 group-hover:border-orange-500/50 transition-all" />
-                  <div className="absolute -inset-6 rounded-full border border-orange-500/10 group-hover:border-orange-500/20 transition-all" />
-
-                  <div className="relative w-40 h-40 md:w-52 md:h-52 rounded-full overflow-hidden border-4 border-orange-500/30 group-hover:border-orange-500/50 transition-all shadow-2xl shadow-orange-500/10">
-                    <Image
-                      src={ceo.image}
-                      alt={ceo.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 50vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </div>
-                  {/* Crown Badge */}
-                  <div className="absolute -top-2 -right-2 w-12 h-12 bg-gradient-to-br from-orange-400 to-rose-500 rounded-full flex items-center justify-center shadow-lg z-10">
-                    <Crown className="w-6 h-6 text-white" />
-                  </div>
+        {/* Featured CEO Card */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="mb-20"
+        >
+          <div className="bg-white border border-slate-100 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.05)] p-8 md:p-14 relative group overflow-hidden">
+            {/* Background Accent */}
+            <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/5 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2 group-hover:bg-blue-600/10 transition-all duration-700" />
+            
+            <div className="relative z-10 flex flex-col lg:flex-row gap-12 lg:items-center">
+              {/* Image Section */}
+              <div className="relative flex-shrink-0">
+                <div className="absolute -inset-4 border border-blue-600/10 transition-all duration-500" />
+                <div className="relative w-64 h-64 md:w-80 md:h-80 overflow-hidden rounded-full bg-slate-50 border border-slate-100">
+                  <Image
+                    src={ceo.image}
+                    alt={ceo.name}
+                    fill
+                    className="object-cover transition-transform duration-700 grayscale hover:grayscale-0"
+                  />
                 </div>
+                <div className="absolute top-0 right-0 w-16 h-16 bg-blue-600 flex items-center justify-center text-white shadow-xl z-20">
+                  <Crown className="w-8 h-8" />
+                </div>
+              </div>
 
-                {/* Content */}
-                <div className="flex-1 text-center md:text-left">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-orange-500/10 rounded-full border border-orange-500/20 mb-4">
-                    <span className="text-xs font-medium text-orange-400">Leadership</span>
-                  </div>
-                  <h3 className="text-3xl md:text-4xl font-bold text-white mb-2">{ceo.name}</h3>
-                  <p className="text-lg text-orange-400 font-medium mb-4">{ceo.role}</p>
-                  <p className="text-slate-400 mb-6 leading-relaxed">{ceo.expertise}</p>
+              {/* Content Section */}
+              <div className="flex-1">
+                <div className="flex items-center gap-4 mb-6">
+                  <span className="text-xs font-mono text-blue-600">CHIEF_EXECUTIVE // CORE_ARCHITECTURE</span>
+                </div>
+                <h3 className="text-5xl md:text-6xl font-serif text-slate-900 mb-4 tracking-tighter leading-none">{ceo.name}</h3>
+                <p className="text-2xl text-blue-600 font-serif italic mb-8">{ceo.role}</p>
+                <p className="text-xl text-slate-600 font-serif leading-relaxed italic border-l-4 border-slate-100 pl-8 mb-10 max-w-2xl">
+                  &quot;{ceo.expertise}&quot;
+                </p>
 
-                  {/* Social Links */}
-                  <div className="flex gap-3 justify-center md:justify-start">
-                    <a href="#" className="w-10 h-10 bg-white/5 hover:bg-orange-500/20 rounded-xl flex items-center justify-center border border-white/10 hover:border-orange-500/30 transition-all">
-                      <Linkedin className="w-4 h-4 text-slate-400 hover:text-orange-400" />
-                    </a>
-                    <a href="#" className="w-10 h-10 bg-white/5 hover:bg-orange-500/20 rounded-xl flex items-center justify-center border border-white/10 hover:border-orange-500/30 transition-all">
-                      <Twitter className="w-4 h-4 text-slate-400 hover:text-orange-400" />
-                    </a>
-                    <a href="#" className="w-10 h-10 bg-white/5 hover:bg-orange-500/20 rounded-xl flex items-center justify-center border border-white/10 hover:border-orange-500/30 transition-all">
-                      <Github className="w-4 h-4 text-slate-400 hover:text-orange-400" />
-                    </a>
-                  </div>
+                {/* Socials */}
+                <div className="flex items-center gap-6 border-t border-slate-100 pt-8">
+                  <a href="#" className="text-slate-400 hover:text-blue-600 transition-colors flex items-center gap-2 font-mono text-xs uppercase tracking-widest">
+                    <Linkedin className="w-4 h-4" /> Linkedin
+                  </a>
+                  <a href="#" className="text-slate-400 hover:text-blue-600 transition-colors flex items-center gap-2 font-mono text-xs uppercase tracking-widest">
+                    <Twitter className="w-4 h-4" /> Twitter
+                  </a>
+                  <a href="#" className="text-slate-400 hover:text-blue-600 transition-colors flex items-center gap-2 font-mono text-xs uppercase tracking-widest">
+                    <Github className="w-4 h-4" /> Github
+                  </a>
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
+        </motion.div>
 
-          {/* Other Team Members - Smaller Cards */}
+        {/* Other Members Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {otherMembers.map((member, index) => {
             const Icon = member.icon
-            const colors = colorMap[member.color]
             return (
               <motion.div
                 key={member.name}
@@ -158,57 +128,46 @@ const TeamMembers = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
+                className="group flex flex-col h-full bg-white border border-slate-100 p-8 hover:shadow-[0_24px_48px_-12px_rgba(0,0,0,0.06)] transition-all duration-500 relative overflow-hidden"
               >
-                <div className={`group relative h-full bg-[#111118] rounded-2xl border border-white/5 hover:${colors.border} transition-all duration-300 overflow-hidden`}>
-                  <div className="p-6">
-                    {/* Header with Image and Icon */}
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="relative">
-                        {/* Outer Circle Outlines */}
-                        <div className={`absolute -inset-2 rounded-full border ${colors.border} group-hover:border-opacity-70 transition-all`} />
-                        <div className={`absolute -inset-4 rounded-full border border-white/5 group-hover:border-white/10 transition-all`} />
-
-                        <div className={`relative w-16 h-16 rounded-full overflow-hidden border-2 ${colors.border} group-hover:border-opacity-70 transition-all`}>
-                          <Image
-                            src={member.image}
-                            alt={member.name}
-                            fill
-                            sizes="(max-width: 768px) 50vw, 25vw"
-                            className="object-cover"
-                          />
-                        </div>
-                      </div>
-                      <div className={`w-10 h-10 ${colors.bg} rounded-full flex items-center justify-center`}>
-                        <Icon className={`w-5 h-5 ${colors.text}`} />
-                      </div>
-                    </div>
-
-                    {/* Info */}
-                    <h4 className="text-lg font-semibold text-white mb-1 group-hover:text-white transition-colors">
-                      {member.name}
-                    </h4>
-                    <p className={`text-sm font-medium ${colors.text} mb-3`}>{member.role}</p>
-                    <p className="text-sm text-slate-500 leading-relaxed mb-4">{member.expertise}</p>
-
-                    {/* Social Links */}
-                    <div className="flex gap-2">
-                      {member.socials.linkedin && (
-                        <a href="#" className="w-8 h-8 bg-white/5 hover:bg-white/10 rounded-lg flex items-center justify-center transition-all">
-                          <Linkedin className="w-3.5 h-3.5 text-slate-500 hover:text-white" />
-                        </a>
-                      )}
-                      {member.socials.twitter && (
-                        <a href="#" className="w-8 h-8 bg-white/5 hover:bg-white/10 rounded-lg flex items-center justify-center transition-all">
-                          <Twitter className="w-3.5 h-3.5 text-slate-500 hover:text-white" />
-                        </a>
-                      )}
-                      {member.socials.github && (
-                        <a href="#" className="w-8 h-8 bg-white/5 hover:bg-white/10 rounded-lg flex items-center justify-center transition-all">
-                          <Github className="w-3.5 h-3.5 text-slate-500 hover:text-white" />
-                        </a>
-                      )}
+                {/* Header: Image & Role Icon */}
+                <div className="flex items-start justify-between mb-8">
+                  <div className="relative">
+                    <div className="absolute -inset-2 border border-blue-600/10 transition-all duration-500" />
+                    <div className="relative w-24 h-24 overflow-hidden rounded-full border border-slate-100 bg-slate-50">
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        className="object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                      />
                     </div>
                   </div>
+                  <div className="w-10 h-10 bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                </div>
+
+                {/* Member Info */}
+                <div className="flex-1 mb-8">
+                  <h4 className="text-2xl font-serif text-slate-900 mb-1 leading-tight tracking-tight">
+                    {member.name}
+                  </h4>
+                  <p className="text-sm font-mono text-blue-600 mb-4 uppercase tracking-widest">{member.role}</p>
+                  <p className="text-base text-slate-500 font-serif italic leading-relaxed">
+                    {member.expertise}
+                  </p>
+                </div>
+
+                {/* Footer Social Link */}
+                <div className="pt-6 border-t border-slate-100 mt-auto">
+                  <a 
+                    href="#" 
+                    className="flex items-center justify-between group/link text-slate-400 hover:text-blue-600 transition-colors"
+                  >
+                    <span className="text-[10px] font-mono font-bold tracking-[0.2em] uppercase">Connect Profile</span>
+                    <ArrowRight className="w-4 h-4 group-hover/link:translate-x-1 transition-transform" />
+                  </a>
                 </div>
               </motion.div>
             )

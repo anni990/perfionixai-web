@@ -2,6 +2,7 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { Menu, X, ArrowRight } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -9,6 +10,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const pathname = usePathname()
 
   useEffect(() => {
     let ticking = false
@@ -64,15 +66,29 @@ const Navbar = () => {
 
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="px-3.5 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-all"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {navLinks.map((item) => {
+              const isActive = pathname === item.href
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative px-3.5 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
+                    isActive 
+                      ? 'text-slate-900 bg-slate-50' 
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                  }`}
+                >
+                  <span className="relative z-10">{item.label}</span>
+                  {isActive && (
+                    <motion.div
+                      layoutId="nav-underline"
+                      className="absolute bottom-1 left-3 right-3 h-[1.5px] bg-slate-900 rounded-full"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                </Link>
+              )
+            })}
           </div>
 
           {/* Desktop CTA */}
@@ -107,23 +123,30 @@ const Navbar = () => {
             className="lg:hidden overflow-hidden border-t border-slate-100"
           >
             <div className="px-4 py-3 bg-white space-y-1">
-              {navLinks.map((item, index) => (
-                <motion.div
-                  key={item.href}
-                  initial={{ opacity: 0, x: -10 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.04 }}
-                >
-                  <Link
-                    href={item.href}
-                    className="flex items-center justify-between px-4 py-3 text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-50 rounded-xl transition-all"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {item.label}
-                    <ArrowRight className="w-3.5 h-3.5 text-slate-300" />
-                  </Link>
-                </motion.div>
-              ))}
+                {navLinks.map((item, index) => {
+                  const isActive = pathname === item.href
+                  return (
+                    <motion.div
+                      key={item.href}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.04 }}
+                    >
+                      <Link
+                        href={item.href}
+                        className={`flex items-center justify-between px-4 py-3 text-sm font-medium rounded-xl transition-all ${
+                          isActive 
+                            ? 'text-slate-900 bg-slate-50 border-l-2 border-slate-900' 
+                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                        }`}
+                        onClick={() => setIsOpen(false)}
+                      >
+                        {item.label}
+                        <ArrowRight className={`w-3.5 h-3.5 transition-colors ${isActive ? 'text-slate-900' : 'text-slate-300'}`} />
+                      </Link>
+                    </motion.div>
+                  )
+                })}
               <div className="pt-2 pb-1">
                 <Link
                   href="/contact"

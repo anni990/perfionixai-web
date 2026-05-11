@@ -52,12 +52,21 @@ const benefits = [
 
 const TrustedCollaboration = () => {
   return (
-    <section className="relative min-h-screen bg-[#050507] overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:70px_70px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
-        <div className="absolute top-[15%] left-[5%] w-[500px] h-[500px] bg-gradient-to-br from-orange-500/10 to-rose-500/5 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[10%] right-[5%] w-[600px] h-[600px] bg-gradient-to-br from-purple-500/10 to-cyan-500/5 rounded-full blur-[140px]" />
+    <section className="relative min-h-screen bg-white overflow-hidden">
+      {/* Premium Background Architecture (Same as Main Page) */}
+      <div className="absolute inset-0 z-0">
+        <div 
+          className="absolute inset-0 opacity-[0.05]"
+          style={{
+            backgroundImage: 'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundAttachment: 'fixed'
+          }}
+        />
+        <div className="absolute inset-0 bg-white/90 backdrop-blur-[2px]" />
+        
+        <div className="absolute top-[15%] left-[5%] w-[500px] h-[500px] bg-gradient-to-br from-blue-500/5 to-cyan-500/2 rounded-full blur-[120px]" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20">
@@ -67,25 +76,25 @@ const TrustedCollaboration = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-8"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20 mb-6">
-            <Sparkles className="w-4 h-4 text-orange-400" />
-            <span className="text-sm font-medium text-orange-300">Partner With Us</span>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 border border-blue-100 mb-6 shadow-sm">
+            <Sparkles className="w-4 h-4 text-blue-500" />
+            <span className="text-sm font-bold text-blue-600 uppercase tracking-wider">Partner With Us</span>
           </div>
 
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-5 tracking-tight leading-[1.1]">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-serif text-slate-900 mb-5 tracking-tight leading-[1.1]">
             Let&apos;s Build the
-            <span className="block bg-gradient-to-r from-orange-400 via-rose-400 to-purple-400 bg-clip-text text-transparent">
+            <span className="block bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
               Future Together
             </span>
           </h1>
 
-          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10">
+          <p className="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-10 font-medium">
             Whether you have an AI idea, a business challenge, or a product vision — we&apos;re the team to make it real.
           </p>
 
           <Link
             href="#collaborate-form"
-            className="group inline-flex items-center gap-2 px-8 py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400 transition-all duration-300 shadow-lg shadow-orange-500/25 hover:-translate-y-1"
+            className="group inline-flex items-center gap-3 px-10 py-4 rounded-none font-bold text-white bg-blue-600 hover:bg-blue-700 transition-all duration-300 shadow-xl shadow-blue-500/20 hover:-translate-y-1 uppercase text-sm tracking-widest"
           >
             Start a Collaboration
             <ArrowDown className="w-4 h-4 group-hover:translate-y-1 transition-transform" />
@@ -100,8 +109,8 @@ const TrustedCollaboration = () => {
             viewport={{ once: true }}
             className="text-center mb-14"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">How It Works</h2>
-            <p className="text-slate-400">Simple, transparent, and collaborative</p>
+            <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-3 tracking-tight">How It Works</h2>
+            <p className="text-slate-500 font-medium italic">Simple, transparent, and collaborative</p>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
@@ -119,12 +128,12 @@ const TrustedCollaboration = () => {
                   <div className="hidden md:block absolute top-8 left-[60%] w-[80%] h-px bg-gradient-to-r from-orange-500/30 to-transparent" />
                 )}
 
-                <div className="relative p-6 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-orange-500/30 transition-all duration-300">
-                  <div className="text-4xl font-black bg-gradient-to-br from-orange-500/20 to-rose-500/10 bg-clip-text text-transparent mb-3">
+                <div className="relative p-8 rounded-none bg-slate-50 border border-slate-100 hover:border-blue-600/30 transition-all duration-300 shadow-sm hover:shadow-lg hover:shadow-blue-500/5 group">
+                  <div className="text-5xl font-serif text-slate-100 group-hover:text-blue-100 transition-colors mb-4 leading-none">
                     {item.step}
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-2">{item.title}</h3>
-                  <p className="text-sm text-slate-500">{item.desc}</p>
+                  <h3 className="text-xl font-serif text-slate-900 mb-2 leading-tight">{item.title}</h3>
+                  <p className="text-sm text-slate-500 font-medium">{item.desc}</p>
                 </div>
               </motion.div>
             ))}
@@ -138,8 +147,8 @@ const TrustedCollaboration = () => {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Why Partner With Us</h2>
-          <p className="text-slate-400">We&apos;re committed to making every collaboration successful</p>
+          <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-3 tracking-tight">Why Partner With Us</h2>
+          <p className="text-slate-500 font-medium italic">We&apos;re committed to making every collaboration successful</p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
@@ -154,30 +163,20 @@ const TrustedCollaboration = () => {
                 transition={{ delay: index * 0.08 }}
                 className="group relative"
               >
-                <div className="relative h-full rounded-2xl overflow-hidden bg-[#0b0b10] border border-white/[0.06] hover:border-white/[0.15] transition-all duration-500">
-                  {/* Top gradient bar */}
-                  <div
-                    className="h-[3px] w-full opacity-60 group-hover:opacity-100 transition-opacity"
-                    style={{ background: `linear-gradient(90deg, ${benefit.accent}, transparent)` }}
-                  />
+                <div className="relative h-full rounded-none overflow-hidden bg-white border border-slate-100 hover:border-blue-600/20 transition-all duration-500 shadow-sm hover:shadow-xl hover:shadow-blue-500/5 group">
+                  {/* Classical Accent */}
+                  <div className="absolute top-0 left-0 w-1 h-full bg-blue-600 opacity-0 group-hover:opacity-100 transition-opacity" />
 
-                  {/* Hover glow */}
-                  <div
-                    className="absolute top-0 right-0 w-32 h-32 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-700"
-                    style={{ backgroundColor: benefit.accent + '10' }}
-                  />
-
-                  <div className="relative p-6">
+                  <div className="relative p-8">
                     <div className="flex items-start gap-4 mb-3">
                       <div
-                        className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300"
-                        style={{ backgroundColor: benefit.accent + '15', border: `1px solid ${benefit.accent}25` }}
+                        className="w-12 h-12 rounded-none flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 bg-slate-50 border border-slate-100"
                       >
-                        <Icon className="w-6 h-6" style={{ color: benefit.accent }} />
+                        <Icon className="w-6 h-6 text-blue-600" />
                       </div>
                       <div>
-                        <h3 className="text-lg font-bold text-white tracking-tight">{benefit.title}</h3>
-                        <p className="text-sm text-slate-400 mt-1">{benefit.description}</p>
+                        <h3 className="text-xl font-serif text-slate-900 tracking-tight leading-tight">{benefit.title}</h3>
+                        <p className="text-sm text-slate-500 mt-2 font-medium">{benefit.description}</p>
                       </div>
                     </div>
                   </div>
@@ -195,8 +194,8 @@ const TrustedCollaboration = () => {
           className="mt-20"
         >
           <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">Ways to Collaborate</h2>
-            <p className="text-slate-400">Choose the partnership model that fits your needs</p>
+            <h2 className="text-3xl md:text-4xl font-serif text-slate-900 mb-3 tracking-tight">Ways to Collaborate</h2>
+            <p className="text-slate-500 font-medium italic">Choose the partnership model that fits your needs</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -212,13 +211,13 @@ const TrustedCollaboration = () => {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
                 whileHover={{ y: -5 }}
-                className="p-7 rounded-[24px] bg-gradient-to-br from-slate-900/90 to-slate-800/50 border border-white/5 hover:border-orange-500/20 transition-all duration-300"
+                className="p-8 rounded-none bg-slate-50 border border-slate-100 hover:border-blue-600/20 transition-all duration-300 shadow-sm"
               >
-                <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
-                <p className="text-sm text-slate-400 mb-5">{item.desc}</p>
+                <h3 className="text-xl font-serif text-slate-900 mb-3">{item.title}</h3>
+                <p className="text-sm text-slate-500 mb-6 font-medium">{item.desc}</p>
                 <div className="flex flex-wrap gap-2">
                   {item.tags.map((tag, i) => (
-                    <span key={i} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-300">
+                    <span key={i} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-[10px] font-bold uppercase tracking-widest rounded-none bg-blue-50 border border-blue-100 text-blue-600">
                       <CheckCircle2 className="w-3 h-3" />
                       {tag}
                     </span>

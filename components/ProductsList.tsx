@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useScroll, useMotionValueEvent } from 'framer-motion'
+import { motion, useScroll, useMotionValueEvent, Variants } from 'framer-motion'
 import Link from 'next/link'
 import Image from 'next/image'
 import { useEffect, useRef, useState, useCallback } from 'react'
@@ -13,7 +13,6 @@ import {
   Rocket,
   Star,
   Globe,
-  Database,
   Sparkles,
   Mic,
   Brain,
@@ -21,125 +20,113 @@ import {
   ShieldCheck,
   Sun,
   Wind,
-  Cloud,
   LineChart,
-  AlertTriangle,
-  Clock,
   Code,
   GraduationCap,
   Trophy,
-  Target,
   Play,
   FileSearch,
   LayoutDashboard,
   ListChecks,
   StickyNote,
-  ChevronRight,
+  Zap,
+  TrendingUp,
+  Search,
 } from 'lucide-react'
 
-// ─── Product navigation data ─────────────────────────────────────────────────
+// Product navigation data
 const productNav = [
-  { name: 'Laplacian', id: 'laplacian', color: '#3b82f6', icon: Layers },
-  { name: 'Click4AI', id: 'click4ai', color: '#8b5cf6', icon: Code },
-  { name: 'DocNavigator', id: 'docnavigator', color: '#10b981', icon: Sparkles },
-  { name: 'Friday', id: 'friday', color: '#f97316', icon: Mic },
-  { name: 'RenewForecast', id: 'renewforecast', color: '#22c55e', icon: Sun },
+  { name: 'Laplacian', id: 'laplacian', color: '#0047ab', icon: Layers },
+  { name: 'Click4AI', id: 'click4ai', color: '#00bcd4', icon: Code },
+  { name: 'DocNavigator', id: 'docnavigator', color: '#64748b', icon: Sparkles },
+  { name: 'Friday', id: 'friday', icon: Mic, color: '#0047ab' },
+  { name: 'RenewForecast', id: 'renewforecast', color: '#00bcd4', icon: Sun },
 ]
 
-// ─── Sticky Navigation Bar ──────────────────────────────────────────────────
+// Sticky Navigation Bar
 const StickyProductNav = ({ activeId }: { activeId: string }) => {
   const [visible, setVisible] = useState(false)
-  const { scrollY } = useScroll()
-
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    setVisible(latest > window.innerHeight * 0.7)
-  })
+  const [isHovered, setIsHovered] = useState(false)
+  
+  // Show briefly when active product changes
+  useEffect(() => {
+    setVisible(true)
+    const timer = setTimeout(() => {
+      if (!isHovered) setVisible(false)
+    }, 3000)
+    return () => clearTimeout(timer)
+  }, [activeId, isHovered])
 
   const scrollTo = useCallback((id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    const el = document.getElementById(id)
+    if (el) {
+      const offset = 100
+      const bodyRect = document.body.getBoundingClientRect().top
+      const elementRect = el.getBoundingClientRect().top
+      const elementPosition = elementRect - bodyRect
+      const offsetPosition = elementPosition - offset
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      })
+    }
   }, [])
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: -20 }}
-      animate={visible ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }}
-      transition={{ duration: 0.3 }}
-      className="fixed top-20 left-0 right-0 z-30 pointer-events-none"
-      style={{ display: visible ? 'block' : 'none' }}
+      initial={{ opacity: 0, x: 20 }}
+      animate={visible || isHovered ? { opacity: 1, x: 0 } : { opacity: 0, x: 20 }}
+      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed top-24 right-6 z-50 pointer-events-none"
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="max-w-4xl mx-auto px-4">
-        <div className="pointer-events-auto flex items-center gap-1 p-1.5 rounded-2xl bg-white/80 backdrop-blur-2xl border border-slate-200 shadow-xl shadow-slate-200/50 overflow-x-auto scrollbar-hide">
-          {productNav.map((product) => {
-            const isActive = activeId === product.id
-            return (
-              <button
-                key={product.id}
-                onClick={() => scrollTo(product.id)}
-                className={`relative flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold whitespace-nowrap transition-all duration-300 flex-shrink-0 ${
-                  isActive ? 'text-slate-900' : 'text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                {isActive && (
-                  <motion.div
-                    layoutId="activeTab"
-                    className="absolute inset-0 rounded-xl"
-                    style={{ backgroundColor: product.color + '25', border: `1px solid ${product.color}40` }}
-                    transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
-                  />
-                )}
-                <product.icon className="w-4 h-4 relative z-10" style={isActive ? { color: product.color } : {}} />
-                <span className="relative z-10 hidden sm:inline">{product.name}</span>
-              </button>
-            )
-          })}
-        </div>
+      <div className="pointer-events-auto flex flex-col items-end gap-2 p-2 rounded-xl bg-white/80 backdrop-blur-xl border border-slate-200 shadow-xl">
+        {productNav.map((product) => {
+          const isActive = activeId === product.id
+          return (
+            <button
+              key={product.id}
+              onClick={() => scrollTo(product.id)}
+              className={`relative flex items-center justify-end gap-3 px-3 py-2 rounded-lg transition-all duration-300 ${
+                isActive ? 'bg-blue-50 text-blue-600' : 'text-slate-400 hover:text-slate-900 hover:bg-slate-50'
+              }`}
+            >
+              <span className={`text-[10px] font-bold uppercase tracking-wider ${isActive ? 'opacity-100' : 'opacity-0 hover:opacity-100'} transition-opacity`}>
+                {product.name}
+              </span>
+              <product.icon className={`w-4 h-4 ${isActive ? 'text-blue-500' : 'text-slate-300'}`} />
+            </button>
+          )
+        })}
       </div>
     </motion.div>
   )
 }
 
-// ─── Animation Variants ─────────────────────────────────────────────────────
-const stagger = {
+// Animation Variants
+const stagger: Variants = {
   hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08 } },
+  visible: { opacity: 1, transition: { staggerChildren: 0.1 } },
 }
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] as const } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
 }
 
-// ─── Animated counter ───────────────────────────────────────────────────────
+// Animated counter
 const AnimatedStat = ({ value, label, color }: { value: string; label: string; color: string }) => (
   <motion.div
     variants={fadeUp}
-    className="text-center p-4 rounded-2xl bg-slate-50 border border-slate-100 hover:border-slate-200 transition-colors"
+    className="text-center p-5 rounded-xl bg-white border border-slate-100 shadow-sm hover:border-blue-100 hover:shadow-lg transition-all duration-300"
   >
-    <div className="text-2xl md:text-3xl font-extrabold mb-1" style={{ color }}>{value}</div>
-    <div className="text-[11px] text-slate-500 uppercase tracking-widest font-bold">{label}</div>
+    <div className="text-3xl font-extrabold mb-1" style={{ color }}>{value}</div>
+    <div className="text-[10px] text-slate-400 uppercase tracking-[0.15em] font-bold">{label}</div>
   </motion.div>
 )
 
-// ─── Floating Orb — CSS only ────────────────────────────────────────────────
-const FloatingOrb = ({ color, size, x, y, delay }: { color: string; size: number; x: string; y: string; delay: number }) => (
-  <div
-    className="absolute rounded-full pointer-events-none animate-float"
-    style={{
-      width: size,
-      height: size,
-      left: x,
-      top: y,
-      background: `radial-gradient(circle, ${color}20 0%, transparent 70%)`,
-      filter: `blur(${size / 3}px)`,
-      animationDuration: `${6 + delay}s`,
-      animationDelay: `${delay}s`,
-      willChange: 'transform',
-    }}
-  />
-)
-
-// ═══════════════════════════════════════════════════════════════════════════════
 // MAIN COMPONENT
-// ═══════════════════════════════════════════════════════════════════════════════
 const ProductsList = () => {
   const [activeProduct, setActiveProduct] = useState('laplacian')
   const sectionRefs = useRef<Record<string, IntersectionObserverEntry | null>>({})
@@ -151,635 +138,533 @@ const ProductsList = () => {
           sectionRefs.current[entry.target.id] = entry
         })
         let maxRatio = 0
-        let maxId = 'laplacian'
+        let maxId = activeProduct
         Object.entries(sectionRefs.current).forEach(([id, entry]) => {
           if (entry && entry.isIntersecting && entry.intersectionRatio > maxRatio) {
             maxRatio = entry.intersectionRatio
             maxId = id
           }
         })
-        if (maxRatio > 0) setActiveProduct(maxId)
+        if (maxRatio > 0.1) setActiveProduct(maxId)
       },
-      { threshold: [0, 0.25, 0.5, 0.75, 1], rootMargin: '-80px 0px -20% 0px' }
+      { threshold: [0.1, 0.5, 0.8], rootMargin: '-10% 0px -40% 0px' }
     )
     productNav.forEach((p) => {
       const el = document.getElementById(p.id)
       if (el) observer.observe(el)
     })
     return () => observer.disconnect()
-  }, [])
+  }, [activeProduct])
 
   return (
-    <section className="relative bg-white overflow-hidden">
-      {/* Global ambient grid */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.02)_1px,transparent_1px)] bg-[size:60px_60px]" />
+    <section className="relative bg-white overflow-hidden pb-32">
+      {/* Persistent Ambient Background Architecture (Same as Main Page) */}
+      <div className="absolute inset-0 z-0">
+        <div 
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage: 'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundAttachment: 'fixed'
+          }}
+        />
+        <div className="absolute inset-0 bg-white/80 backdrop-blur-[2px]" />
+        
+        <div className="sticky top-0 h-screen w-full pointer-events-none">
+            <div className="absolute inset-0 grid-pattern opacity-[0.2]" />
+            <div className="absolute top-[20%] right-[-10%] w-[40%] h-[60%] bg-blue-50/50 rounded-full blur-[120px]" />
+            <div className="absolute bottom-[10%] left-[-10%] w-[30%] h-[50%] bg-cyan-50/50 rounded-full blur-[100px]" />
+        </div>
       </div>
 
       <StickyProductNav activeId={activeProduct} />
 
       <div className="relative z-10">
 
-        {/* ═══════════════════════════════════════════════════════════════════════
-            1. LAPLACIAN — Immersive Hero Spotlight
-        ═══════════════════════════════════════════════════════════════════════ */}
-        <div id="laplacian" className="relative py-32 overflow-hidden scroll-mt-24">
-          {/* Multi-layered ambient */}
-          <FloatingOrb color="#3b82f6" size={800} x="50%" y="50%" delay={0} />
-          <FloatingOrb color="#6366f1" size={400} x="20%" y="30%" delay={2} />
-          <FloatingOrb color="#8b5cf6" size={300} x="75%" y="60%" delay={4} />
-
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-            {/* Top section — Badge + Title */}
-            <div className="text-center mb-16">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                className="inline-block mb-8"
-              >
-                <div className="relative">
-                  <motion.div
-                    animate={{ opacity: [0.4, 1, 0.4] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                    className="absolute -inset-1 bg-gradient-to-r from-blue-500/20 to-indigo-500/20 rounded-full blur-lg"
-                  />
-                  <div className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-blue-200 shadow-sm backdrop-blur-xl">
-                    <Star className="w-4 h-4 text-blue-500 fill-blue-500" />
-                    <span className="text-sm font-bold text-blue-600 uppercase tracking-wide">Featured Product</span>
-                    <span className="relative flex h-2 w-2">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
-                      <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500" />
-                    </span>
-                  </div>
-                </div>
-              </motion.div>
-
-              <motion.h2
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-                className="text-6xl md:text-8xl font-extrabold mb-6 tracking-tight"
-              >
-                <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">
-                  Laplacian
-                </span>
-              </motion.h2>
-
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="text-xl md:text-2xl text-slate-500 max-w-3xl mx-auto leading-relaxed font-medium"
-              >
-                Your complete AI workspace — Smart Chat, Document Intelligence, Data Visualization,
-                Task Management &amp; more, powered by LLM and RAG technology.
-              </motion.p>
-            </div>
-
-            {/* Feature Bento — 3 cols asymmetric */}
-            <motion.div
-              variants={stagger}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-5 mb-14"
-            >
-              {/* Large featured card */}
-              <motion.div
-                variants={fadeUp}
-                whileHover={{ y: -6, scale: 1.01 }}
-                className="col-span-2 md:col-span-1 md:row-span-2 group relative rounded-3xl p-7 bg-white border border-slate-200 hover:border-blue-300 shadow-sm hover:shadow-md transition-all duration-500 overflow-hidden"
-              >
-                <div className="absolute top-0 right-0 w-40 h-40 bg-blue-500/5 rounded-full blur-[60px] group-hover:bg-blue-500/10 transition-all pointer-events-none" />
-                <div className="relative">
-                  <div className="w-14 h-14 rounded-2xl bg-blue-50 border border-blue-100 flex items-center justify-center mb-5">
-                    <Brain className="w-7 h-7 text-blue-600" />
-                  </div>
-                  <h4 className="text-xl font-extrabold text-slate-900 mb-2">Smart Chat</h4>
-                  <p className="text-sm text-slate-600 leading-relaxed mb-4 font-medium">AI-powered conversations with context awareness. Ask anything, get intelligent answers backed by cutting-edge language models.</p>
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-[11px] text-blue-700 font-bold uppercase tracking-wide">LLM Powered</span>
-                    <span className="px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-[11px] text-indigo-700 font-bold uppercase tracking-wide">Contextual</span>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Smaller cards */}
-              {[
-                { icon: FileSearch, title: 'DocIQ', desc: 'Document intelligence & understanding', tag: 'RAG' },
-                { icon: LayoutDashboard, title: 'VizIQ', desc: 'Beautiful data visualization', tag: 'Charts' },
-                { icon: ListChecks, title: 'Smart Tasks', desc: 'Intelligent task management', tag: 'Productivity' },
-                { icon: StickyNote, title: 'Notes', desc: 'AI-enhanced note-taking', tag: 'Capture' },
-              ].map((f, idx) => (
+        {/* 1. LAPLACIAN */}
+        <div id="laplacian" className="relative py-32 scroll-mt-20 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+            <div className="flex flex-col lg:flex-row gap-16 items-center">
+              {/* Content Side */}
+              <div className="lg:w-1/2">
                 <motion.div
-                  key={idx}
-                  variants={fadeUp}
-                  whileHover={{ y: -5 }}
-                  className="group relative rounded-2xl p-5 bg-white border border-slate-100 hover:border-blue-200 shadow-sm hover:shadow-md transition-all duration-400 overflow-hidden"
-                >
-                  <div className="absolute -top-10 -right-10 w-24 h-24 bg-blue-500/5 rounded-full blur-2xl group-hover:bg-blue-500/10 transition-all pointer-events-none" />
-                  <f.icon className="w-6 h-6 text-blue-600 mb-3 relative z-10" />
-                  <h4 className="text-slate-900 font-bold mb-1 relative z-10">{f.title}</h4>
-                  <p className="text-xs text-slate-500 font-medium mb-3 relative z-10">{f.desc}</p>
-                  <span className="px-2 py-0.5 rounded-md bg-blue-50 text-[10px] text-blue-700 font-bold uppercase tracking-wide relative z-10">{f.tag}</span>
-                </motion.div>
-              ))}
-
-            </motion.div>
-
-            {/* CTA */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="flex items-center justify-center"
-            >
-              <a
-                href="https://laplacian.perfionixai.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center justify-center gap-2.5 px-10 py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-400 hover:to-indigo-500 active:scale-[0.97] transition-all duration-300 shadow-xl shadow-blue-500/25 hover:-translate-y-1"
-              >
-                <Rocket className="w-5 h-5" />
-                Explore Laplacian
-                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-            </motion.div>
-          </div>
-        </div>
-
-        {/* ═══════════════════════════════════════════════════════════════════════
-            DIVIDER
-        ═══════════════════════════════════════════════════════════════════════ */}
-        <div className="max-w-5xl mx-auto px-8">
-          <div className="h-px bg-gradient-to-r from-transparent via-white/[0.08] to-transparent" />
-        </div>
-
-        {/* ═══════════════════════════════════════════════════════════════════════
-            3-6. PRODUCT GRID — Immersive Asymmetric Bento
-            Row 1: Click4AI (full width hero card)
-            Row 2: DocNavigator (wide) | Friday (tall)
-            Row 3: RenewForecast (full width)
-        ═══════════════════════════════════════════════════════════════════════ */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 space-y-8">
-
-          {/* ── Click4AI — Full-width hero card ── */}
-          <motion.div
-            id="click4ai"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="scroll-mt-28 group relative rounded-[2rem] bg-transparent border border-white/[0.06] hover:border-violet-500/30 transition-all duration-500 overflow-hidden"
-          >
-
-            <div className="relative p-8 md:p-12 flex flex-col lg:flex-row gap-10 items-start">
-              {/* Info */}
-              <div className="flex-1">
-                <div className="flex flex-wrap items-center gap-3 mb-6">
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-yellow-500/20 to-amber-500/20 border border-yellow-500/30">
-                    <Star className="w-3.5 h-3.5 text-yellow-400 fill-yellow-400" />
-                    <span className="text-xs font-semibold text-yellow-300">Flagship</span>
-                  </div>
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20">
-                    <Code className="w-3.5 h-3.5 text-violet-400" />
-                    <span className="text-xs font-medium text-violet-300">AI Learning Platform</span>
-                  </div>
-                </div>
-
-                <h3 className="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight">
-                  <span className="text-slate-900">Click</span>
-                  <span className="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">4AI</span>
-                </h3>
-
-                <p className="text-lg text-slate-600 mb-8 leading-relaxed max-w-xl font-medium">
-                  Master AI &amp; Machine Learning through hands-on coding challenges.
-                  Bridge the gap between theory and practice with 500+ problems and real-time code execution.
-                </p>
-
-                  {/* Feature pills */}
-                  <div className="flex flex-wrap gap-2 mb-8">
-                    {[
-                      { icon: Code, label: '500+ Problems' },
-                      { icon: GraduationCap, label: '6 Tracks' },
-                      { icon: Play, label: 'Monaco Editor' },
-                      { icon: Trophy, label: 'Gamification' },
-                      { icon: Target, label: 'Progress Tracking' },
-                    ].map((f, i) => (
-                      <span key={i} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-violet-50 border border-violet-100 text-xs text-violet-700 font-bold uppercase tracking-wide hover:bg-violet-100 transition-colors">
-                        <f.icon className="w-3.5 h-3.5" />
-                        {f.label}
-                      </span>
-                    ))}
-                  </div>
-
-                <a
-                  href="https://click4ai.perfionixai.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/btn inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-violet-500 to-purple-600 hover:from-violet-400 hover:to-purple-500 active:scale-[0.97] transition-all duration-300 shadow-lg shadow-violet-500/20 hover:-translate-y-0.5"
-                >
-                  <Rocket className="w-5 h-5" />
-                  Explore Click4AI
-                  <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                </a>
-              </div>
-
-              {/* Right visual — Learning Journey */}
-              <div className="hidden lg:flex flex-col items-center justify-center w-72 shrink-0">
-                <div className="relative w-full">
-                  {/* Journey steps */}
-                  <div className="space-y-4 mb-8">
-                    {[
-                      { icon: Code, label: 'Learn Concepts', sub: 'Theory & fundamentals' },
-                      { icon: Play, label: 'Write Code', sub: 'Hands-on practice' },
-                      { icon: Trophy, label: 'Master Skills', sub: 'Build expertise' },
-                    ].map((step, idx) => (
-                        <motion.div
-                          key={idx}
-                          initial={{ opacity: 0, x: 20 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true }}
-                          transition={{ delay: 0.3 + idx * 0.15 }}
-                          className="flex items-center gap-4 p-3 rounded-xl bg-white border border-slate-100 hover:border-violet-200 shadow-sm transition-colors"
-                        >
-                          <div className="w-12 h-12 rounded-xl bg-violet-50 border border-violet-100 flex items-center justify-center shrink-0">
-                            <step.icon className="w-5 h-5 text-violet-600" />
-                          </div>
-                          <div>
-                            <div className="text-sm font-bold text-slate-900">{step.label}</div>
-                            <div className="text-[11px] text-slate-500 font-medium">{step.sub}</div>
-                          </div>
-                          {idx < 2 && (
-                            <ChevronRight className="w-4 h-4 text-violet-300 ml-auto" />
-                          )}
-                        </motion.div>
-                    ))}
-                  </div>
-
-                  {/* Stats */}
-                  <div className="grid grid-cols-3 gap-3">
-                    {[
-                      { value: '500+', label: 'Problems' },
-                      { value: '6', label: 'Tracks' },
-                      { value: '10K+', label: 'Users' },
-                    ].map((s, i) => (
-                      <div key={i} className="text-center p-3 rounded-xl bg-slate-50 border border-slate-100">
-                        <div className="text-lg font-extrabold text-violet-600">{s.value}</div>
-                        <div className="text-[10px] text-slate-500 uppercase tracking-widest font-bold">{s.label}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          {/* ── Row 2: DocNavigator + Friday ── */}
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-            {/* DocNavigator — 3 cols */}
-            <motion.div
-              id="docnavigator"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="scroll-mt-28 lg:col-span-3 group relative rounded-[2rem] bg-gradient-to-br from-slate-900/90 to-slate-800/40 backdrop-blur-xl border border-white/[0.06] hover:border-emerald-500/30 transition-all duration-500 overflow-hidden"
-            >
-              <div className="absolute -inset-px rounded-[2rem] bg-gradient-to-br from-emerald-500/8 to-cyan-500/4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-emerald-500/8 rounded-full blur-[100px] pointer-events-none" />
-
-              <div className="relative p-8 md:p-10">
-                <div className="flex flex-col md:flex-row gap-8 items-start">
-                  <div className="flex-1">
-                    <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-5">
-                      <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-                      <span className="text-xs font-medium text-emerald-300">Documentation AI</span>
-                    </div>
-
-                    <div className="relative w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-cyan-500/20 border border-emerald-500/20 flex items-center justify-center mb-5">
-                      <Image src="/DocNavigator.png" alt="DocNavigator AI" width={40} height={40} className="object-contain" />
-                    </div>
-
-                    <h3 className="text-3xl md:text-4xl font-bold mb-3 tracking-tight">
-                      <span className="text-white">Doc</span>
-                      <span className="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">Navigator</span>
-                    </h3>
-
-                    <p className="text-slate-400 mb-6 leading-relaxed">
-                      Turn any documentation website into a smart AI knowledge base.
-                      Ask in natural language and get instant answers with source links.
-                    </p>
-
-                    <div className="flex flex-wrap gap-2 mb-7">
-                      {[
-                        { icon: Globe, label: 'Universal Crawler' },
-                        { icon: Database, label: 'Smart Embeddings' },
-                        { icon: Sparkles, label: 'RAG Powered' },
-                      ].map((f, i) => (
-                        <span key={i} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/15 text-xs text-emerald-300 font-medium hover:bg-emerald-500/15 transition-colors">
-                          <f.icon className="w-3.5 h-3.5" />
-                          {f.label}
-                        </span>
-                      ))}
-                    </div>
-
-                    <a
-                      href="https://docnavigator.perfionixai.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group/btn inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-emerald-500 to-cyan-600 hover:from-emerald-400 hover:to-cyan-500 active:scale-[0.97] transition-all duration-300 shadow-lg shadow-emerald-500/20 hover:-translate-y-0.5"
-                    >
-                      <Rocket className="w-4 h-4" />
-                      Try DocNavigator
-                      <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                    </a>
-                  </div>
-
-                  {/* Visual — How it works */}
-                  <div className="hidden md:flex flex-col gap-3 w-52 shrink-0">
-                    {[
-                      { step: '01', label: 'Paste URL', desc: 'Any documentation site' },
-                      { step: '02', label: 'AI Crawls', desc: 'Auto-indexes content' },
-                      { step: '03', label: 'Ask Away', desc: 'Natural language Q&A' },
-                    ].map((s, i) => (
-                      <motion.div
-                        key={i}
-                        initial={{ opacity: 0, x: 20 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: 0.2 + i * 0.1 }}
-                        className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] hover:border-emerald-500/20 transition-colors"
-                      >
-                        <span className="text-2xl font-bold text-emerald-500/30 w-8 shrink-0">{s.step}</span>
-                        <div>
-                          <div className="text-sm font-semibold text-white">{s.label}</div>
-                          <div className="text-[10px] text-slate-500">{s.desc}</div>
-                        </div>
-                      </motion.div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Friday — 2 cols */}
-            <motion.div
-              id="friday"
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="scroll-mt-28 lg:col-span-2 group relative rounded-[2rem] bg-gradient-to-br from-slate-900/90 to-slate-800/40 backdrop-blur-xl border border-white/[0.06] hover:border-orange-500/30 transition-all duration-500 overflow-hidden"
-            >
-              <div className="absolute -inset-px rounded-[2rem] bg-gradient-to-br from-orange-500/8 to-red-500/4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-              <div className="absolute top-0 right-0 w-[250px] h-[250px] bg-orange-500/8 rounded-full blur-[80px] pointer-events-none" />
-
-              <div className="relative p-8 md:p-10 flex flex-col h-full">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-orange-500/10 border border-orange-500/20 mb-5 w-fit">
-                  <Mic className="w-3.5 h-3.5 text-orange-400" />
-                  <span className="text-xs font-medium text-orange-300">Voice AI</span>
-                </div>
-
-                {/* Animated Mic */}
-                <div className="relative mb-6">
-                  <motion.div
-                    animate={{ scale: [1, 1.08, 1] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
-                    className="w-20 h-20 rounded-2xl bg-gradient-to-br from-orange-500/20 to-red-500/20 border border-orange-500/20 flex items-center justify-center"
-                  >
-                    <Mic className="w-10 h-10 text-orange-400" />
-                  </motion.div>
-                  {/* Sound wave rings */}
-                  <motion.div
-                    animate={{ scale: [1, 1.8], opacity: [0.4, 0] }}
-                    transition={{ duration: 1.5, repeat: Infinity, ease: 'easeOut' }}
-                    className="absolute inset-0 w-20 h-20 rounded-2xl border-2 border-orange-500/30 pointer-events-none"
-                  />
-                </div>
-
-                <h3 className="text-3xl md:text-4xl font-bold mb-3 tracking-tight">
-                  <span className="bg-gradient-to-r from-orange-400 via-red-400 to-pink-400 bg-clip-text text-transparent">Friday</span>
-                </h3>
-
-                <p className="text-slate-400 text-sm mb-6 leading-relaxed flex-1">
-                  Your Intelligent Hindi Voice Companion. Advanced AI voice assistant bringing
-                  the futuristic essence of JARVIS to life with multilingual support.
-                </p>
-
-                {/* Language pills */}
-                <div className="flex flex-wrap gap-2 mb-7">
-                  {['Hindi', 'English', 'Regional'].map((lang) => (
-                    <span key={lang} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-orange-500/10 border border-orange-500/15 text-xs text-orange-300 font-medium">
-                      <Languages className="w-3.5 h-3.5" />
-                      {lang}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href="https://voicebot.perfionixai.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/btn inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-400 hover:to-red-500 active:scale-[0.97] transition-all duration-300 shadow-lg shadow-orange-500/20 hover:-translate-y-0.5 w-full"
-                >
-                  <Mic className="w-4 h-4" />
-                  Talk to Friday
-                  <ArrowUpRight className="w-3.5 h-3.5 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                </a>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* ── RenewForecast — Full-width with split visual ── */}
-          <motion.div
-            id="renewforecast"
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="scroll-mt-28 group relative rounded-[2rem] bg-gradient-to-br from-slate-900/90 to-slate-800/40 backdrop-blur-xl border border-white/[0.06] hover:border-green-500/30 transition-all duration-500 overflow-hidden"
-          >
-            <div className="absolute -inset-px rounded-[2rem] bg-gradient-to-br from-green-500/8 to-teal-500/4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
-            <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-green-500/8 rounded-full blur-[120px] pointer-events-none" />
-
-            <div className="relative p-8 md:p-12 flex flex-col lg:flex-row gap-10 items-start">
-              {/* Info */}
-              <div className="flex-1">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-green-500/10 border border-green-500/20 mb-5">
-                  <Sun className="w-3.5 h-3.5 text-green-400" />
-                  <span className="text-xs font-medium text-green-300">Renewable Energy AI</span>
-                </div>
-
-                <h3 className="text-4xl md:text-5xl font-bold mb-4 tracking-tight">
-                  <span className="bg-gradient-to-r from-green-400 to-teal-400 bg-clip-text text-transparent">RenewForecast</span>
-                </h3>
-
-                <p className="text-lg text-slate-400 mb-6 leading-relaxed max-w-xl">
-                  AI-powered forecasting system for solar and wind power plants.
-                  Predict, monitor, and optimize renewable energy generation with real-time weather data.
-                </p>
-
-                {/* Energy type pills */}
-                <div className="flex flex-wrap gap-3 mb-6">
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-yellow-500/10 border border-yellow-500/15 text-sm text-yellow-300 font-medium">
-                    <Sun className="w-4 h-4" /> Solar Ready
-                  </span>
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-cyan-500/10 border border-cyan-500/15 text-sm text-cyan-300 font-medium">
-                    <Wind className="w-4 h-4" /> Wind Ready
-                  </span>
-                </div>
-
-                {/* Feature pills */}
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {[
-                    { icon: Cloud, label: 'Weather Integration' },
-                    { icon: Brain, label: 'AI Predictions' },
-                    { icon: LineChart, label: 'Dashboard' },
-                    { icon: AlertTriangle, label: 'Alerts' },
-                    { icon: Clock, label: 'Hourly Forecasts' },
-                  ].map((f, i) => (
-                    <span key={i} className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-green-500/10 border border-green-500/15 text-xs text-green-300 font-medium hover:bg-green-500/15 transition-colors">
-                      <f.icon className="w-3.5 h-3.5" />
-                      {f.label}
-                    </span>
-                  ))}
-                </div>
-
-                <a
-                  href="http://renewforecast.perfionixai.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/btn inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-r from-green-500 to-teal-600 hover:from-green-400 hover:to-teal-500 active:scale-[0.97] transition-all duration-300 shadow-lg shadow-green-500/20 hover:-translate-y-0.5"
-                >
-                  <Rocket className="w-5 h-5" />
-                  Try RenewForecast
-                  <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                </a>
-              </div>
-
-              {/* Right visual — Energy dashboard mockup */}
-              <div className="hidden lg:flex flex-col items-center justify-center w-72 shrink-0 gap-5">
-                {/* Animated energy icons */}
-                <div className="flex gap-5">
-                  <motion.div
-                    animate={{ rotate: [0, 15, 0] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                    className="w-20 h-20 rounded-2xl bg-gradient-to-br from-yellow-500/20 to-orange-500/20 border border-yellow-500/20 flex items-center justify-center"
-                  >
-                    <Sun className="w-10 h-10 text-yellow-400" />
-                  </motion.div>
-                  <motion.div
-                    animate={{ rotate: [0, -360] }}
-                    transition={{ duration: 10, repeat: Infinity, ease: 'linear' }}
-                    className="w-20 h-20 rounded-2xl bg-gradient-to-br from-cyan-500/20 to-blue-500/20 border border-cyan-500/20 flex items-center justify-center"
-                  >
-                    <Wind className="w-10 h-10 text-cyan-400" />
-                  </motion.div>
-                </div>
-
-                {/* Stats grid */}
-                <motion.div
-                  variants={stagger}
                   initial="hidden"
                   whileInView="visible"
                   viewport={{ once: true }}
-                  className="grid grid-cols-2 gap-3 w-full"
+                  variants={stagger}
                 >
-                  <AnimatedStat value="99%" label="Accuracy" color="#4ade80" />
-                  <AnimatedStat value="24/7" label="Monitoring" color="#22d3ee" />
-                  <AnimatedStat value="50+" label="Plants" color="#facc15" />
-                  <AnimatedStat value="1M+" label="Forecasts" color="#fb923c" />
+                  <motion.div variants={fadeUp} className="mb-6">
+                    <span className="badge border-blue-100 bg-blue-50 text-blue-600">
+                      <Star className="w-3.5 h-3.5 fill-blue-400 text-blue-400" />
+                      Flagship Workspace
+                    </span>
+                  </motion.div>
+
+                  <motion.h2 variants={fadeUp} className="heading-section text-slate-900 mb-6">
+                    <span className="block opacity-70 text-2xl font-medium mb-1">Laplacian</span>
+                    <span className="whitespace-nowrap">The OS for <span className="text-blue-600">AI Productivity</span></span>
+                  </motion.h2>
+
+                  <motion.p variants={fadeUp} className="body-large text-warmSlate-600 mb-10 max-w-xl">
+                    Laplacian is your unified intelligence hub. It seamlessly integrates advanced LLMs 
+                    with your personal documentation, task management, and data visualization 
+                    to create a truly autonomous workspace.
+                  </motion.p>
+
+                  <motion.div variants={fadeUp} className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                     {[
+                        { icon: Brain, title: 'Smart Chat', desc: 'Context-aware LLM interaction' },
+                        { icon: FileSearch, title: 'DocIQ', desc: 'Deep document intelligence (RAG)' },
+                        { icon: LayoutDashboard, title: 'VizIQ', desc: 'Dynamic data visualization' },
+                        { icon: ListChecks, title: 'Smart Tasks', desc: 'AI-prioritized workflows' },
+                        { icon: StickyNote, title: 'Notes', desc: 'AI-enhanced note-taking' },
+                        { icon: Globe, title: 'Connect', desc: 'Unified productivity stack' },
+                     ].map((f, i) => (
+                        <div key={i} className="flex gap-4 p-4 rounded-2xl bg-slate-50/50 border border-slate-100">
+                           <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 shadow-sm">
+                              <f.icon className="w-5 h-5 text-blue-500" />
+                           </div>
+                           <div>
+                              <h4 className="text-sm font-bold text-slate-900">{f.title}</h4>
+                              <p className="text-[11px] text-slate-500 leading-tight">{f.desc}</p>
+                           </div>
+                        </div>
+                     ))}
+                  </motion.div>
+
+                  <motion.div variants={fadeUp}>
+                    <a
+                      href="https://laplacian.perfionixai.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary bg-gradient-to-r from-blue-600 to-blue-800 border-none"
+                    >
+                      Explore Laplacian
+                      <ArrowUpRight className="w-4 h-4" />
+                    </a>
+                  </motion.div>
                 </motion.div>
               </div>
-            </div>
-          </motion.div>
 
+              {/* Visual Side — Interactive Bento */}
+              <div className="lg:w-1/2 w-full">
+                 <motion.div 
+                   initial={{ opacity: 0, scale: 0.9 }}
+                   whileInView={{ opacity: 1, scale: 1 }}
+                   viewport={{ once: true }}
+                   className="relative"
+                 >
+                    <div className="grid grid-cols-2 gap-4">
+                       <div className="bento-card p-6 aspect-square flex flex-col justify-between">
+                          <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center">
+                             <Brain className="w-6 h-6 text-blue-500" />
+                          </div>
+                          <div>
+                             <div className="text-xl font-bold text-slate-900 mb-1">98%</div>
+                             <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Context Accuracy</div>
+                          </div>
+                       </div>
+                       <div className="bento-card-featured p-6 flex flex-col justify-center items-center text-center bg-blue-600 border-none">
+                          <div className="relative mb-4">
+                             <div className="absolute inset-0 bg-white/20 blur-xl rounded-full animate-pulse" />
+                             <Layers className="w-16 h-16 text-white relative z-10" />
+                          </div>
+                          <div className="text-sm font-bold text-white">Unified Stack</div>
+                       </div>
+                       <div className="bento-card p-6 col-span-2 flex items-center gap-6">
+                          <div className="flex -space-x-3">
+                             {[1, 2, 3, 4].map(i => (
+                                <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-sand-200 overflow-hidden shadow-sm">
+                                   <div className="w-full h-full bg-gradient-to-br from-sand-300 to-sand-400" />
+                                </div>
+                             ))}
+                             <div className="w-10 h-10 rounded-full border-2 border-white bg-blue-600 flex items-center justify-center text-[10px] text-white font-bold shadow-sm">
+                                +10k
+                             </div>
+                          </div>
+                          <div>
+                             <div className="text-xs font-bold text-warmSlate-900">Trusted by Professionals</div>
+                             <div className="text-[10px] text-warmSlate-500">Active users accelerating their output</div>
+                          </div>
+                       </div>
+                    </div>
+                 </motion.div>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* ═══════════════════════════════════════════════════════════════════════
-            FOOTER SECTIONS
-        ═══════════════════════════════════════════════════════════════════════ */}
-
-        {/* Security Banner */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="relative rounded-[2rem] overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-blue-500/8 via-purple-500/8 to-orange-500/8 pointer-events-none" />
-            <div className="absolute inset-[1px] bg-[#0a0a0f]/95 rounded-[2rem] pointer-events-none" />
-
-            <div className="relative p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8">
-              <div className="flex items-center gap-6">
+        {/* 2. CLICK4AI */}
+        <div id="click4ai" className="relative py-32 scroll-mt-20">
+          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+            <div className="flex flex-col lg:flex-row-reverse gap-16 items-center">
+              {/* Content Side */}
+              <div className="lg:w-1/2">
                 <motion.div
-                  animate={{ rotate: [0, 5, 0] }}
-                  transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                  className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 flex items-center justify-center shrink-0"
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true }}
+                  variants={stagger}
                 >
-                  <Shield className="w-8 h-8 text-blue-400" />
+                  <motion.div variants={fadeUp} className="mb-6">
+                    <span className="badge border-cyan-100 bg-cyan-50 text-cyan-600">
+                      <Zap className="w-3.5 h-3.5 fill-cyan-400 text-cyan-400" />
+                      Learning Ecosystem
+                    </span>
+                  </motion.div>
+
+                  <motion.h2 variants={fadeUp} className="heading-section text-slate-900 mb-6">
+                    <span className="block opacity-70 text-2xl font-medium mb-1">Click4AI</span>
+                    <span className="whitespace-nowrap">Master AI Through <span className="text-cyan-600">Execution</span></span>
+                  </motion.h2>
+
+                  <motion.p variants={fadeUp} className="body-large text-warmSlate-600 mb-10 max-w-xl">
+                    Bridge the gap between theoretical AI and real-world implementation. 
+                    Click4AI provides an immersive coding environment with hundreds of 
+                    specialized challenges across ML, DL, and GenAI.
+                  </motion.p>
+
+                  <div className="flex flex-wrap gap-3 mb-10">
+                     {[
+                       { icon: Code, label: '500+ Problems' },
+                       { icon: GraduationCap, label: '6 Mastery Tracks' },
+                       { icon: Play, label: 'Live IDE' },
+                       { icon: Trophy, label: 'Gamified Growth' },
+                     ].map((f, i) => (
+                        <motion.span 
+                          key={i} 
+                          variants={fadeUp}
+                          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-xs text-slate-700 font-bold uppercase tracking-wide shadow-sm hover:border-cyan-300 transition-colors"
+                        >
+                          <f.icon className="w-3.5 h-3.5 text-cyan-500" />
+                          {f.label}
+                        </motion.span>
+                     ))}
+                  </div>
+
+                  <motion.div variants={fadeUp}>
+                    <a
+                      href="https://click4ai.perfionixai.com/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary bg-cyan-600 hover:bg-cyan-700 shadow-cyan-600/20"
+                    >
+                      Start Learning
+                      <Rocket className="w-4 h-4" />
+                    </a>
+                  </motion.div>
                 </motion.div>
-                <div>
-                  <h3 className="text-2xl font-bold text-white mb-1">Privacy-First Architecture</h3>
-                  <p className="text-slate-400">All data processed locally. Zero cloud dependency.</p>
-                </div>
               </div>
 
-              <div className="flex flex-wrap justify-center md:justify-end gap-3">
-                <span className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-medium text-sm flex items-center gap-2 hover:bg-white/8 transition-colors">
-                  <Lock className="w-4 h-4 text-blue-400" />
-                  End-to-End Encrypted
-                </span>
-                <span className="px-5 py-3 rounded-xl bg-white/5 border border-white/10 text-white font-medium text-sm flex items-center gap-2 hover:bg-white/8 transition-colors">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                  No Data Collection
-                </span>
+              {/* Visual Side — IDE Mockup */}
+              <div className="lg:w-1/2 w-full">
+                 <motion.div 
+                   initial={{ opacity: 0, x: -40 }}
+                   whileInView={{ opacity: 1, x: 0 }}
+                   viewport={{ once: true }}
+                   className="relative p-2 rounded-none bg-warmSlate-900 shadow-2xl overflow-hidden"
+                 >
+                    {/* IDE Header */}
+                    <div className="flex items-center gap-2 px-4 py-3 bg-warmSlate-800 border-b border-warmSlate-700">
+                       <div className="flex gap-1.5">
+                          <div className="w-2.5 h-2.5 rounded-full bg-red-500/80" />
+                          <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/80" />
+                          <div className="w-2.5 h-2.5 rounded-full bg-green-500/80" />
+                       </div>
+                       <div className="ml-4 text-[10px] text-warmSlate-400 font-mono">train_model.py</div>
+                    </div>
+                    {/* IDE Content */}
+                    <div className="p-6 font-mono text-[12px] leading-relaxed text-warmSlate-300 min-h-[240px]">
+                       <div className="flex gap-4">
+                          <span className="text-warmSlate-600">01</span>
+                          <span><span className="text-secondary-400">import</span> tensorflow <span className="text-secondary-400">as</span> tf</span>
+                       </div>
+                       <div className="flex gap-4">
+                          <span className="text-warmSlate-600">02</span>
+                          <span><span className="text-secondary-400">from</span> click4ai <span className="text-secondary-400">import</span> Trainer</span>
+                       </div>
+                       <div className="flex gap-4">
+                          <span className="text-warmSlate-600">03</span>
+                          <span className="text-warmSlate-500"># Initializing AI Learning Agent</span>
+                       </div>
+                       <div className="flex gap-4">
+                          <span className="text-warmSlate-600">04</span>
+                          <span>agent = Trainer(track=<span className="text-emerald-400">"NLP_DeepDive"</span>)</span>
+                       </div>
+                       <div className="flex gap-4">
+                          <span className="text-warmSlate-600">05</span>
+                          <span>agent.solve(challenge_id=<span className="text-orange-400">542</span>)</span>
+                       </div>
+                       <div className="flex gap-4 mt-4 opacity-50">
+                          <span className="text-warmSlate-600">06</span>
+                          <span className="animate-pulse">|</span>
+                       </div>
+                    </div>
+                    {/* Progress Bar */}
+                    <div className="absolute bottom-0 left-0 right-0 h-1 bg-warmSlate-800">
+                       <motion.div 
+                         initial={{ width: 0 }}
+                         whileInView={{ width: '75%' }}
+                         transition={{ duration: 2, delay: 0.5 }}
+                         className="h-full bg-secondary-500" 
+                       />
+                    </div>
+                 </motion.div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Coming Soon CTA */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center"
-          >
-            <div className="relative inline-block mb-8">
-              <motion.div
-                animate={{ scale: [1, 1.1, 1], opacity: [0.3, 0.6, 0.3] }}
-                transition={{ duration: 3, repeat: Infinity }}
-                className="absolute -inset-6 bg-gradient-to-r from-orange-500/25 via-rose-500/25 to-orange-500/25 rounded-full blur-2xl pointer-events-none"
-              />
-              <div className="relative w-24 h-24 rounded-3xl bg-gradient-to-br from-orange-500/20 to-rose-500/20 border border-orange-500/30 flex items-center justify-center">
-                <Layers className="w-12 h-12 text-orange-400" />
+        {/* 3 & 4. GRID: DOCNAVIGATOR + FRIDAY */}
+        <div className="py-32 scroll-mt-20">
+           <div className="max-w-7xl mx-auto px-6 lg:px-8">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                 
+                 {/* DocNavigator */}
+                 <motion.div 
+                    id="docnavigator"
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    className="group p-10 rounded-xl bg-white border border-sand-200 shadow-warm hover:shadow-warm-lg transition-all duration-500 flex flex-col justify-between relative overflow-hidden scroll-mt-20"
+                  >
+                    {/* Decorative Background */}
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-coral-50/30 rounded-full blur-3xl -translate-y-12 translate-x-12 group-hover:scale-150 transition-transform duration-700" />
+                    
+                    <div className="relative z-10">
+                        <div className="mb-6">
+                           <span className="badge bg-slate-50 text-slate-600 border-slate-100/50">
+                              <Sparkles className="w-3.5 h-3.5" />
+                              Knowledge RAG
+                           </span>
+                        </div>
+                        <h3 className="text-3xl font-bold text-slate-900 mb-4">
+                           Doc<span className="text-blue-500">Navigator</span>
+                        </h3>
+                        <p className="text-warmSlate-500 leading-relaxed mb-8">
+                           Instant intelligence for any documentation site. Transform static help pages 
+                           into dynamic conversation partners with source-linked accuracy.
+                        </p>
+                        
+                        <div className="flex flex-wrap gap-2 mb-8">
+                           {['Auto-Crawler', 'Vector Indexing', 'Multi-lingual', 'Source Verification'].map(tag => (
+                              <span key={tag} className="px-3 py-1 bg-sand-50 border border-sand-200 text-[10px] font-bold text-warmSlate-500 uppercase tracking-wider rounded-lg">
+                                 {tag}
+                              </span>
+                           ))}
+                        </div>
+                    </div>
+
+                    <div className="flex items-end justify-between relative z-10">
+                        <a 
+                           href="https://docnavigator.perfionixai.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           className="flex items-center gap-2 px-6 py-3 rounded-xl border border-sand-200 text-warmSlate-900 font-bold text-sm hover:bg-sand-50 transition-colors"
+                        >
+                           Try Navigator <ArrowRight className="w-4 h-4" />
+                        </a>
+                        <div className="w-10 h-10 rounded-xl bg-warmSlate-900 flex items-center justify-center">
+                           <Search className="w-5 h-5 text-white" />
+                        </div>
+                    </div>
+                  </motion.div>
+
+                 {/* Friday */}
+                 <motion.div 
+                    id="friday"
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: 0.1 }}
+                    className="group p-10 rounded-xl bg-[#131314] text-white shadow-2xl flex flex-col justify-between relative overflow-hidden scroll-mt-20"
+                  >
+                    {/* Dark Mode Decor */}
+                    <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 rounded-full blur-[100px] -translate-x-1/2 translate-y-1/2 group-hover:bg-blue-500/20 transition-all duration-700" />
+                    
+                    <div className="relative z-10">
+                        <div className="mb-6">
+                           <span className="badge bg-slate-800 text-blue-400 border-slate-700">
+                              <Mic className="w-3.5 h-3.5" />
+                              Voice Core
+                           </span>
+                        </div>
+                        <h3 className="text-3xl font-bold text-white mb-4">
+                           Friday <span className="text-blue-400 opacity-60">AI</span>
+                        </h3>
+                        <p className="text-warmSlate-400 leading-relaxed mb-8">
+                           Your multilingual voice companion. Bridging the gap between JARVIS-level 
+                           intuition and Hindi-first accessibility for a seamless hands-free experience.
+                        </p>
+                        
+                        <div className="flex flex-wrap gap-2 mb-8">
+                           {['Hindi', 'English', 'Regional'].map(tag => (
+                              <span key={tag} className="px-3 py-1 bg-warmSlate-800/50 border border-warmSlate-700 text-[10px] font-bold text-warmSlate-300 uppercase tracking-wider rounded-lg">
+                                 <Languages className="w-3 h-3 inline-block mr-1 opacity-50" />
+                                 {tag}
+                              </span>
+                           ))}
+                        </div>
+                    </div>
+
+                    <div className="relative z-10">
+                        <a 
+                           href="https://voicebot.perfionixai.com/"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-white text-dark-900 font-bold text-sm hover:bg-coral-50 hover:text-coral-600 transition-all duration-300 shadow-lg"
+                        >
+                           Talk to Friday <Mic className="w-4 h-4" />
+                        </a>
+                    </div>
+                  </motion.div>
+
               </div>
-            </div>
-
-            <h3 className="text-4xl md:text-6xl font-bold text-white mb-6 tracking-tight">
-              More <span className="bg-gradient-to-r from-orange-400 to-rose-400 bg-clip-text text-transparent">Products</span> Coming
-            </h3>
-            <p className="text-xl text-slate-400 mb-12 max-w-2xl mx-auto leading-relaxed">
-              We&apos;re building the next generation of AI tools. Partner with us to bring your ideas to life.
-            </p>
-
-            <Link
-              href="/collaboration"
-              className="group inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl font-semibold text-white bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400 transition-all duration-300 shadow-xl shadow-orange-500/25 hover:-translate-y-1 w-full sm:w-auto"
-            >
-              Partner With Us
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </motion.div>
+           </div>
         </div>
+
+        {/* 5. RENEWFORECAST */}
+        <div id="renewforecast" className="relative py-32 scroll-mt-20">
+           <div className="max-w-7xl mx-auto px-6 lg:px-8">
+              <motion.div 
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="relative rounded-xl overflow-hidden bg-white border border-slate-200 shadow-xl shadow-blue-500/5"
+              >
+                 <div className="absolute top-0 right-0 w-1/3 h-full bg-slate-50/50 -skew-x-12 translate-x-1/2" />
+                 
+                 <div className="relative p-8 md:p-16 flex flex-col lg:flex-row gap-12 items-center">
+                    <div className="lg:w-3/5">
+                        <div className="badge border-blue-100 bg-blue-50 text-blue-600 mb-8">
+                           <Sun className="w-3.5 h-3.5" />
+                           Sustainability AI
+                        </div>
+                        <h2 className="heading-section text-slate-900 mb-6">
+                           Renew<span className="text-blue-500">Forecast</span>
+                        </h2>
+                       <p className="body-large text-warmSlate-600 mb-10">
+                          The predictive engine for the green energy revolution. 
+                          Using deep learning and satellite weather telemetry to 
+                          optimize solar and wind plant yields with 99% precision.
+                       </p>
+                                              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-10">
+                           <AnimatedStat value="99%" label="Accuracy" color="#2563eb" />
+                           <AnimatedStat value="50+" label="Plants" color="#0891b2" />
+                           <AnimatedStat value="24/7" label="Uptime" color="#0284c7" />
+                           <AnimatedStat value="1M+" label="Forecasts" color="#475569" />
+                        </div>
+
+                       <a
+                          href="http://renewforecast.perfionixai.com"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="btn-primary bg-blue-600 hover:bg-blue-700 shadow-blue-600/20 border-none"
+                       >
+                          Open Dashboard
+                          <LineChart className="w-4 h-4" />
+                       </a>
+                    </div>
+
+                    <div className="lg:w-2/5 flex flex-col gap-4 w-full">
+                        <div className="p-6 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                           <div className="flex items-center gap-4">
+                              <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-sm">
+                                 <Sun className="w-6 h-6 text-cyan-500" />
+                              </div>
+                              <div>
+                                 <div className="text-sm font-bold text-slate-900">Solar Yield</div>
+                                 <div className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Projected +14%</div>
+                              </div>
+                           </div>
+                           <div className="w-16 h-8 bg-blue-500/10 rounded-lg flex items-center justify-center">
+                              <TrendingUp className="w-4 h-4 text-blue-600" />
+                           </div>
+                        </div>
+                        <div className="p-6 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between">
+                           <div className="flex items-center gap-4">
+                              <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-sm">
+                                 <Wind className="w-6 h-6 text-blue-500" />
+                              </div>
+                              <div>
+                                 <div className="text-sm font-bold text-slate-900">Wind Velocity</div>
+                                 <div className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Stable 18km/h</div>
+                              </div>
+                           </div>
+                           <div className="w-16 h-8 bg-blue-500/10 rounded-lg flex items-center justify-center">
+                              <TrendingUp className="w-4 h-4 text-blue-600" />
+                           </div>
+                        </div>
+                     </div>
+                 </div>
+              </motion.div>
+           </div>
+        </div>
+
+        {/* SECURITY BANNER */}
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+           <motion.div 
+             initial={{ opacity: 0, scale: 0.95 }}
+             whileInView={{ opacity: 1, scale: 1 }}
+             viewport={{ once: true }}
+             className="relative rounded-xl bg-slate-50 p-8 md:p-12 overflow-hidden border border-slate-200"
+           >
+              <div className="absolute top-0 right-0 p-8 opacity-[0.03]">
+                 <Shield className="w-64 h-64" />
+              </div>
+              <div className="relative flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+                 <div className="flex flex-col md:flex-row items-center gap-6">
+                    <div className="w-16 h-16 rounded-2xl bg-white border border-slate-200 flex items-center justify-center shadow-sm text-blue-500">
+                       <ShieldCheck className="w-8 h-8" />
+                    </div>
+                    <div>
+                       <h3 className="text-2xl font-bold text-slate-900 mb-1">Privacy-First Architecture</h3>
+                       <p className="text-slate-500">Local processing. End-to-end encryption. No data collection.</p>
+                    </div>
+                 </div>
+                 <div className="flex gap-4">
+                    <span className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-[10px] font-bold text-slate-600 uppercase tracking-widest shadow-sm">
+                       <Lock className="w-3.5 h-3.5 text-blue-500" />
+                       Encrypted
+                    </span>
+                    <span className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 text-[10px] font-bold text-slate-600 uppercase tracking-widest shadow-sm">
+                       <Globe className="w-3.5 h-3.5 text-cyan-500" />
+                       ISO Certified
+                    </span>
+                 </div>
+              </div>
+           </motion.div>
+        </div>
+
+        {/* COMING SOON CTA */}
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 pb-32 pt-16">
+           <motion.div 
+             initial={{ opacity: 0, y: 30 }}
+             whileInView={{ opacity: 1, y: 0 }}
+             viewport={{ once: true }}
+             className="text-center"
+           >
+              <div className="inline-flex items-center justify-center w-20 h-20 rounded-xl bg-blue-50 border border-blue-100 text-blue-500 mb-10 shadow-lg">
+                 <Layers className="w-10 h-10" />
+              </div>
+              <h3 className="heading-section text-slate-900 mb-6">
+                 Innovating the <span className="text-blue-500">Unseen</span>
+              </h3>
+              <p className="body-large text-warmSlate-600 mb-12 max-w-2xl mx-auto">
+                 Our labs are currently engineering three more products targeted at FinTech 
+                 and Autonomous Agents. Partner with us to shape the future.
+              </p>
+              <Link
+                href="/collaboration"
+                className="btn-primary bg-gradient-to-r from-blue-600 to-blue-800 border-none"
+              >
+                 Partner With Us
+                 <ArrowRight className="w-5 h-5" />
+              </Link>
+           </motion.div>
+        </div>
+
       </div>
     </section>
   )

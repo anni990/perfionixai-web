@@ -2,83 +2,63 @@
 
 import { motion } from 'framer-motion'
 import { ArrowDown, Code, Sparkles, Mic, Sun, Layers } from 'lucide-react'
-import { useCallback, useState } from 'react'
+import { useCallback } from 'react'
 
 const products = [
-  { name: 'Laplacian', id: 'laplacian', icon: Layers, color: '#3b82f6', gradient: 'from-blue-500 to-indigo-600' },
-
-  { name: 'Click4AI', id: 'click4ai', icon: Code, color: '#8b5cf6', gradient: 'from-violet-500 to-purple-600' },
-  { name: 'DocNavigator', id: 'docnavigator', icon: Sparkles, color: '#10b981', gradient: 'from-emerald-500 to-cyan-600' },
-  { name: 'Friday', id: 'friday', icon: Mic, color: '#f97316', gradient: 'from-orange-500 to-red-600' },
-  { name: 'RenewForecast', id: 'renewforecast', icon: Sun, color: '#22c55e', gradient: 'from-green-500 to-teal-600' },
+  { name: 'Laplacian', id: 'laplacian', icon: Layers, color: '#0047ab' },
+  { name: 'Click4AI', id: 'click4ai', icon: Code, color: '#00bcd4' },
+  { name: 'DocNavigator', id: 'docnavigator', icon: Sparkles, color: '#64748b' },
+  { name: 'Friday', id: 'friday', icon: Mic, color: '#0047ab' },
+  { name: 'RenewForecast', id: 'renewforecast', icon: Sun, color: '#00bcd4' },
 ]
-
-// Particle dot component — CSS only, reduced count
-const ParticleDots = () => {
-  const [particles] = useState(() =>
-    Array.from({ length: 15 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      size: Math.random() * 3 + 1,
-      duration: Math.random() * 4 + 4,
-      delay: Math.random() * 3,
-      opacity: Math.random() * 0.3 + 0.1,
-    }))
-  )
-
-  return (
-    <div className="absolute inset-0 overflow-hidden">
-      {particles.map((p) => (
-        <div
-          key={p.id}
-          className="absolute rounded-full bg-white"
-          style={{
-            left: `${p.x}%`,
-            top: `${p.y}%`,
-            width: p.size,
-            height: p.size,
-            opacity: p.opacity,
-            animation: `pulseSoft ${p.duration}s ${p.delay}s ease-in-out infinite`,
-          }}
-        />
-      ))}
-    </div>
-  )
-}
 
 const ProductsHero = () => {
   const scrollToProduct = useCallback((id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    const el = document.getElementById(id)
+    if (el) {
+      const offset = 80
+      const bodyRect = document.body.getBoundingClientRect().top
+      const elementRect = el.getBoundingClientRect().top
+      const elementPosition = elementRect - bodyRect
+      const offsetPosition = elementPosition - offset
+
+      window.scrollTo({
+        top: offsetPosition,
+        behavior: 'smooth'
+      })
+    }
   }, [])
 
   return (
-    <section className="relative min-h-[85vh] flex items-center justify-center bg-slate-50 pt-20 overflow-hidden">
-      {/* Home Page Style Background */}
-      <div className="absolute inset-0">
-        {/* Grid Pattern */}
-        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:80px_80px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
-
-        {/* Floating Orbs — CSS only */}
-        <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-gradient-to-br from-indigo-400/20 to-violet-400/10 rounded-full blur-[120px] animate-float-slow" />
-        <div className="absolute bottom-[20%] right-[10%] w-[600px] h-[600px] bg-gradient-to-br from-blue-400/20 to-sky-400/10 rounded-full blur-[140px] animate-float" />
+    <section className="relative min-h-[90vh] flex items-center justify-center bg-slate-50 pt-24 overflow-hidden">
+      {/* Premium Background Architecture */}
+      <div className="absolute inset-0 z-0">
+        {/* Subtle Grid Pattern */}
+        <div className="absolute inset-0 grid-pattern opacity-[0.4]" />
+        
+        {/* Animated Background Elements */}
+        <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-blue-100/30 rounded-full blur-[120px] animate-float-slow" />
+        <div className="absolute bottom-[10%] right-[-5%] w-[50%] h-[50%] bg-cyan-100/20 rounded-full blur-[140px] animate-float" />
+        
+        {/* Center Glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[40%] bg-white/40 rounded-full blur-[100px]" />
       </div>
 
-      {/* Main Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 text-center">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 text-center">
         {/* Top Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
+          className="mb-10"
         >
-          <div className="relative inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-white border border-slate-200 shadow-sm">
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
-              <span className="text-sm text-indigo-600 font-bold tracking-wide uppercase">Innovation Hub</span>
-            </div>
-            <div className="w-px h-4 bg-slate-200" />
-            <span className="text-sm text-slate-500 font-medium">5 AI Products Available</span>
+          <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm">
+            <span className="flex h-2 w-2 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+            </span>
+            <span className="text-[11px] text-blue-600 font-bold tracking-[0.15em] uppercase">The Product Suite</span>
+            <div className="w-1 h-1 rounded-full bg-slate-300 mx-1" />
+            <span className="text-[11px] text-slate-500 font-bold uppercase">v2.0 Update</span>
           </div>
         </motion.div>
 
@@ -86,13 +66,13 @@ const ProductsHero = () => {
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mb-6"
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-8"
         >
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-extrabold text-slate-900 leading-[0.9] tracking-tight">
-            <span className="block">Next-Gen</span>
-            <span className="block mt-2 bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-800 bg-clip-text text-transparent">
-                AI Products
+          <h1 className="heading-hero text-warmSlate-900 mb-4">
+            <span className="block opacity-90">Intelligent Solutions</span>
+            <span className="gradient-primary-text block mt-1">
+              For Every Frontier
             </span>
           </h1>
         </motion.div>
@@ -101,39 +81,43 @@ const ProductsHero = () => {
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-12 leading-relaxed font-medium"
+          transition={{ duration: 0.6, delay: 0.2 }}
+          className="body-large max-w-2xl mx-auto mb-14 text-warmSlate-600"
         >
-          Intelligent solutions engineered for productivity, documentation, voice AI, renewable energy forecasting, and financial technology.
+          Engineered at the intersection of human intuition and artificial intelligence. 
+          Our suite empowers developers, businesses, and researchers to transcend limits.
         </motion.p>
 
-        {/* Product Icon Strip - Home Style Cards */}
+        {/* Product Navigation Grid */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="flex items-center justify-start sm:justify-center gap-3 sm:gap-4 mb-16 px-2 overflow-x-auto pb-2 scrollbar-hide"
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-5 mb-20"
         >
           {products.map((product, index) => (
             <motion.button
               key={product.id}
-              initial={{ opacity: 0, scale: 0.8, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ delay: 0.5 + index * 0.1 }}
-              whileHover={{ scale: 1.05, y: -4 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ y: -8, transition: { duration: 0.3 } }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => scrollToProduct(product.id)}
-              className="group relative flex-shrink-0 flex flex-col items-center gap-2.5 w-[100px] sm:w-[110px] py-4 rounded-2xl bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all duration-300 cursor-pointer"
+              className="group relative flex flex-col items-center gap-4 p-6 rounded-xl bg-white border border-sand-200 shadow-soft-lg hover:shadow-warm-lg hover:border-coral-200/50 transition-all duration-300"
             >
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center border transition-colors"
-                style={{ backgroundColor: product.color + '10', borderColor: product.color + '20' }}
+                className="w-12 h-12 rounded-lg flex items-center justify-center bg-slate-50 border border-slate-100 group-hover:bg-blue-50 group-hover:border-blue-100 transition-colors duration-300 shadow-inner"
               >
-                <product.icon className="w-5 h-5" style={{ color: product.color }} />
+                <product.icon className="w-6 h-6 text-slate-400 group-hover:text-blue-500 transition-colors duration-300" />
               </div>
-              <span className="text-xs sm:text-sm font-bold text-slate-600 group-hover:text-slate-900 transition-colors whitespace-nowrap">
-                {product.name}
-              </span>
+              <div className="text-center">
+                <span className="block text-xs font-bold text-warmSlate-900 group-hover:text-coral-600 transition-colors uppercase tracking-wider">
+                  {product.name}
+                </span>
+              </div>
+              
+              {/* Subtle Indicator */}
+              <div className="absolute bottom-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                 <ArrowDown className="w-3 h-3 text-coral-300" />
+              </div>
             </motion.button>
           ))}
         </motion.div>
@@ -142,22 +126,40 @@ const ProductsHero = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
-          className="flex flex-col items-center gap-3"
+          transition={{ delay: 1.2 }}
+          className="flex flex-col items-center gap-4 cursor-pointer group"
+          onClick={() => scrollToProduct('laplacian')}
         >
-          <span className="text-slate-400 text-sm font-bold tracking-wide uppercase">Explore Products</span>
+          <span className="text-[10px] text-slate-400 font-bold tracking-[0.2em] uppercase group-hover:text-blue-500 transition-colors">Discover the Suite</span>
           <motion.div
             animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-10 h-10 rounded-full border border-slate-200 flex items-center justify-center bg-white shadow-sm"
+            transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+            className="w-10 h-16 rounded-full border-2 border-slate-200 flex items-start justify-center p-2 group-hover:border-blue-200 transition-colors"
           >
-            <ArrowDown className="w-5 h-5 text-slate-400" />
+            <div className="w-1.5 h-3 bg-slate-300 rounded-full group-hover:bg-blue-400 transition-colors" />
           </motion.div>
         </motion.div>
       </div>
 
+      {/* Decorative Side Elements */}
+      <div className="absolute left-10 top-1/2 -translate-y-1/2 hidden xl:block">
+        <div className="flex flex-col gap-12">
+          {[1, 2, 3].map(i => (
+            <div key={i} className="w-px h-16 bg-gradient-to-b from-transparent via-sand-300 to-transparent" />
+          ))}
+        </div>
+      </div>
+      
+      <div className="absolute right-10 top-1/2 -translate-y-1/2 hidden xl:block">
+        <div className="flex flex-col gap-12">
+          {[1, 2, 3].map(i => (
+            <div key={i} className="w-px h-16 bg-gradient-to-b from-transparent via-sand-300 to-transparent" />
+          ))}
+        </div>
+      </div>
+
       {/* Bottom Gradient Fade */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-white to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-white via-white/80 to-transparent z-10" />
     </section>
   )
 }

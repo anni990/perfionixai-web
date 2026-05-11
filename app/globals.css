@@ -452,6 +452,14 @@
     text-wrap: balance;
   }
 
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
   .animate-in {
     animation: animate-in 0.5s ease-out forwards;
   }

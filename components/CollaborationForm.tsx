@@ -1,8 +1,27 @@
 'use client'
 
 import { useState } from 'react'
-import { motion } from 'framer-motion'
-import { Send, Paperclip, X, User, Building2, Mail, Phone, Globe, FileText, Target, Clock, Sparkles, ArrowRight } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { 
+  Send, 
+  Paperclip, 
+  X, 
+  User, 
+  Building2, 
+  Mail, 
+  Phone, 
+  Globe, 
+  FileText, 
+  Target, 
+  Clock, 
+  Sparkles, 
+  ArrowRight,
+  CheckCircle2,
+  ChevronRight,
+  Cpu,
+  Network,
+  Zap
+} from 'lucide-react'
 
 const collaborationOptions = [
   { id: 'ai-consulting', label: 'AI Consulting' },
@@ -118,259 +137,242 @@ const CollaborationForm = () => {
   }
 
   const inputClass =
-    'w-full px-4 py-3.5 bg-white/[0.03] border border-white/[0.08] rounded-xl text-white placeholder-slate-600 focus:outline-none focus:border-orange-500/50 focus:bg-white/[0.05] transition-all duration-300'
-  const inputWithIconClass = `${inputClass} pl-11`
-  const labelClass = 'block text-sm font-medium text-slate-400 mb-2'
+    'w-full px-5 py-4 bg-white border border-slate-200 text-slate-900 placeholder-slate-400 focus:outline-none focus:border-blue-600 focus:ring-0 transition-all duration-300 font-serif'
+  const labelClass = 'block text-xs font-bold text-slate-400 mb-2 uppercase tracking-widest'
 
   return (
-    <section id="collaborate-form" className="relative py-24 bg-[#050507] overflow-hidden">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-b from-orange-500/[0.04] to-transparent rounded-full blur-[100px]" />
+    <section id="collaborate-form" className="relative py-32 bg-white overflow-hidden">
+      {/* Premium Industrial Background */}
+      <div className="absolute inset-0 z-0">
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.03)_1px,transparent_1px)] bg-[size:100px_100px]" />
+        <div className="absolute inset-0 bg-[linear-gradient(rgba(0,0,0,0.01)_1px,transparent_1px),linear-gradient(90deg,rgba(0,0,0,0.01)_1px,transparent_1px)] bg-[size:20px_20px]" />
+        
+        {/* Coordinate Markers */}
+        <div className="absolute top-10 left-10 text-[10px] text-slate-300 font-mono rotate-90 origin-left tracking-widest uppercase opacity-30">
+          PROJECT // COLLABORATION // INITIATION
+        </div>
       </div>
 
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-orange-500/10 border border-orange-500/20 mb-6">
-            <Sparkles className="w-4 h-4 text-orange-400" />
-            <span className="text-sm font-medium text-orange-300">Get Started</span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
-            Tell Us About Your{' '}
-            <span className="bg-gradient-to-r from-orange-400 to-rose-400 bg-clip-text text-transparent">Project</span>
-          </h2>
-          <p className="text-slate-400 max-w-xl mx-auto">
-            Fill out the form below and our team will get back to you within 48 hours
-          </p>
-        </motion.div>
-
-        {/* Form */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-        >
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {/* Contact Info Section */}
-            <div className="rounded-[24px] bg-gradient-to-br from-slate-900/90 to-slate-800/50 border border-white/[0.06] p-6 md:p-8">
-              <div className="flex items-center gap-3 mb-7">
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center"
-                  style={{ backgroundColor: '#f9731615', border: '1px solid #f9731625' }}
-                >
-                  <User className="w-5 h-5 text-orange-400" />
-                </div>
-                <h3 className="text-lg font-bold text-white">Contact Information</h3>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div>
-                  <label className={labelClass}>Full Name *</label>
-                  <div className="relative">
-                    <input name="fullName" value={formData.fullName} onChange={handleChange} required placeholder="Your name" className={inputWithIconClass} />
-                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
-                  </div>
-                </div>
-
-                <div>
-                  <label className={labelClass}>Company *</label>
-                  <div className="relative">
-                    <input name="companyName" value={formData.companyName} onChange={handleChange} required placeholder="Your company" className={inputWithIconClass} />
-                    <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
-                  </div>
-                </div>
-
-                <div>
-                  <label className={labelClass}>Role *</label>
-                  <input name="role" value={formData.role} onChange={handleChange} required placeholder="CEO, CTO, Product Manager..." className={inputClass} />
-                </div>
-
-                <div>
-                  <label className={labelClass}>Email *</label>
-                  <div className="relative">
-                    <input type="email" name="email" value={formData.email} onChange={handleChange} required placeholder="you@company.com" className={inputWithIconClass} />
-                    <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
-                  </div>
-                </div>
-
-                <div>
-                  <label className={labelClass}>Phone *</label>
-                  <div className="relative">
-                    <input name="phone" value={formData.phone} onChange={handleChange} required placeholder="+91 1234567890" className={inputWithIconClass} />
-                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
-                  </div>
-                </div>
-
-                <div>
-                  <label className={labelClass}>Website / LinkedIn</label>
-                  <div className="relative">
-                    <input name="website" value={formData.website} onChange={handleChange} placeholder="https://..." className={inputWithIconClass} />
-                    <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
-                  </div>
-                </div>
-              </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 gap-16 items-start">
+          
+          {/* Left Panel: Strategic Information */}
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="lg:col-span-5 sticky top-32"
+          >
+            <div className="border-l-4 border-blue-600 pl-8 mb-12">
+              <h2 className="text-5xl md:text-6xl font-serif text-slate-900 mb-6 tracking-tight leading-[1.1]">
+                Let&apos;s Architect the
+                <br />
+                <span className="text-blue-600 italic">Future</span> Together
+              </h2>
+              <p className="text-xl text-slate-500 font-serif italic leading-relaxed">
+                We don&apos;t just build projects; we forge strategic technological alliances that redefine industry standards.
+              </p>
             </div>
 
-            {/* Collaboration Type */}
-            <div className="rounded-[24px] bg-gradient-to-br from-slate-900/90 to-slate-800/50 border border-white/[0.06] p-6 md:p-8">
-              <div className="flex items-center gap-3 mb-7">
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center"
-                  style={{ backgroundColor: '#f43f5e15', border: '1px solid #f43f5e25' }}
-                >
-                  <Target className="w-5 h-5 text-rose-400" />
-                </div>
-                <h3 className="text-lg font-bold text-white">Collaboration Type *</h3>
-              </div>
-
-              <div className="flex flex-wrap gap-3">
-                {collaborationOptions.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    onClick={() => handleCheckboxChange(option.id)}
-                    className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${
-                      formData.collaborationTypes.includes(option.id)
-                        ? 'bg-gradient-to-r from-orange-500 to-rose-500 text-white shadow-lg shadow-orange-500/20'
-                        : 'bg-white/[0.03] text-slate-400 border border-white/[0.08] hover:border-orange-500/30 hover:text-white'
-                    }`}
-                  >
-                    {option.label}
-                  </button>
-                ))}
-              </div>
-
-              {formData.collaborationTypes.includes('other') && (
-                <div className="mt-4">
-                  <input
-                    name="otherCollaboration"
-                    value={formData.otherCollaboration}
-                    onChange={handleChange}
-                    placeholder="Please specify..."
-                    className={inputClass}
-                  />
-                </div>
-              )}
-            </div>
-
-            {/* Project Details */}
-            <div className="rounded-[24px] bg-gradient-to-br from-slate-900/90 to-slate-800/50 border border-white/[0.06] p-6 md:p-8">
-              <div className="flex items-center gap-3 mb-7">
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center"
-                  style={{ backgroundColor: '#a855f715', border: '1px solid #a855f725' }}
-                >
-                  <FileText className="w-5 h-5 text-purple-400" />
-                </div>
-                <h3 className="text-lg font-bold text-white">Project Details</h3>
-              </div>
-
-              <div className="space-y-5">
-                <div>
-                  <label className={labelClass}>Describe your idea / proposal *</label>
-                  <textarea
-                    name="idea"
-                    value={formData.idea}
-                    onChange={handleChange}
-                    required
-                    rows={4}
-                    placeholder="Tell us about your vision and what you'd like to build together..."
-                    className={`${inputClass} resize-none`}
-                  />
-                </div>
-
-                <div>
-                  <label className={labelClass}>Objective of collaboration *</label>
-                  <textarea
-                    name="objective"
-                    value={formData.objective}
-                    onChange={handleChange}
-                    required
-                    rows={3}
-                    placeholder="What do you hope to achieve through this partnership?"
-                    className={`${inputClass} resize-none`}
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="space-y-10">
+              {[
+                { 
+                  icon: Cpu, 
+                  title: 'Custom AI Architectures', 
+                  desc: 'Tailored deep learning models designed for your specific enterprise constraints.' 
+                },
+                { 
+                  icon: Network, 
+                  title: 'Seamless Integration', 
+                  desc: 'Professional deployment of AI solutions into your existing technical ecosystem.' 
+                },
+                { 
+                  icon: Zap, 
+                  title: 'Accelerated R&D', 
+                  desc: 'Leverage our core research assets to bypass months of development time.' 
+                }
+              ].map((item, i) => (
+                <div key={i} className="flex gap-6 group">
+                  <div className="flex-shrink-0 w-12 h-12 bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-blue-600 group-hover:text-white transition-all duration-500">
+                    <item.icon className="w-6 h-6" />
+                  </div>
                   <div>
-                    <label className={labelClass}>Timeline</label>
-                    <div className="relative">
-                      <select
-                        name="timeline"
-                        value={formData.timeline}
-                        onChange={handleChange}
-                        className={`${inputWithIconClass} appearance-none cursor-pointer`}
-                      >
-                        <option value="" className="bg-[#0b0b10]">Select timeline</option>
-                        <option value="immediate" className="bg-[#0b0b10]">Immediate (1-2 weeks)</option>
-                        <option value="short" className="bg-[#0b0b10]">Short-term (1-3 months)</option>
-                        <option value="medium" className="bg-[#0b0b10]">Medium-term (3-6 months)</option>
-                        <option value="long" className="bg-[#0b0b10]">Long-term (6+ months)</option>
-                        <option value="flexible" className="bg-[#0b0b10]">Flexible</option>
-                      </select>
-                      <Clock className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-600" />
+                    <h4 className="text-lg font-bold text-slate-900 mb-1 font-serif uppercase tracking-tight">{item.title}</h4>
+                    <p className="text-slate-500 font-serif italic text-sm">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-16 pt-12 border-t border-slate-100">
+              <div className="flex items-center gap-4 text-slate-400 font-mono text-[10px] uppercase tracking-widest">
+                <span>Direct Access // </span>
+                <a href="mailto:partners@perfionix.ai" className="text-blue-600 hover:underline">partners@perfionix.ai</a>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Right Panel: The Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            className="lg:col-span-7"
+          >
+            <div className="bg-white border border-slate-100 shadow-[0_32px_64px_-16px_rgba(0,0,0,0.05)] p-10 md:p-14 relative">
+              <div className="mb-12">
+                <h3 className="text-3xl font-serif text-slate-900 mb-2">Initialize Your Project</h3>
+                <p className="text-slate-400 font-serif italic">Complete the technical brief below to begin our evaluation.</p>
+              </div>
+
+              <form onSubmit={handleSubmit} className="space-y-10">
+                {/* Section 1: Contact */}
+                <div className="space-y-6">
+                  <div className="flex items-center gap-4 mb-6">
+                    <span className="text-xs font-mono text-blue-600">01</span>
+                    <h4 className="text-sm font-bold text-slate-900 uppercase tracking-[0.2em]">Partner Intelligence</h4>
+                    <div className="flex-1 h-[1px] bg-slate-100" />
+                  </div>
+                  
+                  <div className="grid md:grid-cols-2 gap-6">
+                    <div>
+                      <label className={labelClass}>Full Name</label>
+                      <input name="fullName" value={formData.fullName} onChange={handleChange} required placeholder="Full Name" className={inputClass} />
+                    </div>
+                    <div>
+                      <label className={labelClass}>Company Entity</label>
+                      <input name="companyName" value={formData.companyName} onChange={handleChange} required placeholder="Company Name" className={inputClass} />
+                    </div>
+                    <div>
+                      <label className={labelClass}>Professional Role</label>
+                      <input name="role" value={formData.role} onChange={handleChange} required placeholder="Role" className={inputClass} />
+                    </div>
+                    <div>
+                      <label className={labelClass}>Enterprise Email</label>
+                      <input type="email" name="email" value={formData.email} onChange={handleChange} required placeholder="Email" className={inputClass} />
                     </div>
                   </div>
+                </div>
 
-                  <div>
-                    <label className={labelClass}>Attachment (Optional)</label>
-                    <input type="file" id="attachment" onChange={handleFileChange} accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg" className="hidden" />
-                    {!fileName ? (
-                      <label
-                        htmlFor="attachment"
-                        className="flex items-center justify-center gap-2 w-full px-4 py-3.5 bg-white/[0.03] border border-dashed border-white/[0.1] rounded-xl text-slate-500 hover:border-orange-500/40 hover:text-orange-400 transition-all duration-300 cursor-pointer"
+                {/* Section 2: Type */}
+                <div className="space-y-6">
+                  <div className="flex items-center gap-4 mb-6">
+                    <span className="text-xs font-mono text-blue-600">02</span>
+                    <h4 className="text-sm font-bold text-slate-900 uppercase tracking-[0.2em]">Strategic Focus</h4>
+                    <div className="flex-1 h-[1px] bg-slate-100" />
+                  </div>
+
+                  <div className="flex flex-wrap gap-3">
+                    {collaborationOptions.map((option) => (
+                      <button
+                        key={option.id}
+                        type="button"
+                        onClick={() => handleCheckboxChange(option.id)}
+                        className={`px-6 py-3 border text-xs font-bold uppercase tracking-widest transition-all duration-500 ${
+                          formData.collaborationTypes.includes(option.id)
+                            ? 'bg-blue-600 border-blue-600 text-white shadow-lg shadow-blue-600/20'
+                            : 'bg-white border-slate-200 text-slate-400 hover:border-blue-600 hover:text-blue-600'
+                        }`}
                       >
-                        <Paperclip className="w-4 h-4" />
-                        <span className="text-sm">Attach file (Max 10MB)</span>
-                      </label>
-                    ) : (
-                      <div className="flex items-center justify-between px-4 py-3.5 bg-orange-500/10 border border-orange-500/20 rounded-xl">
-                        <div className="flex items-center gap-2 text-orange-300 min-w-0">
-                          <Paperclip className="w-4 h-4 flex-shrink-0" />
-                          <span className="text-sm truncate">{fileName}</span>
-                        </div>
-                        <button type="button" onClick={removeFile} className="p-1 hover:bg-red-500/20 rounded-lg transition">
-                          <X className="w-4 h-4 text-red-400" />
-                        </button>
-                      </div>
-                    )}
+                        {option.label}
+                      </button>
+                    ))}
                   </div>
                 </div>
-              </div>
-            </div>
 
-            {/* Status Messages */}
-            {status === 'error' && (
-              <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-xl text-red-300 text-sm">
-                {errorMessage}
-              </div>
-            )}
-            {status === 'success' && (
-              <div className="p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl text-emerald-300 text-sm">
-                Thank you! Your partnership request has been submitted. We&apos;ll be in touch within 48 hours.
-              </div>
-            )}
+                {/* Section 3: Project Details */}
+                <div className="space-y-6">
+                  <div className="flex items-center gap-4 mb-6">
+                    <span className="text-xs font-mono text-blue-600">03</span>
+                    <h4 className="text-sm font-bold text-slate-900 uppercase tracking-[0.2em]">Technical Brief</h4>
+                    <div className="flex-1 h-[1px] bg-slate-100" />
+                  </div>
 
-            {/* Submit */}
-            <div className="flex justify-center pt-2">
-              <button
-                type="submit"
-                disabled={status === 'loading'}
-                className="group relative inline-flex items-center gap-2 px-10 py-4 rounded-2xl font-semibold text-white bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400 transition-all duration-300 shadow-lg shadow-orange-500/25 hover:-translate-y-1 disabled:opacity-50 disabled:hover:translate-y-0"
-              >
-                {status === 'loading' ? 'Submitting...' : 'Submit Partnership Request'}
-                <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
+                  <div className="space-y-6">
+                    <div>
+                      <label className={labelClass}>Describe your vision</label>
+                      <textarea
+                        name="idea"
+                        value={formData.idea}
+                        onChange={handleChange}
+                        required
+                        rows={5}
+                        placeholder="Define the scope and core objectives of the proposed collaboration..."
+                        className={`${inputClass} resize-none`}
+                      />
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <label className={labelClass}>Deployment Timeline</label>
+                        <select
+                          name="timeline"
+                          value={formData.timeline}
+                          onChange={handleChange}
+                          className={`${inputClass} appearance-none cursor-pointer`}
+                        >
+                          <option value="">Select Priority</option>
+                          <option value="immediate">Immediate (1-2 weeks)</option>
+                          <option value="short">Short-term (1-3 months)</option>
+                          <option value="medium">Medium-term (3-6 months)</option>
+                          <option value="long">Long-term (6+ months)</option>
+                          <option value="flexible">Flexible</option>
+                        </select>
+                      </div>
+
+                      <div>
+                        <label className={labelClass}>Supporting Assets</label>
+                        <input type="file" id="attachment" onChange={handleFileChange} className="hidden" />
+                        {!fileName ? (
+                          <label
+                            htmlFor="attachment"
+                            className="flex items-center justify-between w-full px-5 py-4 border border-dashed border-slate-200 text-slate-400 hover:border-blue-600 hover:text-blue-600 transition-all duration-300 cursor-pointer"
+                          >
+                            <span className="text-sm font-serif italic">Attach Documentation</span>
+                            <Paperclip className="w-4 h-4" />
+                          </label>
+                        ) : (
+                          <div className="flex items-center justify-between px-5 py-4 bg-slate-50 border border-slate-100">
+                            <span className="text-sm font-bold text-blue-600 truncate">{fileName}</span>
+                            <button type="button" onClick={removeFile} className="text-red-500 hover:text-red-600 transition">
+                              <X className="w-4 h-4" />
+                            </button>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Status & Submit */}
+                <div className="pt-6">
+                  <AnimatePresence>
+                    {status === 'error' && (
+                      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6 p-4 bg-red-50 border-l-4 border-red-500 text-red-600 text-sm font-serif italic">
+                        {errorMessage}
+                      </motion.div>
+                    )}
+                    {status === 'success' && (
+                      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mb-6 p-4 bg-blue-50 border-l-4 border-blue-600 text-blue-600 text-sm font-serif italic">
+                        Technical brief submitted. Our strategic team will respond within 48 hours.
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  <button
+                    type="submit"
+                    disabled={status === 'loading'}
+                    className="group relative flex items-center justify-between w-full p-6 bg-slate-900 text-white font-serif text-lg hover:bg-blue-600 transition-all duration-500 shadow-xl"
+                  >
+                    <span>{status === 'loading' ? 'Processing Initiation...' : 'Initialize Strategic Partnership'}</span>
+                    <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
+                  </button>
+                </div>
+              </form>
             </div>
-          </form>
-        </motion.div>
+          </motion.div>
+
+        </div>
       </div>
     </section>
   )

@@ -202,9 +202,9 @@ const ProductsList = () => {
                               </span>
                            </motion.div>
 
-                           <motion.h2 variants={fadeUp} className="heading-section text-slate-900 mb-6">
-                              <span className="block opacity-70 text-2xl font-medium mb-1">Laplacian</span>
-                              <span className="whitespace-nowrap">The OS for <span className="text-blue-600">AI Productivity</span></span>
+                           <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
+                              <span className="block opacity-70 text-lg md:text-2xl font-medium mb-1">Laplacian</span>
+                              <span className="block">The OS for <span className="text-blue-600">AI Productivity</span></span>
                            </motion.h2>
 
                            <motion.p variants={fadeUp} className="body-large text-warmSlate-600 mb-10 max-w-xl">
@@ -256,8 +256,8 @@ const ProductsList = () => {
                            viewport={{ once: true }}
                            className="relative"
                         >
-                           <div className="grid grid-cols-2 gap-4">
-                              <div className="bento-card p-6 aspect-square flex flex-col justify-between">
+                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                              <div className="bento-card p-6 aspect-video sm:aspect-square flex flex-col justify-between">
                                  <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center">
                                     <Brain className="w-6 h-6 text-blue-500" />
                                  </div>
@@ -266,14 +266,14 @@ const ProductsList = () => {
                                     <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Context Accuracy</div>
                                  </div>
                               </div>
-                              <div className="p-6 flex flex-col justify-center items-center text-center bg-[#002b6b] border-none rounded-3xl shadow-xl hover:shadow-blue-900/20 transition-all duration-300">
+                              <div className="p-6 aspect-video sm:aspect-auto flex flex-col justify-center items-center text-center bg-[#002b6b] border-none rounded-3xl shadow-xl hover:shadow-blue-900/20 transition-all duration-300">
                                  <div className="relative mb-4">
                                     <div className="absolute inset-0 bg-blue-400/20 blur-xl rounded-full animate-pulse" />
                                     <Layers className="w-16 h-16 text-white relative z-10" />
                                  </div>
                                  <div className="text-sm font-bold text-white uppercase tracking-wider">Unified Stack</div>
                               </div>
-                              <div className="bento-card p-6 col-span-2 flex items-center gap-6">
+                              <div className="bento-card p-6 sm:col-span-2 flex flex-col sm:flex-row items-center gap-6">
                                  <div className="flex -space-x-3">
                                     {[1, 2, 3, 4].map(i => (
                                        <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-sand-200 overflow-hidden shadow-sm">
@@ -315,9 +315,9 @@ const ProductsList = () => {
                               </span>
                            </motion.div>
 
-                           <motion.h2 variants={fadeUp} className="heading-section text-slate-900 mb-6">
-                              <span className="block opacity-70 text-2xl font-medium mb-1">Click4AI</span>
-                              <span className="whitespace-nowrap">Master AI Through <span className="text-cyan-600">Execution</span></span>
+                           <motion.h2 variants={fadeUp} className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
+                              <span className="block opacity-70 text-lg md:text-2xl font-medium mb-1">Click4AI</span>
+                              <span className="block">Master AI Through <span className="text-cyan-600">Execution</span></span>
                            </motion.h2>
 
                            <motion.p variants={fadeUp} className="body-large text-warmSlate-600 mb-10 max-w-xl">
@@ -536,14 +536,14 @@ const ProductsList = () => {
                   >
                      <div className="absolute top-0 right-0 w-1/2 h-full bg-slate-50/50 -skew-x-12 translate-x-1/4" />
 
-                     <div className="relative p-12 md:p-24 flex flex-col lg:flex-row gap-20 items-center">
+                     <div className="relative p-8 md:p-24 flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
                         <div className="lg:w-3/5">
                            <div className="mb-10">
                               <div className="w-16 h-16 rounded-2xl bg-cyan-50 border border-cyan-100 flex items-center justify-center shadow-sm">
                                  <Sun className="w-8 h-8 text-cyan-600" />
                               </div>
                            </div>
-                           <h2 className="text-5xl font-bold text-slate-900 mb-8 tracking-tight">
+                           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-8 tracking-tight">
                               Renew<span className="text-cyan-600">Forecast</span>
                            </h2>
                            <p className="text-slate-500 text-xl leading-relaxed mb-12">
@@ -552,7 +552,7 @@ const ProductsList = () => {
                               optimize solar and wind plant yields with 99% precision.
                            </p>
 
-                           <div className="grid grid-cols-2 gap-6 mb-12">
+                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-12">
                               <div className="p-8 rounded-3xl bg-slate-50 border border-slate-100">
                                  <div className="text-4xl font-black text-slate-900 mb-2">99%</div>
                                  <div className="text-[10px] text-slate-400 font-black uppercase tracking-widest">Model Accuracy</div>

@@ -69,7 +69,7 @@ const ProductsHero = () => {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="mb-8"
         >
-          <h1 className="heading-hero text-warmSlate-900 mb-4">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-warmSlate-900 mb-4 tracking-tight leading-[1.1]">
             <span className="block opacity-90">Intelligent Solutions</span>
             <span className="gradient-primary-text block mt-1">
               For Every Frontier

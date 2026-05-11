@@ -293,7 +293,7 @@ const ChatWidget = () => {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="group fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-xl overflow-hidden shadow-lg shadow-blue-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl bg-blue-600 hover:bg-blue-500"
+        className="group fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 flex items-center justify-center w-14 h-14 rounded-xl overflow-hidden shadow-lg shadow-blue-500/25 transition-all duration-300 hover:scale-105 hover:shadow-xl bg-blue-600 hover:bg-blue-500"
         aria-label="Open Perfionix AI Assistant"
       >
         <Bot className="w-7 h-7 text-white" />
@@ -304,10 +304,10 @@ const ChatWidget = () => {
   return (
     <div
       ref={widgetRef}
-      className="fixed bottom-6 right-6 z-50 w-[420px] max-w-[95vw] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] overflow-hidden flex flex-col border border-slate-200/60 bg-white backdrop-blur-xl"
-      style={{ maxHeight: 'calc(100vh - 120px)' }}
+      className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-50 w-[calc(100vw-32px)] sm:w-[420px] rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.15)] overflow-hidden flex flex-col border border-slate-200/60 bg-white backdrop-blur-xl"
+      style={{ maxHeight: 'calc(100vh - 100px)' }}
     >
-      <div className="relative bg-white rounded-none overflow-hidden flex flex-col" style={{ maxHeight: 'calc(100vh - 100px)' }}>
+      <div className="relative bg-white flex flex-col h-full overflow-hidden">
         {/* Header */}
         <div className="bg-slate-50 border-b border-slate-200 px-5 py-3.5 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -350,7 +350,7 @@ const ChatWidget = () => {
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-white min-h-[300px] max-h-[400px]">
+        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-white">
           {messages.map((message, index) => (
             <div
               key={`${message.role}-${index}`}
@@ -398,10 +398,10 @@ const ChatWidget = () => {
           {/* Loading indicator (before streaming starts) */}
           {isLoading && !streamingContent && (
             <div className="flex gap-2.5">
-              <div className="flex-shrink-0 w-7 h-7 rounded-none bg-slate-100 flex items-center justify-center">
+              <div className="flex-shrink-0 w-7 h-7 rounded-lg bg-slate-100 flex items-center justify-center">
                 <Bot className="w-3.5 h-3.5 text-blue-600" />
               </div>
-              <div className="bg-slate-50 border border-slate-100 rounded-none px-3.5 py-2.5">
+              <div className="bg-slate-50 border border-slate-100 rounded-2xl rounded-tl-none px-3.5 py-2.5">
                 <div className="flex items-center gap-2">
                   <div className="flex gap-1">
                     <span className="w-1.5 h-1.5 bg-blue-400 rounded-none animate-bounce" />

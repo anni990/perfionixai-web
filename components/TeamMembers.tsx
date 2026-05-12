@@ -17,7 +17,7 @@ const TeamMembers = () => {
     },
     {
       name: 'Aniket Kumar Mishra',
-      role: 'Fullstack AI Developer',
+      role: 'COO & Fullstack AI Developer',
       expertise: 'End-to-end AI deployment, responsive interfaces, and full-stack technical orchestration.',
       image: '/aniket_profile_image_1.jpg',
       icon: Layers,
@@ -25,7 +25,7 @@ const TeamMembers = () => {
     },
     {
       name: 'Malay Jain',
-      role: 'Innovative Researcher',
+      role: 'CTO & Innovative Researcher',
       expertise: 'Deep learning research, exploratory AI models, and algorithmic experimentation.',
       image: '/Malay.jpg',
       icon: FlaskConical,

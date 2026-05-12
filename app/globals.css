@@ -246,6 +246,14 @@
     background: linear-gradient(135deg, #0047ab 0%, #00a9e0 100%);
   }
 
+  .font-serif-editorial {
+    font-family: var(--font-playfair), serif;
+  }
+
+  .font-cursive {
+    font-family: var(--font-dancing), cursive;
+  }
+
   .text-muted {
     @apply text-warmSlate-500;
   }

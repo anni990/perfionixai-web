@@ -254,39 +254,72 @@ const ProductsList = () => {
                            initial={{ opacity: 0, scale: 0.9 }}
                            whileInView={{ opacity: 1, scale: 1 }}
                            viewport={{ once: true }}
-                           className="relative"
+                           className="relative -mt-12"
                         >
-                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                              <div className="bento-card p-6 aspect-video sm:aspect-square flex flex-col justify-between">
-                                 <div className="w-12 h-12 rounded-2xl bg-blue-50 flex items-center justify-center">
-                                    <Brain className="w-6 h-6 text-blue-500" />
-                                 </div>
-                                 <div>
-                                    <div className="text-xl font-bold text-slate-900 mb-1">98%</div>
-                                    <div className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Context Accuracy</div>
-                                 </div>
-                              </div>
-                              <div className="p-6 aspect-video sm:aspect-auto flex flex-col justify-center items-center text-center bg-[#002b6b] border-none rounded-3xl shadow-xl hover:shadow-blue-900/20 transition-all duration-300">
-                                 <div className="relative mb-4">
-                                    <div className="absolute inset-0 bg-blue-400/20 blur-xl rounded-full animate-pulse" />
-                                    <Layers className="w-16 h-16 text-white relative z-10" />
-                                 </div>
-                                 <div className="text-sm font-bold text-white uppercase tracking-wider">Unified Stack</div>
-                              </div>
-                              <div className="bento-card p-6 sm:col-span-2 flex flex-col sm:flex-row items-center gap-6">
-                                 <div className="flex -space-x-3">
-                                    {[1, 2, 3, 4].map(i => (
-                                       <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-sand-200 overflow-hidden shadow-sm">
-                                          <div className="w-full h-full bg-gradient-to-br from-sand-300 to-sand-400" />
-                                       </div>
-                                    ))}
-                                    <div className="w-10 h-10 rounded-full border-2 border-white bg-blue-600 flex items-center justify-center text-[10px] text-white font-bold shadow-sm">
-                                       +10k
+                           <div className="flex flex-col md:flex-row gap-0 h-[440px] border border-slate-200 overflow-hidden bg-slate-950">
+                              {/* Panel 1: Context Accuracy */}
+                              <div className="flex-1 hover:flex-[1.7] relative group overflow-hidden bg-slate-900 border-r border-white/10 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer">
+                                 <img
+                                    src="/laplacian_accuracy.png"
+                                    alt="AI Accuracy"
+                                    className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 group-hover:scale-105 transition-all duration-[1200ms] ease-out"
+                                 />
+                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent opacity-80 transition-opacity" />
+
+                                 <div className="absolute inset-0 z-10 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-32">
+                                    <h3 className="absolute top-[350px] left-6 text-xl group-hover:text-2xl font-bold text-white font-poppins leading-none transition-all duration-500 group-hover:scale-100 scale-90 origin-left">Accuracy</h3>
+                                    <div className="absolute top-[386px] left-6 h-1 w-12 bg-blue-500 group-hover:w-20 transition-all duration-700 ease-in-out" />
+
+                                    <div className="absolute top-[410px] left-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+                                       <div className="text-5xl font-bold text-white mb-4">98%</div>
+                                       <p className="text-xs text-slate-300 leading-relaxed font-inter max-w-[220px]">
+                                          Precision-tuned RAG pipelines ensuring context-aware intelligence.
+                                       </p>
                                     </div>
                                  </div>
-                                 <div>
-                                    <div className="text-xs font-bold text-warmSlate-900">Trusted by Professionals</div>
-                                    <div className="text-[10px] text-warmSlate-500">Active users accelerating their output</div>
+                              </div>
+
+                              {/* Panel 2: Unified Stack */}
+                              <div className="flex-1 hover:flex-[1.7] relative group overflow-hidden bg-slate-900 border-r border-white/10 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer">
+                                 <img
+                                    src="/laplacian_stack.png"
+                                    alt="Unified Stack"
+                                    className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 group-hover:scale-105 transition-all duration-[1200ms] ease-out"
+                                 />
+                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent opacity-80 transition-opacity" />
+
+                                 <div className="absolute inset-0 z-10 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-32 -translate-y-[4px]">
+                                    <h3 className="absolute top-[350px] left-6 text-xl group-hover:text-2xl font-bold text-white font-poppins leading-none transition-all duration-500 group-hover:scale-100 scale-90 origin-left">Stack</h3>
+                                    <div className="absolute top-[386px] left-6 h-1 w-12 bg-blue-500 group-hover:w-20 transition-all duration-700 ease-in-out" />
+
+                                    <div className="absolute top-[410px] left-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+                                       <div className="text-lg font-bold text-blue-400 mb-4 tracking-widest uppercase">Autonomous Core</div>
+                                       <p className="text-xs text-slate-300 leading-relaxed font-inter max-w-[220px]">
+                                          Seamless integration of data, tasks, and intelligence in one OS.
+                                       </p>
+                                    </div>
+                                 </div>
+                              </div>
+
+                              {/* Panel 3: Professional Community */}
+                              <div className="flex-1 hover:flex-[1.7] relative group overflow-hidden bg-slate-900 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer">
+                                 <img
+                                    src="/laplacian_community.png"
+                                    alt="Professional Workspace"
+                                    className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 group-hover:scale-105 transition-all duration-[1200ms] ease-out"
+                                 />
+                                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent opacity-80 transition-opacity" />
+
+                                 <div className="absolute inset-0 z-10 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-32">
+                                    <h3 className="absolute top-[350px] left-6 text-xl group-hover:text-2xl font-bold text-white font-poppins leading-none transition-all duration-500 group-hover:scale-100 scale-90 origin-left">Community</h3>
+                                    <div className="absolute top-[386px] left-6 h-1 w-12 bg-blue-500 group-hover:w-20 transition-all duration-700 ease-in-out" />
+
+                                    <div className="absolute top-[410px] left-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+                                       <div className="text-5xl font-bold text-white mb-4">10k+</div>
+                                       <p className="text-xs text-slate-300 leading-relaxed font-inter max-w-[220px]">
+                                          Global ecosystem for high-performance development and AI execution.
+                                       </p>
+                                    </div>
                                  </div>
                               </div>
                            </div>
@@ -402,14 +435,29 @@ const ProductsList = () => {
                                  <span className="animate-pulse">|</span>
                               </div>
                            </div>
-                           {/* Progress Bar */}
-                           <div className="absolute bottom-0 left-0 right-0 h-1 bg-warmSlate-800">
-                              <motion.div
-                                 initial={{ width: 0 }}
-                                 whileInView={{ width: '75%' }}
-                                 transition={{ duration: 2, delay: 0.5 }}
-                                 className="h-full bg-secondary-500"
-                              />
+                           {/* Refined IDE Status Bar Replacement */}
+                           <div className="absolute bottom-0 left-0 right-0 h-6 bg-warmSlate-800 border-t border-warmSlate-700 flex items-center justify-between px-4">
+                              <div className="flex items-center gap-4">
+                                 <div className="flex items-center gap-1.5">
+                                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                                    <span className="text-[9px] text-warmSlate-400 font-mono uppercase tracking-wider">Compiling...</span>
+                                 </div>
+                                 <div className="hidden sm:flex items-center gap-3 border-l border-warmSlate-700 pl-3">
+                                    <span className="text-[9px] text-warmSlate-500 font-mono">CPU: 42%</span>
+                                    <span className="text-[9px] text-warmSlate-500 font-mono">RAM: 1.2GB</span>
+                                 </div>
+                              </div>
+                              <div className="flex items-center gap-3">
+                                 <div className="w-24 h-1 bg-warmSlate-700 rounded-full overflow-hidden">
+                                    <motion.div
+                                       initial={{ width: 0 }}
+                                       whileInView={{ width: '75%' }}
+                                       transition={{ duration: 2, delay: 0.5 }}
+                                       className="h-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]"
+                                    />
+                                 </div>
+                                 <span className="text-[9px] text-warmSlate-400 font-mono">75%</span>
+                              </div>
                            </div>
                         </motion.div>
                      </div>
@@ -532,34 +580,34 @@ const ProductsList = () => {
                      initial={{ opacity: 0, y: 40 }}
                      whileInView={{ opacity: 1, y: 0 }}
                      viewport={{ once: true }}
-                     className="relative rounded-[3rem] overflow-hidden bg-white border border-slate-100 shadow-[0_40px_100px_rgba(0,0,0,0.03)]"
+                     className="relative rounded-3xl overflow-hidden bg-[#FAF9F6] border border-slate-200 shadow-[0_40px_100px_rgba(0,0,0,0.03)]"
                   >
                      <div className="absolute top-0 right-0 w-1/2 h-full bg-slate-50/50 -skew-x-12 translate-x-1/4" />
 
-                     <div className="relative p-8 md:p-24 flex flex-col lg:flex-row gap-12 lg:gap-20 items-center">
+                     <div className="relative p-6 md:p-12 flex flex-col lg:flex-row gap-8 lg:gap-16 items-center">
                         <div className="lg:w-3/5">
-                           <div className="mb-10">
-                              <div className="w-16 h-16 rounded-2xl bg-cyan-50 border border-cyan-100 flex items-center justify-center shadow-sm">
-                                 <Sun className="w-8 h-8 text-cyan-600" />
+                           <div className="mb-6">
+                              <div className="w-14 h-14 rounded-xl bg-cyan-50 border border-cyan-100 flex items-center justify-center shadow-sm">
+                                 <Sun className="w-7 h-7 text-cyan-600" />
                               </div>
                            </div>
-                           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-slate-900 mb-8 tracking-tight">
+                           <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 mb-6 tracking-tight">
                               Renew<span className="text-cyan-600">Forecast</span>
                            </h2>
-                           <p className="text-slate-500 text-xl leading-relaxed mb-12">
+                           <p className="text-slate-500 text-lg leading-relaxed mb-8">
                               The predictive engine for the green energy revolution.
                               Using deep learning and satellite weather telemetry to
                               optimize solar and wind plant yields with 99% precision.
                            </p>
 
-                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-12">
-                              <div className="p-8 rounded-3xl bg-slate-50 border border-slate-100">
-                                 <div className="text-4xl font-black text-slate-900 mb-2">99%</div>
-                                 <div className="text-[10px] text-slate-400 font-black uppercase tracking-widest">Model Accuracy</div>
+                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                              <div className="group p-6 rounded-2xl bg-white border border-slate-200/50 shadow-soft hover:shadow-soft-lg transition-all duration-500">
+                                 <div className="text-4xl font-serif-editorial text-slate-900 mb-1 tracking-tight">99%</div>
+                                 <div className="text-[9px] text-cyan-600 font-bold uppercase tracking-[0.2em]">Model Accuracy</div>
                               </div>
-                              <div className="p-8 rounded-3xl bg-slate-50 border border-slate-100">
-                                 <div className="text-4xl font-black text-slate-900 mb-2">50+</div>
-                                 <div className="text-[10px] text-slate-400 font-black uppercase tracking-widest">Plants Managed</div>
+                              <div className="group p-6 rounded-2xl bg-white border border-slate-200/50 shadow-soft hover:shadow-soft-lg transition-all duration-500">
+                                 <div className="text-4xl font-serif-editorial text-slate-900 mb-1 tracking-tight">50+</div>
+                                 <div className="text-[9px] text-cyan-600 font-bold uppercase tracking-[0.2em]">Plants Managed</div>
                               </div>
                            </div>
 
@@ -574,7 +622,7 @@ const ProductsList = () => {
                         </div>
 
                         <div className="lg:w-2/5 w-full">
-                           <div className="flex flex-col gap-6">
+                           <div className="flex flex-col gap-4">
                               {[
                                  { icon: Sun, label: 'Solar Yield', val: '+14%', color: 'text-amber-500', bg: 'bg-amber-50' },
                                  { icon: Wind, label: 'Wind Velocity', val: '18km/h', color: 'text-blue-500', bg: 'bg-blue-50' },
@@ -583,18 +631,18 @@ const ProductsList = () => {
                                  <motion.div
                                     key={i}
                                     whileHover={{ x: 10 }}
-                                    className="p-8 rounded-3xl bg-white border border-slate-100 flex items-center justify-between shadow-sm hover:shadow-xl transition-all duration-500"
+                                    className="p-6 rounded-2xl bg-white/80 backdrop-blur-sm border border-slate-200/50 flex items-center justify-between shadow-soft hover:shadow-soft-xl transition-all duration-500"
                                  >
-                                    <div className="flex items-center gap-6">
-                                       <div className={`w-14 h-14 rounded-2xl ${stat.bg} flex items-center justify-center`}>
-                                          <stat.icon className={`w-7 h-7 ${stat.color}`} />
+                                    <div className="flex items-center gap-4">
+                                       <div className={`w-12 h-12 rounded-xl ${stat.bg} flex items-center justify-center shadow-inner`}>
+                                          <stat.icon className={`w-6 h-6 ${stat.color}`} />
                                        </div>
                                        <div>
-                                          <div className="text-sm font-black text-slate-900 uppercase tracking-widest">{stat.label}</div>
-                                          <div className="text-2xl font-bold text-slate-500">{stat.val}</div>
+                                          <div className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.15em] mb-1">{stat.label}</div>
+                                          <div className="text-2xl font-serif-editorial text-slate-900 tracking-tight">{stat.val}</div>
                                        </div>
                                     </div>
-                                    <ArrowUpRight className="w-6 h-6 text-slate-200" />
+                                    <ArrowUpRight className="w-5 h-5 text-slate-200" />
                                  </motion.div>
                               ))}
                            </div>

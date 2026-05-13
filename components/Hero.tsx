@@ -2,9 +2,21 @@
 
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import { useState, useEffect, useRef } from 'react'
-import { SplineScene } from './ui/splite'
 import { ArrowRight, ChevronRight } from 'lucide-react'
+
+const SplineScene = dynamic(
+  () => import('./ui/splite').then(m => ({ default: m.SplineScene })),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="w-full h-full flex items-center justify-center">
+        <div className="w-48 h-48 rounded-full bg-gradient-to-tr from-blue-400/20 via-purple-400/10 to-teal-400/20 animate-pulse" />
+      </div>
+    )
+  }
+)
 
 const NetworkBackground = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -54,7 +66,7 @@ const NetworkBackground = () => {
       const width = canvas.width = window.innerWidth
       const height = canvas.height = window.innerHeight
       particles = []
-      for (let i = 0; i < 60; i++) {
+      for (let i = 0; i < 30; i++) {
         particles.push(new Particle(width, height))
       }
     }
@@ -74,8 +86,8 @@ const NetworkBackground = () => {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x
           const dy = particles[i].y - particles[j].y
-          const distance = Math.sqrt(dx * dx + dy * dy)
-          if (distance < 150) {
+          const distSq = dx * dx + dy * dy
+          if (distSq < 22500) {
             ctx.beginPath()
             ctx.moveTo(particles[i].x, particles[i].y)
             ctx.lineTo(particles[j].x, particles[j].y)
@@ -162,8 +174,7 @@ const Hero = () => {
         style={{
           backgroundImage: 'url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2000&auto=format&fit=crop")',
           backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundAttachment: 'fixed'
+          backgroundPosition: 'center'
         }}
       >
         {/* White/Glass overlay to ensure dark text remains perfectly legible */}

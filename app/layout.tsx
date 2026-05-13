@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Poppins, Space_Grotesk, Playfair_Display, Dancing_Script } from 'next/font/google'
+import { Inter, Poppins, Playfair_Display } from 'next/font/google'
 import './globals.css'
 import Footer from '@/components/Footer'
 import Navbar from '@/components/Navbar'
@@ -45,22 +45,10 @@ const poppins = Poppins({
   variable: '--font-poppins'
 })
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-space'
-})
-
 const playfair = Playfair_Display({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-playfair'
-})
-
-const dancingScript = Dancing_Script({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-dancing'
 })
 
 export const metadata: Metadata = {
@@ -157,7 +145,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable} ${spaceGrotesk.variable} ${playfair.variable} ${dancingScript.variable}`}>
+    <html lang="en" className={`${inter.variable} ${poppins.variable} ${playfair.variable}`}>
 
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -1,4 +1,14 @@
 const GROQ_API_URL = 'https://api.groq.com/openai/v1/chat/completions'
+const GROQ_MODELS = Array.from(
+  new Set(
+    [
+      process.env.GROQ_MODEL,
+      'openai/gpt-oss-120b',
+      'openai/gpt-oss-20b',
+      'qwen/qwen3.8-27b',
+    ].filter((m): m is string => Boolean(m))
+  )
+)
 
 const SYSTEM_PROMPT = `You are **Nix**, the official AI assistant for **Perfionix AI** — embedded on their website (perfionixai.com). You are smart, warm, and genuinely helpful. You speak like a knowledgeable team member, not a generic bot.
 
@@ -159,25 +169,41 @@ export async function POST(request: Request) {
       ...filteredMessages,
     ]
 
-    const response = await fetch(GROQ_API_URL, {
-      method: 'POST',
-      headers: {
-        'Authorization': `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        model: 'llama-3.3-70b-versatile',
-        messages,
-        temperature: 0.7,
-        max_tokens: 1024,
-        top_p: 0.9,
-        stream,
-      }),
-    })
+    let response: Response | null = null
+    let lastError = ''
 
-    if (!response.ok) {
-      const errorData = await response.text()
-      console.error('[Chat API] Groq error:', response.status, errorData)
+    for (const model of GROQ_MODELS) {
+      const candidate = await fetch(GROQ_API_URL, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          model,
+          messages,
+          temperature: 0.7,
+          max_tokens: 2048,
+          top_p: 0.9,
+          stream,
+        }),
+      })
+
+      if (candidate.ok) {
+        response = candidate
+        break
+      }
+
+      lastError = await candidate.text()
+      console.error(`[Chat API] Groq error (${model}):`, candidate.status, lastError)
+
+      // Only fall back to the next model when the model itself is unavailable
+      if (candidate.status !== 404) {
+        break
+      }
+    }
+
+    if (!response) {
       return new Response(JSON.stringify({ error: 'Failed to get AI response.' }), {
         status: 502,
         headers: { 'Content-Type': 'application/json' },

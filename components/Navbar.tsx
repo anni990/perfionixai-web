@@ -27,7 +27,7 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  const navLinks = [
+  const navLinks: Array<{ href: string; label: string; external?: boolean }> = [
     { href: '/', label: 'Home' },
     { href: '/about', label: 'About' },
     { href: '/services', label: 'Services' },
@@ -35,6 +35,7 @@ const Navbar = () => {
     { href: '/industries', label: 'Industries' },
     { href: '/collaboration', label: 'Collaborate' },
     { href: '/team', label: 'Team' },
+    { href: 'https://trainings.perfionixai.com/', label: 'AI Training', external: true },
   ]
 
   return (
@@ -67,16 +68,32 @@ const Navbar = () => {
           {/* Desktop Nav */}
           <div className="hidden lg:flex items-center gap-1">
             {navLinks.map((item) => {
-              const isActive = pathname === item.href
+              const isActive = !item.external && pathname === item.href
+              const classes = `relative px-3 xl:px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-all duration-200 rounded-lg ${
+                isActive
+                  ? 'text-slate-900 bg-slate-50'
+                  : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+              }`
+
+              if (item.external) {
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={classes}
+                  >
+                    <span className="relative z-10">{item.label}</span>
+                  </a>
+                )
+              }
+
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`relative px-3.5 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
-                    isActive 
-                      ? 'text-slate-900 bg-slate-50' 
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-                  }`}
+                  className={classes}
                 >
                   <span className="relative z-10">{item.label}</span>
                   {isActive && (
@@ -124,7 +141,12 @@ const Navbar = () => {
           >
             <div className="px-4 py-3 bg-white space-y-1">
                 {navLinks.map((item, index) => {
-                  const isActive = pathname === item.href
+                  const isActive = !item.external && pathname === item.href
+                  const mobileClasses = `flex items-center justify-between px-4 py-3 text-sm font-medium rounded-xl transition-all ${
+                    isActive
+                      ? 'text-slate-900 bg-slate-50 border-l-2 border-slate-900'
+                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                  }`
                   return (
                     <motion.div
                       key={item.href}
@@ -132,18 +154,27 @@ const Navbar = () => {
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: index * 0.04 }}
                     >
-                      <Link
-                        href={item.href}
-                        className={`flex items-center justify-between px-4 py-3 text-sm font-medium rounded-xl transition-all ${
-                          isActive 
-                            ? 'text-slate-900 bg-slate-50 border-l-2 border-slate-900' 
-                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                        }`}
-                        onClick={() => setIsOpen(false)}
-                      >
-                        {item.label}
-                        <ArrowRight className={`w-3.5 h-3.5 transition-colors ${isActive ? 'text-slate-900' : 'text-slate-300'}`} />
-                      </Link>
+                      {item.external ? (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={mobileClasses}
+                          onClick={() => setIsOpen(false)}
+                        >
+                          {item.label}
+                          <ArrowRight className="w-3.5 h-3.5 transition-colors text-slate-300" />
+                        </a>
+                      ) : (
+                        <Link
+                          href={item.href}
+                          className={mobileClasses}
+                          onClick={() => setIsOpen(false)}
+                        >
+                          {item.label}
+                          <ArrowRight className={`w-3.5 h-3.5 transition-colors ${isActive ? 'text-slate-900' : 'text-slate-300'}`} />
+                        </Link>
+                      )}
                     </motion.div>
                   )
                 })}

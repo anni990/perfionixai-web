@@ -1,7 +1,7 @@
 // Perfionix AI — Service Worker
 // Bump CACHE_VERSION whenever you deploy to auto-delete old caches
 
-const CACHE_VERSION = 'v2'
+const CACHE_VERSION = 'v3'
 const STATIC_CACHE = `perfionix-static-${CACHE_VERSION}`
 const PAGE_CACHE   = `perfionix-pages-${CACHE_VERSION}`
 
@@ -47,6 +47,9 @@ self.addEventListener('fetch', (event) => {
   // Only handle GET from same origin
   if (request.method !== 'GET') return
   if (url.origin !== self.location.origin) return
+
+  // Bypass SW caching on localhost so dev/local rebuilds are never stale
+  if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return
 
   // Skip API routes — always go to network
   if (url.pathname.startsWith('/api/')) return

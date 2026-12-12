@@ -23,7 +23,7 @@ const ServicesList = () => {
       title: 'AI Strategy & Consulting',
       category: 'STRATEGY',
       description: 'Strategic planning, technology assessment, and implementation roadmaps tailored to your enterprise objectives.',
-      image: '/images/services/strategy.png'
+      image: '/images/services/ai-strat.jpg'
     },
     {
       id: 2,
@@ -32,7 +32,7 @@ const ServicesList = () => {
       title: 'Predictive Analytics',
       category: 'INTELLIGENCE',
       description: 'Transform your data into actionable assets with advanced forecasting models and trend analysis solutions.',
-      image: '/images/services/analytics.png'
+      image: '/images/services/analytics.jpg'
     },
     {
       id: 3,
@@ -41,7 +41,7 @@ const ServicesList = () => {
       title: 'Natural Language Processing',
       category: 'NLP RESEARCH',
       description: 'Build intelligent conversational systems and document processing solutions that master human language.',
-      image: '/images/services/nlp.png'
+      image: '/images/services/nlp.jpg'
     },
     {
       id: 4,
@@ -50,7 +50,7 @@ const ServicesList = () => {
       title: 'Computer Vision',
       category: 'OPTICAL AI',
       description: 'Implement image recognition and object detection systems for precision quality control and automation.',
-      image: '/images/services/vision.png'
+      image: '/images/services/vision.jpg'
     },
     {
       id: 5,
@@ -59,7 +59,7 @@ const ServicesList = () => {
       title: 'Generative AI & LLMs',
       category: 'GEN AI',
       description: 'Harness large language models for specialized content creation and RAG-powered enterprise automation.',
-      image: '/images/services/genai.png'
+      image: '/images/services/genai.jpg'
     },
     {
       id: 6,
@@ -68,7 +68,7 @@ const ServicesList = () => {
       title: 'AI Automation',
       category: 'AUTOMATION',
       description: 'Automate high-complexity business processes with intelligent workflow orchestration and autonomous systems.',
-      image: '/images/services/automation.png'
+      image: '/images/services/automation.jpg'
     },
     {
       id: 7,
@@ -77,7 +77,7 @@ const ServicesList = () => {
       title: 'Cloud AI Infrastructure',
       category: 'SYSTEMS',
       description: 'Deploy and scale robust AI solutions with optimized MLOps infrastructure and cost-efficient management.',
-      image: '/images/services/cloud.png'
+      image: '/images/services/cloud.jpg'
     },
     {
       id: 8,
@@ -86,7 +86,7 @@ const ServicesList = () => {
       title: 'Custom AI Development',
       category: 'ENGINEERING',
       description: 'End-to-end software engineering with seamless AI integration for specialized enterprise microservices.',
-      image: '/images/services/custom.png'
+      image: '/images/services/custom.jpg'
     },
     {
       id: 9,
@@ -95,7 +95,7 @@ const ServicesList = () => {
       title: 'Data Architecture',
       category: 'DATA TECH',
       description: 'Build resilient data pipelines and warehouses that serve as the bedrock for your AI initiatives.',
-      image: '/images/services/data.png'
+      image: '/images/services/data.jpg'
     },
   ]
 

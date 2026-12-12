@@ -10,7 +10,7 @@ const TeamMembers = () => {
       name: 'Shubham Rahangdale',
       role: 'Founder & CEO',
       expertise: 'Visionary founder leading Perfionix AI with a mission to make artificial intelligence accessible and impactful. Driving innovation, strategy, and building world-class AI solutions.',
-      image: '/shubham CEO.png',
+      image: '/images/shubham-rahangdale.jpg',
       icon: Crown,
       featured: true,
       socials: { linkedin: '#', twitter: '#', github: '#' }
@@ -81,7 +81,9 @@ const TeamMembers = () => {
                     src={ceo.image}
                     alt={ceo.name}
                     fill
-                    className="object-cover transition-all duration-700 grayscale group-hover:grayscale-0"
+                    sizes="(max-width: 768px) 256px, 320px"
+                    quality={85}
+                    className="object-cover object-[50%_12%] transition-all duration-700 grayscale group-hover:grayscale-0"
                   />
                 </div>
                 <div className="absolute top-0 right-0 w-16 h-16 bg-blue-600 flex items-center justify-center text-white shadow-xl z-20">

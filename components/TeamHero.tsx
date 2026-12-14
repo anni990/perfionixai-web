@@ -60,7 +60,7 @@ const TeamHero = () => {
           className="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-4xl mx-auto border-t border-slate-200 pt-16"
         >
           {[
-            { value: '05', label: 'Core Strategists', icon: Users },
+            { value: '03', label: 'Core Strategists', icon: Users },
             { value: '10+', label: 'Vertical Solutions', icon: Briefcase },
             { value: '02+', label: 'Years R&D', icon: Award },
           ].map((stat, index) => {

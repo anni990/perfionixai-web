@@ -1,47 +1,47 @@
 import type { Metadata } from 'next'
-import { SITE_URL, SITE_NAME, CONTACT_EMAIL } from '@/lib/siteConfig'
+import BreadcrumbJsonLd from '@/components/BreadcrumbJsonLd'
+import { CONTACT_EMAIL, buildPageMetadata } from '@/lib/siteConfig'
 
-export const metadata: Metadata = {
-  title: 'Collaborate With Us — AI Partnership, Consulting & Integration | Perfionix AI',
-  description: `Partner with ${SITE_NAME} for strategic AI collaborations, Click4AI integration, enterprise AI solutions, innovation sprints, and custom AI development. Contact: ${CONTACT_EMAIL}`,
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Collaborate With Perfionix AI — Strategic AI Partnerships',
+  description: `Partner with Perfionix AI in Nagpur, India for AI development, enterprise integration, research collaborations, and AI & ML training programs. Reach us at ${CONTACT_EMAIL}.`,
+  path: '/collaboration',
   keywords: [
     'AI partnership',
     'AI collaboration',
-    'enterprise AI integration',
-    'AI consulting partnership',
-    'strategic AI partnership',
-    'AI development partner',
-    'machine learning partnership',
-    'AI innovation partner',
-    'Click4AI integration',
-    'Click4AI partnership',
-    'Perfionix AI collaboration',
-    'AI co-development',
-    'white label AI',
-    'AI reseller partner India',
-    'AI consulting partner India',
-    'AI startup collaboration 2026'
+    'AI Development Company',
+    'AI Strategy and Consulting',
+    'AI and ML Training in Nagpur',
+    'Perfionix AI Training',
+    'Perfionix AI Internship',
+    'Perfionix AI Training Program',
+    'Perfionix AI Internship Program',
+    'Perfionix AI Student Training',
+    'Best AI Internship in Nagpur',
+    'AI ML Internship in Nagpur',
+    'Artificial Intelligence Internship in Nagpur',
+    'Machine Learning Internship in Nagpur',
+    'AI Training Program in Nagpur',
+    'AI ML Training in Nagpur',
+    'AI Training for Engineering Students',
+    'Artificial Intelligence Training in Maharashtra',
   ],
-  openGraph: {
-    title: `Collaborate with ${SITE_NAME} | AI Partnership & Integration`,
-    description: 'Partner with Perfionix AI for strategic AI collaborations, enterprise integration, and innovation sprints. Let us build the future of AI together.',
-    url: `${SITE_URL}/collaboration`,
-    type: 'website'
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: `Collaborate with ${SITE_NAME} | AI Partnership & Integration`,
-    description: 'Partner with Perfionix AI for strategic AI collaborations and enterprise integration.'
-  },
-  alternates: {
-    canonical: `${SITE_URL}/collaboration`
-  }
-}
+})
 
 export default function CollaborationLayout({
   children,
 }: {
   children: React.ReactNode
 }) {
-  return <>{children}</>
+  return (
+    <>
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Collaborate', path: '/collaboration' },
+        ]}
+      />
+      {children}
+    </>
+  )
 }

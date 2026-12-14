@@ -1,15 +1,157 @@
 'use client'
 
-import { motion, AnimatePresence } from 'framer-motion'
-import { Rocket, BrainCircuit, Package, Users, Code2, Cpu, Globe, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react'
-import { useState, useEffect, useCallback } from 'react'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
+import {
+  Rocket,
+  BrainCircuit,
+  Package,
+  Users,
+  Code2,
+  Cpu,
+  Globe,
+  ShieldCheck,
+  ChevronLeft,
+  ChevronRight,
+  Building2,
+  Briefcase,
+  UserRound,
+} from 'lucide-react'
+import { useState, useEffect, useCallback, useRef, type ReactNode } from 'react'
 
-const stats = [
-  { value: '6+', label: 'AI Products Built', sub: 'End-to-end from scratch' },
-  { value: '50+', label: 'Businesses Served', sub: 'Across industries' },
-  { value: '5', label: 'Core Team Members', sub: 'Engineers & researchers' },
-  { value: '99%', label: 'Client Satisfaction', sub: 'Based on feedback' },
-]
+interface CountUpValueProps {
+  target: number
+  suffix?: string
+}
+
+/** Animates a numeric KPI from 0 to target on scroll entry while respecting reduced motion. */
+const CountUpValue = ({ target, suffix = '' }: CountUpValueProps) => {
+  const ref = useRef<HTMLSpanElement | null>(null)
+  const isInView = useInView(ref, { once: true, amount: 0.4 })
+  const prefersReducedMotion = useReducedMotion()
+  const [displayValue, setDisplayValue] = useState(target)
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      setDisplayValue(target)
+      return
+    }
+    if (!isInView) return
+
+    let frameId = 0
+    const duration = 900
+    const start = performance.now()
+
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1)
+      const eased = 1 - Math.pow(1 - progress, 3)
+      setDisplayValue(Math.round(eased * target))
+      if (progress < 1) {
+        frameId = requestAnimationFrame(tick)
+      }
+    }
+
+    setDisplayValue(0)
+    frameId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frameId)
+  }, [isInView, target, prefersReducedMotion])
+
+  return (
+    <span ref={ref}>
+      {displayValue}
+      {suffix}
+    </span>
+  )
+}
+
+interface KpiCardProps {
+  index: number
+  children: ReactNode
+}
+
+/** Shared horizontal KPI card shell with light styling, soft shadow, and accessible hover motion. */
+const KpiCard = ({ index, children }: KpiCardProps) => {
+  const prefersReducedMotion = useReducedMotion()
+
+  return (
+    <motion.div
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.4, delay: index * 0.08 }}
+      className={`relative flex flex-col justify-between min-h-[220px] h-full rounded-2xl bg-white border border-slate-200/90 p-6 shadow-sm transition-all duration-300 hover:border-emerald-300 hover:shadow-md overflow-hidden ${
+        prefersReducedMotion ? '' : 'hover:-translate-y-1'
+      }`}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+/** Reusable SVG atom accent for the AI Products Built KPI card. */
+const AtomIllustration = () => (
+  <svg
+    viewBox="0 0 64 64"
+    fill="none"
+    aria-hidden="true"
+    className="w-12 h-12 text-[#059669]"
+  >
+    <ellipse cx="32" cy="32" rx="24" ry="9.5" stroke="currentColor" strokeWidth="1.75" strokeOpacity="0.45" />
+    <ellipse
+      cx="32"
+      cy="32"
+      rx="24"
+      ry="9.5"
+      transform="rotate(60 32 32)"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeOpacity="0.6"
+    />
+    <ellipse
+      cx="32"
+      cy="32"
+      rx="24"
+      ry="9.5"
+      transform="rotate(120 32 32)"
+      stroke="currentColor"
+      strokeWidth="1.75"
+      strokeOpacity="0.8"
+    />
+    <circle cx="32" cy="32" r="4" fill="currentColor" />
+  </svg>
+)
+
+/** Animated emerald satisfaction curve with gradient fill under the path. */
+const SatisfactionCurve = () => {
+  const prefersReducedMotion = useReducedMotion()
+
+  return (
+    <div className="mt-5 w-full h-14">
+      <svg viewBox="0 0 220 56" fill="none" aria-hidden="true" className="w-full h-full overflow-visible">
+        <defs>
+          <linearGradient id="satisfactionGradient" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#059669" stopOpacity="0.22" />
+            <stop offset="100%" stopColor="#059669" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M4 46 C 34 44, 58 34, 86 32 C 114 30, 134 18, 166 15 C 188 13, 204 8, 216 6 L 216 54 L 4 54 Z"
+          fill="url(#satisfactionGradient)"
+        />
+        <motion.path
+          d="M4 46 C 34 44, 58 34, 86 32 C 114 30, 134 18, 166 15 C 188 13, 204 8, 216 6"
+          stroke="#059669"
+          strokeWidth="2.25"
+          strokeLinecap="round"
+          initial={prefersReducedMotion ? { pathLength: 1 } : { pathLength: 0 }}
+          whileInView={{ pathLength: 1 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={prefersReducedMotion ? { duration: 0 } : { duration: 1.1, ease: 'easeOut' }}
+        />
+        <circle cx="216" cy="6" r="3.5" fill="#059669" />
+      </svg>
+    </div>
+  )
+}
 
 const highlights = [
   { icon: Package, title: '6 AI Products', description: 'Built & launched from scratch', color: 'text-orange-500', bg: 'bg-orange-50', border: 'border-orange-100' },
@@ -51,28 +193,93 @@ const StatsSection = () => {
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 lg:px-8">
 
-        {/* Stats Row */}
+        {/* Centered Pill Heading */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="grid grid-cols-2 md:grid-cols-4 gap-px bg-slate-100 rounded-2xl overflow-hidden border border-slate-100 shadow-sm mb-20"
+          className="text-center mb-8"
         >
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.08 }}
-              className="bg-white px-8 py-10 text-center"
-            >
-              <div className="text-4xl font-bold text-slate-900 mb-1 tracking-tight">{stat.value}</div>
-              <div className="text-sm font-semibold text-slate-700 mb-0.5">{stat.label}</div>
-              <div className="text-xs text-slate-400">{stat.sub}</div>
-            </motion.div>
-          ))}
+          <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-semibold uppercase tracking-[0.16em] text-[#059669]">
+            WHY PERFIONIX AI
+          </span>
         </motion.div>
+
+        {/* Horizontal KPI Card Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-20">
+          {/* Card 1 — Client Satisfaction */}
+          <KpiCard index={0}>
+            <div>
+              <div className="text-4xl font-bold text-[#0F172A] tracking-tight leading-none">
+                <CountUpValue target={99} suffix="%" />
+              </div>
+              <div className="text-sm font-semibold text-[#0F172A] mt-3">Client Satisfaction</div>
+              <div className="text-xs text-slate-500 mt-1">Based on feedback</div>
+            </div>
+            <SatisfactionCurve />
+          </KpiCard>
+
+          {/* Card 2 — Businesses Served */}
+          <KpiCard index={1}>
+            <div>
+              <div className="text-4xl font-bold text-[#0F172A] tracking-tight leading-none">
+                <CountUpValue target={3} suffix="+" />
+              </div>
+              <div className="text-sm font-semibold text-[#0F172A] mt-3">Businesses Served</div>
+              <div className="text-xs text-slate-500 mt-1">Across industries</div>
+            </div>
+            <div className="mt-5 rounded-xl bg-slate-50 border border-slate-100 px-3 py-2.5 flex items-center justify-around">
+              {[Building2, Briefcase, Globe].map((BusinessIcon, idx) => (
+                <div
+                  key={idx}
+                  className="w-8 h-8 rounded-full bg-emerald-50 border border-emerald-200/80 flex items-center justify-center text-[#059669]"
+                >
+                  <BusinessIcon className="w-4 h-4" />
+                </div>
+              ))}
+            </div>
+          </KpiCard>
+
+          {/* Card 3 — AI Products Built */}
+          <KpiCard index={2}>
+            <div className="absolute top-4 right-4 pointer-events-none">
+              <AtomIllustration />
+            </div>
+            <div className="pr-14">
+              <div className="text-4xl font-bold text-[#0F172A] tracking-tight leading-none">
+                <CountUpValue target={6} suffix="+" />
+              </div>
+              <div className="text-sm font-semibold text-[#0F172A] mt-3">AI Products Built</div>
+              <div className="text-xs text-slate-500 mt-1">End-to-end from scratch</div>
+            </div>
+          </KpiCard>
+
+          {/* Card 4 — Core Team Members */}
+          <KpiCard index={3}>
+            <div>
+              <div className="text-4xl font-bold text-[#0F172A] tracking-tight leading-none">
+                <CountUpValue target={6} />
+              </div>
+              <div className="text-sm font-semibold text-[#0F172A] mt-3">Core Team Members</div>
+              <div className="text-xs text-slate-500 mt-1">Engineers &amp; researchers</div>
+            </div>
+            <div className="mt-5">
+              <div className="flex -space-x-2">
+                {Array.from({ length: 5 }).map((_, idx) => (
+                  <div
+                    key={idx}
+                    className="w-7 h-7 rounded-full border-2 border-white bg-emerald-50/70 ring-1 ring-emerald-200 flex items-center justify-center text-[#059669]"
+                  >
+                    <UserRound className="w-3.5 h-3.5" />
+                  </div>
+                ))}
+              </div>
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[11px] font-medium text-[#059669] mt-2.5">
+                Boutique Specialist Team
+              </span>
+            </div>
+          </KpiCard>
+        </div>
 
         {/* Section Header */}
         <motion.div

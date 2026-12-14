@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Target, Heart, Lightbulb, Shield, ArrowRight, Sparkles } from 'lucide-react'
 
@@ -87,19 +88,19 @@ const TeamMessage = () => {
               We are constantly seeking brilliant minds who share our passion for AI-driven transformation. Let&apos;s build the future together.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
-              <a
+              <Link
                 href="/contact"
                 className="group flex items-center gap-3 px-10 py-5 bg-blue-600 text-white font-serif text-lg hover:bg-slate-900 transition-all duration-500 shadow-xl shadow-blue-500/20"
               >
                 <span>Initiate Application</span>
                 <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/collaboration"
                 className="px-10 py-5 border border-slate-200 text-slate-600 font-serif text-lg hover:bg-slate-50 hover:text-slate-900 transition-all duration-300"
               >
                 Partner With Us
-              </a>
+              </Link>
             </div>
           </div>
         </motion.div>

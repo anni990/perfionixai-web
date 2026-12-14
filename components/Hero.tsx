@@ -232,7 +232,7 @@ const Hero = () => {
               className="mb-6"
             >
               <h2 className="text-2xl md:text-3xl font-semibold text-slate-500 tracking-tight">
-                AI Product Company & Strategic Consulting
+                AI Development &amp; Consulting Company in Nagpur, India
               </h2>
             </motion.div>
 
@@ -244,9 +244,9 @@ const Hero = () => {
               className="mb-10 max-w-xl"
             >
               <p className="text-lg text-slate-400 font-medium leading-relaxed">
-                Specialized in building secure, scalable AI ecosystems and 
-                conducting rigorous business transformation. Expertise in 
-                LLMs, Computer Vision, and Enterprise Automation.
+                Engineering secure, scalable AI ecosystems as an AI solutions company
+                in India — delivering machine learning development services, generative AI
+                solutions, AI business automation, and AI &amp; ML training in Nagpur.
               </p>
             </motion.div>
 

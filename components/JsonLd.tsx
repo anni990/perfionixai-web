@@ -1,9 +1,7 @@
-'use client'
-
 import {
   SITE_URL,
   SITE_NAME,
-  SITE_DESCRIPTION,
+  HOME_DESCRIPTION,
   CONTACT_EMAIL,
   CONTACT_PHONE,
   SITE_LOGO,
@@ -11,9 +9,11 @@ import {
   COMPANY_ADDRESS,
   PRODUCTS,
   SERVICES,
-  FOUNDER
+  SERVICES_CATALOG,
+  FOUNDER,
 } from '@/lib/siteConfig'
 
+/** Server-rendered Schema.org JSON-LD graphs for Organization, LocalBusiness, WebSite, Service, Products, and Founder. */
 const JsonLd = () => {
   const organizationSchema = {
     '@context': 'https://schema.org',
@@ -21,108 +21,93 @@ const JsonLd = () => {
     '@id': `${SITE_URL}/#organization`,
     url: SITE_URL,
     name: SITE_NAME,
-    description: SITE_DESCRIPTION,
+    description: HOME_DESCRIPTION,
     email: CONTACT_EMAIL,
     telephone: CONTACT_PHONE,
     logo: {
       '@type': 'ImageObject',
-      url: SITE_URL + SITE_LOGO,
+      url: `${SITE_URL}${SITE_LOGO}`,
       width: 512,
-      height: 512
+      height: 512,
     },
-    image: SITE_URL + SITE_LOGO,
+    image: `${SITE_URL}${SITE_LOGO}`,
     address: {
       '@type': 'PostalAddress',
       addressLocality: COMPANY_ADDRESS.locality,
       addressRegion: COMPANY_ADDRESS.region,
-      addressCountry: COMPANY_ADDRESS.countryCode
+      addressCountry: COMPANY_ADDRESS.countryCode,
     },
     sameAs: [
       SOCIAL_LINKS.linkedin,
       SOCIAL_LINKS.instagram,
-      SOCIAL_LINKS.twitter
+      SOCIAL_LINKS.twitter,
     ],
-    foundingDate: '2024',
+    foundingDate: '2025',
     foundingLocation: {
       '@type': 'Place',
-      name: 'Nagpur, Maharashtra, India'
+      name: 'Nagpur, Maharashtra, India',
+    },
+    areaServed: [
+      { '@type': 'City', name: 'Nagpur' },
+      { '@type': 'AdministrativeArea', name: 'Maharashtra' },
+      { '@type': 'Country', name: 'India' },
+    ],
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      email: CONTACT_EMAIL,
+      telephone: CONTACT_PHONE,
+      areaServed: 'IN',
+      availableLanguage: ['English', 'Hindi'],
     },
     founder: {
       '@type': 'Person',
       '@id': `${SITE_URL}/#founder`,
       name: FOUNDER.name,
       jobTitle: FOUNDER.role,
-      worksFor: {
-        '@type': 'Organization',
-        name: SITE_NAME
-      },
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: COMPANY_ADDRESS.locality,
-        addressRegion: COMPANY_ADDRESS.region,
-        addressCountry: COMPANY_ADDRESS.countryCode
-      }
     },
     knowsAbout: SERVICES,
     alternateName: [
       'Perfionix AI',
-      'PerfioNix AI',
+      'PerfionixAI',
       'Perfionix',
-      'PerfioNix',
+      'PerfioNix AI',
       'perfionixai',
-      'Perfionix AI Technology',
+      'Perfionix Artificial Intelligence',
+      'Perfionix AI Technologies',
       'Perfionix AI Solutions',
-      'Makers of Click4AI'
-    ]
+    ],
   }
 
-  const founderSchema = {
+  const localBusinessSchema = {
     '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': `${SITE_URL}/#founder`,
-    name: FOUNDER.name,
-    alternateName: [
-      FOUNDER.fullName,
-      'Shubham Tansen Rahangdale',
-      'Shubham T Rahangdale',
-      'Shubham Rahangdale AI',
-      'Shubham Rahangdale Perfionix'
-    ],
-    jobTitle: FOUNDER.role,
-    description: `${FOUNDER.name} (${FOUNDER.fullName}) is the Founder & CEO of ${SITE_NAME}, an AI consulting & technology company building next-generation AI products including Click4AI, Laplacian, DocNavigator, Friday & RenewForecast.`,
-    worksFor: {
-      '@type': 'Organization',
-      '@id': `${SITE_URL}/#organization`,
-      name: SITE_NAME
-    },
+    '@type': ['LocalBusiness', 'ProfessionalService'],
+    '@id': `${SITE_URL}/#localbusiness`,
+    name: SITE_NAME,
+    description: HOME_DESCRIPTION,
+    url: SITE_URL,
+    image: `${SITE_URL}${SITE_LOGO}`,
+    email: CONTACT_EMAIL,
+    telephone: CONTACT_PHONE,
     address: {
       '@type': 'PostalAddress',
       addressLocality: COMPANY_ADDRESS.locality,
       addressRegion: COMPANY_ADDRESS.region,
-      addressCountry: COMPANY_ADDRESS.countryCode
+      addressCountry: COMPANY_ADDRESS.countryCode,
     },
+    areaServed: [
+      { '@type': 'City', name: 'Nagpur' },
+      { '@type': 'AdministrativeArea', name: 'Maharashtra' },
+      { '@type': 'Country', name: 'India' },
+    ],
     sameAs: [
       SOCIAL_LINKS.linkedin,
       SOCIAL_LINKS.instagram,
-      SOCIAL_LINKS.twitter
+      SOCIAL_LINKS.twitter,
     ],
-    knowsAbout: [
-      'Artificial Intelligence',
-      'Machine Learning',
-      'Deep Learning',
-      'Natural Language Processing',
-      'AI Consulting',
-      'Financial Technology',
-      'Renewable Energy AI',
-      'Voice AI',
-      'Software Development',
-      'AI Product Development',
-      'AI Agents',
-      'Generative AI',
-      'Click4AI',
-      'Startup Leadership',
-      'Full Stack Development'
-    ]
+    parentOrganization: {
+      '@id': `${SITE_URL}/#organization`,
+    },
   }
 
   const websiteSchema = {
@@ -131,11 +116,65 @@ const JsonLd = () => {
     '@id': `${SITE_URL}/#website`,
     url: SITE_URL,
     name: SITE_NAME,
-    description: SITE_DESCRIPTION,
+    alternateName: ['PerfionixAI', 'Perfionix', 'Perfionix AI Official Website'],
+    description: HOME_DESCRIPTION,
+    keywords: 'Perfionix AI, AI Development Company in Nagpur, Machine Learning Development Services, Generative AI Solutions, AI Business Automation, AI and ML Training in Nagpur',
     publisher: {
-      '@id': `${SITE_URL}/#organization`
+      '@id': `${SITE_URL}/#organization`,
     },
-    inLanguage: 'en-US'
+    inLanguage: 'en-IN',
+  }
+
+  const servicesSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${SITE_URL}/services#services-list`,
+    name: 'Perfionix AI Services',
+    description: 'AI development, machine learning, generative AI, business automation, and AI consulting services in Nagpur, India.',
+    itemListElement: SERVICES_CATALOG.map((service, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Service',
+        name: service.name,
+        description: service.description,
+        serviceType: service.serviceType,
+        url: service.url ?? `${SITE_URL}/services`,
+        provider: {
+          '@id': `${SITE_URL}/#organization`,
+        },
+        areaServed: [
+          { '@type': 'City', name: 'Nagpur' },
+          { '@type': 'Country', name: 'India' },
+        ],
+      },
+    })),
+  }
+
+  const founderSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE_URL}/#founder`,
+    name: FOUNDER.name,
+    alternateName: [FOUNDER.fullName],
+    jobTitle: FOUNDER.role,
+    description: `${FOUNDER.name} (${FOUNDER.fullName}) is the Founder & CEO of ${SITE_NAME}, an AI development and consulting company in Nagpur, India.`,
+    worksFor: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: COMPANY_ADDRESS.locality,
+      addressRegion: COMPANY_ADDRESS.region,
+      addressCountry: COMPANY_ADDRESS.countryCode,
+    },
+    sameAs: [
+      SOCIAL_LINKS.linkedin,
+      SOCIAL_LINKS.instagram,
+      SOCIAL_LINKS.twitter,
+    ],
   }
 
   const productsSchema = {
@@ -154,31 +193,30 @@ const JsonLd = () => {
         applicationCategory: product.category,
         operatingSystem: 'Web Browser',
         creator: {
-          '@type': 'Organization',
-          name: SITE_NAME
-        }
-      }
-    }))
+          '@id': `${SITE_URL}/#organization`,
+        },
+      },
+    })),
   }
+
+  const schemas = [
+    organizationSchema,
+    localBusinessSchema,
+    websiteSchema,
+    servicesSchema,
+    productsSchema,
+    founderSchema,
+  ]
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productsSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema) }}
-      />
+      {schemas.map((schema, index) => (
+        <script
+          key={index}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
     </>
   )
 }

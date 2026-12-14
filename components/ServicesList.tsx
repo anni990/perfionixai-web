@@ -1,5 +1,7 @@
 'use client'
 
+import Image from 'next/image'
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import {
   Route,
@@ -133,10 +135,13 @@ const ServicesList = () => {
                 className="group relative h-[450px] w-full overflow-hidden bg-slate-900 cursor-pointer shadow-xl shadow-slate-200/50"
               >
                 {/* Background Image */}
-                <img 
-                  src={service.image} 
-                  alt={service.title}
-                  className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-40 group-hover:scale-110 transition-all duration-700 ease-in-out"
+                <Image
+                  src={service.image}
+                  alt={`${service.title} — Perfionix AI ${service.category.toLowerCase()} service in Nagpur`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  loading="lazy"
+                  className="object-cover opacity-70 group-hover:opacity-40 group-hover:scale-110 transition-all duration-700 ease-in-out"
                 />
 
                 {/* Overlays */}
@@ -196,18 +201,18 @@ const ServicesList = () => {
               Ready to build the future?
             </h3>
             <div className="flex flex-wrap items-center justify-center gap-6">
-              <a
+              <Link
                 href="/contact"
                 className="px-10 py-4 bg-slate-900 text-white font-black hover:bg-indigo-600 transition-all"
               >
                 Launch Your Project
-              </a>
-              <a
+              </Link>
+              <Link
                 href="/collaboration"
                 className="px-10 py-4 border border-slate-900 text-slate-900 font-black hover:bg-slate-900 hover:text-white transition-all"
               >
                 Partner With Us
-              </a>
+              </Link>
             </div>
           </div>
         </motion.div>

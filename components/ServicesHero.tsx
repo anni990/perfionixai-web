@@ -40,7 +40,7 @@ const ServicesHero = () => {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="text-lg text-slate-500 font-medium leading-relaxed tracking-tight mb-12 max-w-3xl"
           >
-            Deploying sophisticated AI frameworks that drive operational excellence and strategic growth across the modern enterprise — engineered for real-world impact.
+            Deploying sophisticated AI consulting, machine learning, generative AI, and business automation frameworks from Nagpur, Maharashtra across India — engineered for real-world impact.
           </motion.p>
 
           {/* Status Indicators */}

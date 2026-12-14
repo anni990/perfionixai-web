@@ -73,7 +73,7 @@ const CompanyOverview = () => {
                 Perfionix <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-800 bg-clip-text text-transparent">AI</span>
               </h1>
               <p className="text-xl text-slate-500 max-w-xl font-medium leading-relaxed">
-                Empowering industries with intelligent innovation. Building the next generation of AI products and services.
+                Empowering industries from Nagpur, Maharashtra, India with intelligent innovation — delivering custom AI development, machine learning solutions, and AI &amp; ML training programs.
               </p>
             </motion.div>
 
@@ -332,7 +332,7 @@ const CompanyOverview = () => {
                 <div className="space-y-6 flex-1 flex flex-col justify-center">
                   {[
                     { icon: Calendar, label: 'Founded', value: '2025' },
-                    { icon: MapPin, label: 'Location', value: 'India' },
+                    { icon: MapPin, label: 'Location', value: 'Nagpur, India' },
                     { icon: Briefcase, label: 'Type', value: 'Product & Service' },
                     { icon: Users, label: 'Focus', value: 'B2B & B2C' },
                   ].map((item, index) => (

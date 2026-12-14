@@ -1,15 +1,35 @@
-export const SITE_URL = 'https://www.perfionixai.com'
+import type { Metadata } from 'next'
+
+const DEFAULT_SITE_URL = 'https://www.perfionixai.com'
+
+function resolveSiteUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim()
+  if (!raw || /localhost|127\.0\.0\.1/i.test(raw)) {
+    return DEFAULT_SITE_URL
+  }
+  return raw.replace(/\/+$/, '')
+}
+
+export const SITE_URL = resolveSiteUrl()
 export const SITE_NAME = 'Perfionix AI'
-export const SITE_DESCRIPTION = 'Perfionix AI is a leading AI consulting company delivering strategic artificial intelligence solutions, AI agents, and enterprise AI tools that accelerate digital transformation, unlock operational efficiencies, and drive data-powered decision making. Founded by Shubham Rahangdale, we build next-gen AI products including Click4AI, Laplacian, DocNavigator, Friday Voice Assistant, and RenewForecast.'
+export const HOME_TITLE = 'Perfionix AI | AI Development & Consulting Company in Nagpur'
+export const HOME_DESCRIPTION =
+  'Looking for the best AI company for your business? Perfionix AI offers AI development, machine learning, generative AI, business automation and AI consulting services.'
+export const SITE_DESCRIPTION = HOME_DESCRIPTION
 export const CONTACT_EMAIL = 'connect@perfionixai.com'
 export const CONTACT_PHONE = '+91 6261330148'
 export const SITE_LOGO = '/PerfioNix logo.png'
-export const SITE_OG_IMAGE = '/og-image.png'
+export const SITE_OG_IMAGE = '/PerfioNix logo.png'
+export const TRAINING_URL = 'https://trainings.perfionixai.com/'
+
+export const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || ''
+export const BING_SITE_VERIFICATION = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim() || ''
+
 export const COMPANY_ADDRESS = {
   locality: 'Nagpur',
   region: 'Maharashtra',
   country: 'India',
-  countryCode: 'IN'
+  countryCode: 'IN',
 }
 
 // Founder Information
@@ -18,420 +38,266 @@ export const FOUNDER = {
   fullName: 'Shubham Tansen Rahangdale',
   role: 'Founder & CEO',
   company: 'Perfionix AI',
-  location: 'Nagpur, Maharashtra, India'
+  location: 'Nagpur, Maharashtra, India',
 }
 
 // Social Media Links
 export const SOCIAL_LINKS = {
   linkedin: 'https://www.linkedin.com/company/perfionix-ai-solutions',
   instagram: 'https://www.instagram.com/perfionix_ai.io',
-  twitter: 'https://x.com/PerfionixAI'
+  twitter: 'https://x.com/PerfionixAI',
 }
 
-// Trending AI SEO Keywords for 2025-2026
-export const SEO_KEYWORDS = [
-  // Core AI Services
-  'AI consulting',
-  'machine learning',
-  'artificial intelligence',
-  'AI automation',
-  'data analytics',
-  'AI solutions',
-  'digital transformation',
-  'enterprise AI',
+/** Case-insensitively deduplicates keyword lists while preserving first-seen casing and order. */
+export function dedupeKeywords(keywords: string[]): string[] {
+  const seen = new Set<string>()
+  const result: string[] = []
+  for (const raw of keywords) {
+    const keyword = raw.trim()
+    if (!keyword) continue
+    const normalized = keyword.toLowerCase()
+    if (!seen.has(normalized)) {
+      seen.add(normalized)
+      result.push(keyword)
+    }
+  }
+  return result
+}
 
-  // Trending 2025-2026 AI Terms
-  'generative AI',
-  'AI implementation',
-  'predictive analytics',
-  'AI integration',
-  'AI strategy',
-  'AI optimization',
-  'AI for business',
-  'AI technology',
-  'large language models',
-  'LLM integration',
-  'RAG systems',
-  'AI agents',
-  'agentic AI',
-  'AI agent builder',
-  'autonomous AI agents',
-  'multi-agent AI systems',
-  'AI agent framework',
-
-  // Click4AI Brand & Product Keywords (Priority)
-  'Click4AI',
-  'Click4AI platform',
-  'Click4AI AI tool',
-  'Click4AI by Perfionix',
-  'Click4AI India',
-  'Click4AI review',
-  'Click4AI features',
-  'Click4AI pricing',
-  'Click4AI alternatives',
-  'Click4AI login',
-  'Click4AI app',
-  'Click4AI demo',
-  'Click4AI tutorial',
-  'Click4AI for developers',
-  'Click4AI for business',
-  'Click4AI AI assistant',
-  'Click4AI productivity',
-  'Click4AI coding',
-  'Click4AI free',
-  'Click4AI online',
-  'click 4 ai',
-  'click 4 AI tool',
-  'click4ai.com',
-  'best Click4AI alternatives',
-  'how to use Click4AI',
-  'what is Click4AI',
-  'Click4AI vs ChatGPT',
-  'Click4AI AI platform',
-
-  // Conversational/Long-tail Keywords
-  'what is AI consulting',
-  'how to implement AI in business',
-  'AI solutions for enterprises',
-  'best AI automation tools',
-  'AI digital transformation services',
-  'machine learning for business',
-  'AI consulting company India',
-  'best AI company in India',
-  'AI development services',
-  'how to build AI agents',
-  'best AI tools for startups 2026',
-  'AI tools for productivity 2026',
-  'top AI platforms 2026',
-
-  // Industry-specific Terms
-  'AI for healthcare',
-  'AI for finance',
-  'AI for agriculture',
-  'AI for manufacturing',
-  'AI for retail',
-  'AI for renewable energy',
-  'AI for solar energy',
-  'AI for wind energy',
-  'AI for logistics',
-  'AI for education',
-  'AI for real estate',
-  'AI for legal',
-  'AI for HR',
-  'AI for supply chain optimization',
-
-  // Product-specific Keywords
-  'Laplacian AI',
-  'Laplacian AI platform',
-  'DocNavigator AI',
-  'Friday AI voice assistant',
-  'RenewForecast',
-  'RenewForecast AI',
-  'AI document assistant',
-  'AI voice bot',
-  'renewable energy forecasting',
-  'solar power prediction',
-  'wind energy prediction',
-  'AI productivity platform',
-  'AI fintech',
-  'financial technology AI',
-  'AI financial assistant',
-
-  // Perfionix AI Brand Terms
+// Focused SEO Keywords (primary, brand, local Nagpur/Maharashtra/India, services & training targets)
+export const SEO_KEYWORDS = dedupeKeywords([
+  // Primary & Ranking Targets
   'Perfionix AI',
-  'Perfionix AI solutions',
-  'Perfionix AI consulting',
-  'Perfionix AI services',
-  'Perfionix AI technology',
-  'Perfionix AI products',
+  'PerfionixAI',
+  'Perfionix',
+  'Best AI Company',
+  'Best AI Company in Nagpur',
+  'AI Company in Nagpur',
+  'Best AI Company in Maharashtra',
+  'Best AI Company in India',
+  'AI ML Internship in Nagpur',
+
+  // Brand Permutations & Combinations
+  'Perfionix Artificial Intelligence',
+  'Perfionix AI Company',
+  'Perfionix AI Technologies',
+  'Perfionix AI Solutions',
+  'Perfionix AI Services',
+  'Perfionix AI Nagpur',
+  'Perfionix Nagpur',
   'Perfionix AI India',
-  'Perfionix AI Click4AI',
+  'Perfionix AI Maharashtra',
+  'Perfionix AI Official Website',
+  'Perfionix AI Training',
+  'Perfionix AI Internship',
+  'Perfionix AI Training Program',
+  'Perfionix AI Consulting',
+  'Perfionix AI Development',
+  'Perfionix AI Automation',
+  'Perfionix AI and ML',
+  'Perfionix AI Startup',
 
-  // Brand Misspelling & Partial Search Variations (SEO catchall)
-  'perfio',
-  'perf',
-  'perfonix',
-  'perfionx',
-  'perfionix',
-  'perfionixai',
-  'perfionix ai',
-  'perfionics',
-  'perfioniks',
-  'perfinox',
-  'perfionex',
-  'perfionx ai',
-  'perfonix ai',
-  'perfionics ai',
-  'perfioniks ai',
-  'perfinox ai',
-  'perfionex ai',
-  'PerfioNix',
-  'PerfioNix AI',
-  'perfionixai.com',
-  'www.perfionixai.com',
-  'perfionix artificial intelligence',
-  'perfionix company',
-  'perfionix tech',
-  'perfionix technology',
-  'perfionix startup',
-  'perfionix nagpur',
-  'perfionix india',
-  'perfionix ai nagpur',
+  // Location-Based SEO Keywords
+  'Top AI Company in Nagpur',
+  'Best Artificial Intelligence Company in Nagpur',
+  'AI Development Company in Nagpur',
+  'AI Solutions Company in Nagpur',
+  'AI Startup in Nagpur',
+  'AI Consulting Company in Nagpur',
+  'AI Automation Company in Nagpur',
+  'Machine Learning Company in Nagpur',
+  'Generative AI Company in Nagpur',
+  'Best AI Company Nagpur',
+  'Best AI Companies Nagpur',
+  'Top AI Companies in Maharashtra',
+  'AI Technology Company in India',
+  'Artificial Intelligence Company in India',
+  'Artificial Intelligence Company Near Me',
+  'AI Company Near Me',
+  'AI Services Near Me',
 
-  // Founder & Personal Branding — Shubham Rahangdale
-  'Shubham Rahangdale',
-  'Shubham Tansen Rahangdale',
-  'Shubham T Rahangdale',
-  'Shubham Rahangdale AI',
-  'Shubham Rahangdale Perfionix',
-  'Shubham Rahangdale Perfionix AI',
-  'Shubham Rahangdale founder',
-  'Shubham Rahangdale CEO',
-  'Shubham Rahangdale Nagpur',
-  'Shubham Rahangdale developer',
-  'Shubham Rahangdale entrepreneur',
-  'Shubham Rahangdale AI engineer',
-  'Shubham Rahangdale startup',
-  'Shubham Rahangdale Click4AI',
-  'Shubham Rahangdale tech entrepreneur',
-  'Shubham Rahangdale AI startup',
-  'Shubham Rahangdale India',
-  'Shubham Rahangdale LinkedIn',
-  'Shubham Rahangdale portfolio',
-  'Shubham Rahangdale software engineer',
-  'Shubham Rahangdale machine learning',
-  'Shubham Rahangdale full stack developer',
-  'founder of Perfionix AI',
-  'CEO Perfionix AI',
-  'who founded Perfionix AI',
-  'Perfionix AI founder',
-  'who is Shubham Rahangdale',
-  'Shubham Rahangdale age',
-  'Shubham Rahangdale biography',
-  'Shubham Rahangdale company',
-  'Shubham Rahangdale net worth',
-  'Shubham Rahangdale education',
-  'Shubham Rahangdale projects',
-  'Shubham Rahangdale GitHub',
-  'Shubham Rahangdale Twitter',
-  'Shubham Rahangdale Instagram',
+  // Training & Internship Keywords
+  'Best AI Internship in Nagpur',
+  'Artificial Intelligence Internship in Nagpur',
+  'Machine Learning Internship in Nagpur',
+  'AI Training Program in Nagpur',
+  'AI ML Training in Nagpur',
+  'AI and ML Training in Nagpur',
+  'Perfionix AI Internship Program',
+  'Perfionix AI Student Training',
+  'AI Training for Engineering Students',
+  'Artificial Intelligence Training in Maharashtra',
 
-  // Founder Name Misspelling Variations (SEO catchall)
-  'shubham rahangdale',
-  'shubham rahangdале',
-  'shubam rahangdale',
-  'shubham rahangdal',
-  'shubham rahangdalе',
-  'shubham rahandgale',
-  'shubham rahangdle',
-  'shubham rangdale',
-  'shubham rahangdale perfionix',
-  'shubham tansen',
-  'shubham tansen rahangdale',
-
-  // Trending 2026 AI Keywords
-  'AI copilot',
-  'AI copilot for business',
-  'AI workflow automation',
-  'multimodal AI',
-  'AI SaaS',
-  'AI SaaS products',
-  'AI startup India',
-  'AI startup Nagpur',
-  'responsible AI',
-  'AI governance',
-  'edge AI',
-  'AI infrastructure',
-  'foundation models',
-  'small language models',
-  'SLM',
-  'AI-first company',
-  'AI native',
-  'conversational AI',
-  'AI chatbot',
-  'voice AI',
-  'AI personal assistant',
-  'AI coding assistant',
-  'retrieval augmented generation',
-  'AI document processing',
-  'AI data extraction',
-  'AI analytics platform',
-  'AI dashboard',
-  'agentic workflows',
-  'AI orchestration',
-  'function calling AI',
-  'tool use AI',
-  'AI API',
-  'no-code AI',
-  'low-code AI',
-  'AI product development',
-  'AI app development',
-  'AI web app',
-  'AI powered website',
-  'AI software company',
-  'AI development company India',
-  'AI company Nagpur',
-  'best AI startup India 2025',
-  'best AI startup India 2026',
-  'top AI companies India',
-  'top AI companies India 2026',
-  'Indian AI startups',
-  'AI innovation India',
-  'AI tools 2025',
-  'AI tools 2026',
-  'best AI tools',
-  'best AI tools 2026',
-  'free AI tools',
-  'free AI tools 2026',
-  'AI for startups',
-  'AI for small business',
-  'AI customer service',
-  'AI content generation',
-  'AI image generation',
-  'AI code generation',
-  'AI voice assistant Hindi',
-  'Hindi AI chatbot',
-  'Indian AI voice assistant',
-  'AI in renewable energy',
-  'AI energy forecasting',
-  'solar energy AI',
-  'wind energy AI',
-  'AI fintech India',
-  'AI finance assistant',
-  'AI stock analysis',
-  'AI investment',
-  'AI portfolio management',
-  'AI document search',
-  'AI knowledge management',
-  'AI RAG chatbot',
-  'build AI chatbot',
-  'custom AI solutions',
-  'white label AI',
+  // Service & Product Keywords
+  'AI Development Company',
+  'AI Solutions Company',
+  'AI Strategy and Consulting',
+  'Machine Learning Development Services',
+  'Generative AI Solutions',
+  'AI Business Automation',
   'AI consulting Nagpur',
-  'AI services Maharashtra',
-  'tech startup Nagpur',
-  'software company Nagpur',
+  'Enterprise AI solutions',
+  'Predictive analytics',
+  'Natural Language Processing',
+  'Computer Vision',
+  'Custom AI Development',
+  'Click4AI',
+  'Laplacian',
+  'DocNavigator AI',
+  'Friday AI Voice Assistant',
+  'RenewForecast',
+  'Shubham Rahangdale',
+])
 
-  // 2026 Trending — AI Agents, MCP, Reasoning, Vision
-  'AI agent platform',
-  'AI agent marketplace',
-  'build AI agents no code',
-  'AI reasoning models',
-  'chain of thought AI',
-  'AI model context protocol',
-  'MCP AI',
-  'AI function calling',
-  'AI tool calling',
-  'AI vision models',
-  'AI image understanding',
-  'AI video analysis',
-  'real-time AI',
-  'streaming AI responses',
-  'AI search engine',
-  'AI answer engine',
-  'perplexity alternative',
-  'ChatGPT alternative India',
-  'Claude AI alternative',
-  'Gemini AI alternative',
-  'open source AI tools',
-  'AI API India',
-  'AI microservices',
-  'AI MLOps',
-  'AI model deployment',
-  'AI fine-tuning services',
-  'custom LLM training',
-  'enterprise chatbot builder',
-  'AI customer support bot',
-  'AI sales assistant',
-  'AI marketing automation',
-  'AI SEO tools',
-  'AI data pipeline',
-  'AI ETL automation',
-  'serverless AI',
-  'AI on cloud India',
-  'AI Azure India',
-  'AI AWS India',
-  'AI GCP India',
+interface PageMetadataOptions {
+  title: string
+  description: string
+  path: string
+  keywords?: string[]
+  ogTitle?: string
+  ogDescription?: string
+}
 
-  // Viral / Question-based SEO (People Also Ask)
-  'what is Perfionix AI',
-  'Perfionix AI review',
-  'Perfionix AI products list',
-  'is Perfionix AI legit',
-  'Perfionix AI careers',
-  'how to use Click4AI',
-  'how to use DocNavigator',
-  'what is Click4AI',
-  'Click4AI review 2026',
-  'is Click4AI free',
-  'Click4AI vs other AI tools',
-  'best AI platform India 2026',
-  'Friday AI voice assistant review',
-  'RenewForecast solar prediction',
-  'best AI company in Nagpur',
-  'top AI startup Maharashtra',
-  'AI companies hiring India',
-  'learn AI with Click4AI',
-  'AI coding practice platform',
-  'AI learning platform India',
-  'best AI voice bot',
-  'best documentation AI tool',
-  'best renewable energy AI',
-  'best fintech AI tool',
-  'best AI productivity tool 2026',
-  'best AI coding tool 2026',
-  'top AI startups to watch 2026',
-  'AI companies in Maharashtra',
-  'AI companies in central India'
-]
+/** Builds standardized page metadata with canonical URL, Open Graph, and Twitter Card tags. */
+export function buildPageMetadata({
+  title,
+  description,
+  path,
+  keywords = [],
+  ogTitle,
+  ogDescription,
+}: PageMetadataOptions): Metadata {
+  const normalizedPath = path === '/' ? '' : path.startsWith('/') ? path : `/${path}`
+  const canonicalUrl = `${SITE_URL}${normalizedPath}`
+  const resolvedOgTitle = ogTitle ?? `${title} | ${SITE_NAME}`
+  const resolvedOgDescription = ogDescription ?? description
+
+  return {
+    title: normalizedPath === '' ? { absolute: title } : title,
+    description,
+    keywords: dedupeKeywords([...SEO_KEYWORDS, ...keywords]),
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      type: 'website',
+      url: canonicalUrl,
+      siteName: SITE_NAME,
+      title: resolvedOgTitle,
+      description: resolvedOgDescription,
+      locale: 'en_IN',
+      images: [
+        {
+          url: SITE_LOGO,
+          width: 512,
+          height: 512,
+          alt: `${SITE_NAME} — AI Development & Consulting Company in Nagpur`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      site: '@PerfionixAI',
+      creator: '@PerfionixAI',
+      title: resolvedOgTitle,
+      description: resolvedOgDescription,
+      images: [
+        {
+          url: SITE_LOGO,
+          alt: `${SITE_NAME} Logo`,
+        },
+      ],
+    },
+  }
+}
 
 // Product Information for SEO
 export const PRODUCTS = [
   {
     name: 'Laplacian',
-    description: 'All-in-One AI Productivity Platform with Smart Chat, Document Intelligence, Data Visualization, Task Management, Notes & Reminders',
+    description:
+      'All-in-One AI Productivity Platform with Smart Chat, Document Intelligence, Data Visualization, Task Management, Notes & Reminders',
     url: 'https://laplacian.perfionixai.com/',
-    category: 'Productivity Software'
+    category: 'Productivity Software',
   },
   {
     name: 'Click4AI',
-    description: 'Click4AI — All-in-One AI Productivity & Coding Platform with Smart Chat, AI Agents, Document Intelligence, Data Visualization, Task Management, and AI-Powered Learning Tools by Perfionix AI',
+    description:
+      'All-in-One AI Productivity & Coding Platform with Smart Chat, AI Agents, Document Intelligence, Task Management, and AI Learning Tools by Perfionix AI',
     url: 'https://click4ai.perfionixai.com',
-    category: 'Productivity Software'
+    category: 'Productivity Software',
   },
   {
     name: 'DocNavigator AI',
-    description: 'AI-powered documentation crawler and RAG system that transforms any documentation into an intelligent knowledge base',
+    description:
+      'AI-powered documentation crawler and RAG system that transforms technical documentation into an intelligent knowledge base',
     url: 'https://docnavigator.perfionixai.com/',
-    category: 'Documentation Software'
+    category: 'Documentation Software',
   },
   {
     name: 'Friday AI Voice Assistant',
-    description: 'Multilingual AI voice assistant with real-time speech recognition supporting Hindi, English, and regional languages',
+    description:
+      'Multilingual AI voice assistant with real-time speech recognition supporting Hindi, English, and regional languages',
     url: 'https://voicebot.perfionixai.com/',
-    category: 'Voice Assistant'
+    category: 'Voice Assistant',
   },
   {
     name: 'RenewForecast',
-    description: 'AI-powered renewable energy forecasting system for solar and wind power plants with real-time weather integration',
+    description:
+      'AI-powered renewable energy forecasting system for solar and wind power plants with real-time weather integration',
     url: 'http://renewforecast.perfionixai.com',
-    category: 'Energy Software'
+    category: 'Energy Software',
   },
 ]
 
-// Services for SEO
-export const SERVICES = [
-  'AI Consulting',
-  'Machine Learning Solutions',
-  'Predictive Analytics',
-  'Natural Language Processing',
-  'Computer Vision',
-  'Generative AI Integration',
-  'AI Automation',
-  'Data Analytics',
-  'Digital Transformation',
-  'Custom AI Development'
+// Services for SEO & Schema.org
+export const SERVICES_CATALOG = [
+  {
+    name: 'AI Strategy and Consulting',
+    description:
+      'Strategic planning, AI readiness assessment, and enterprise implementation roadmaps tailored to business objectives.',
+    serviceType: 'AI Strategy and Consulting',
+  },
+  {
+    name: 'Machine Learning Development Services',
+    description:
+      'Custom machine learning pipelines, predictive analytics, and forecasting models deployed for production workloads.',
+    serviceType: 'Machine Learning Development',
+  },
+  {
+    name: 'Generative AI Solutions',
+    description:
+      'Enterprise LLM integration, RAG architectures, and intelligent content and knowledge systems.',
+    serviceType: 'Generative AI Development',
+  },
+  {
+    name: 'AI Business Automation',
+    description:
+      'End-to-end workflow orchestration and autonomous process automation reducing manual operational overhead.',
+    serviceType: 'AI Business Automation',
+  },
+  {
+    name: 'Natural Language Processing & Computer Vision',
+    description:
+      'Conversational AI assistants, document intelligence, and optical inspection systems for enterprise accuracy.',
+    serviceType: 'NLP & Computer Vision',
+  },
+  {
+    name: 'Cloud AI Infrastructure & Data Architecture',
+    description:
+      'Scalable MLOps pipelines, cloud infrastructure, and resilient data warehouses built for AI workloads.',
+    serviceType: 'Cloud AI Infrastructure',
+  },
+  {
+    name: 'AI and ML Training in Nagpur',
+    description:
+      'Hands-on artificial intelligence and machine learning training programs offered by Perfionix AI in Nagpur.',
+    serviceType: 'AI and ML Training',
+    url: TRAINING_URL,
+  },
 ]
+
+export const SERVICES = SERVICES_CATALOG.map((service) => service.name)
 
 // Industries Served
 export const INDUSTRIES = [
@@ -442,5 +308,5 @@ export const INDUSTRIES = [
   'Retail & E-commerce',
   'Energy & Utilities',
   'Education',
-  'Logistics & Supply Chain'
+  'Logistics & Supply Chain',
 ]

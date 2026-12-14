@@ -258,10 +258,13 @@ const ProductsList = () => {
                            <div className="flex flex-col md:flex-row gap-0 h-[440px] border border-slate-200 overflow-hidden bg-slate-950">
                               {/* Panel 1: Context Accuracy */}
                               <div className="flex-1 hover:flex-[1.7] relative group overflow-hidden bg-slate-900 border-r border-white/10 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer">
-                                 <img
+                                 <Image
                                     src="/laplacian_accuracy.png"
-                                    alt="AI Accuracy"
-                                    className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 group-hover:scale-105 transition-all duration-[1200ms] ease-out"
+                                    alt="Laplacian AI RAG context accuracy visualization"
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                    loading="lazy"
+                                    className="object-cover opacity-50 group-hover:opacity-30 group-hover:scale-105 transition-all duration-[1200ms] ease-out"
                                  />
                                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent opacity-80 transition-opacity" />
 
@@ -280,10 +283,13 @@ const ProductsList = () => {
 
                               {/* Panel 2: Unified Stack */}
                               <div className="flex-1 hover:flex-[1.7] relative group overflow-hidden bg-slate-900 border-r border-white/10 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer">
-                                 <img
+                                 <Image
                                     src="/laplacian_stack.png"
-                                    alt="Unified Stack"
-                                    className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 group-hover:scale-105 transition-all duration-[1200ms] ease-out"
+                                    alt="Laplacian AI unified workspace technology stack"
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                    loading="lazy"
+                                    className="object-cover opacity-50 group-hover:opacity-30 group-hover:scale-105 transition-all duration-[1200ms] ease-out"
                                  />
                                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent opacity-80 transition-opacity" />
 
@@ -302,10 +308,13 @@ const ProductsList = () => {
 
                               {/* Panel 3: Professional Community */}
                               <div className="flex-1 hover:flex-[1.7] relative group overflow-hidden bg-slate-900 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer">
-                                 <img
+                                 <Image
                                     src="/laplacian_community.png"
-                                    alt="Professional Workspace"
-                                    className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-30 group-hover:scale-105 transition-all duration-[1200ms] ease-out"
+                                    alt="Laplacian AI developer and enterprise community workspace"
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, 33vw"
+                                    loading="lazy"
+                                    className="object-cover opacity-50 group-hover:opacity-30 group-hover:scale-105 transition-all duration-[1200ms] ease-out"
                                  />
                                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent opacity-80 transition-opacity" />
 
